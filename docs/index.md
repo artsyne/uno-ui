@@ -63,3 +63,9 @@ the documented store and directive APIs are the public contract.
 - [Changelog](https://github.com/artsyne/uno-ui/blob/main/CHANGELOG.md)
 - [Contributing](https://github.com/artsyne/uno-ui/blob/main/CONTRIBUTING.md)
 - [Security policy](https://github.com/artsyne/uno-ui/blob/main/SECURITY.md)
+
+## Built with Uno UI
+
+[![iDiary.ai](https://artsyne.github.io/uno-ui/logos/idiary-ai-64.webp)](https://idiary.ai)
+
+[iDiary.ai](https://idiary.ai) is built with Uno UI.

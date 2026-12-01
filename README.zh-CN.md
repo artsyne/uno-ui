@@ -131,6 +131,12 @@ jsDelivr 与 unpkg 均可访问已发布的 tarball。仓库内的 `dist/` 仍�
 | **Tab** | 标签组、hash 深链、HTMX 面板、APG 键盘模式。 | [Tab API](docs/tab-api.md) |
 | **Valid** | 数组规则、异步校验、字符计数器、错误摘要、422 映射。 | [Valid API](docs/valid-api.md) |
 
+## 采用 Uno UI 构建
+
+[![iDiary.ai](https://artsyne.github.io/uno-ui/logos/idiary-ai-64.webp)](https://idiary.ai)
+
+[iDiary.ai](https://idiary.ai) 使用 Uno UI 构建。
+
 ## 文档索引
 
 ### 入门与概念

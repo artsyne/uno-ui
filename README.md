@@ -139,6 +139,12 @@ local development and unreleased changes.
 | **Tab** | Tab groups, hash deep links, HTMX panels, APG keyboard behaviour. | [Tab API](docs/tab-api.md) |
 | **Valid** | Array rules, async validators, character counters, error summaries and `422` mapping. | [Valid API](docs/valid-api.md) |
 
+## Built with Uno UI
+
+[![iDiary.ai](https://artsyne.github.io/uno-ui/logos/idiary-ai-64.webp)](https://idiary.ai)
+
+[iDiary.ai](https://idiary.ai) is built with Uno UI.
+
 ## Documentation
 
 ### Start here
