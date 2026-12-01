@@ -66,6 +66,8 @@ the documented store and directive APIs are the public contract.
 
 ## Built with Uno UI
 
-[![iDiary.ai](https://artsyne.github.io/uno-ui/logos/idiary-ai-64.webp)](https://idiary.ai)
+<a href="https://idiary.ai" target="_blank" rel="noopener noreferrer">
+  <img src="https://artsyne.github.io/uno-ui/logos/idiary-ai-192.webp" alt="iDiary.ai" width="96" height="96" loading="lazy" />
+</a>
 
 [iDiary.ai](https://idiary.ai) is built with Uno UI.

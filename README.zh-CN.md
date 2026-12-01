@@ -133,7 +133,9 @@ jsDelivr 与 unpkg 均可访问已发布的 tarball。仓库内的 `dist/` 仍�
 
 ## 采用 Uno UI 构建
 
-[![iDiary.ai](https://artsyne.github.io/uno-ui/logos/idiary-ai-64.webp)](https://idiary.ai)
+<a href="https://idiary.ai" target="_blank" rel="noopener noreferrer">
+  <img src="https://artsyne.github.io/uno-ui/logos/idiary-ai-192.webp" alt="iDiary.ai" width="96" height="96" loading="lazy" />
+</a>
 
 [iDiary.ai](https://idiary.ai) 使用 Uno UI 构建。
 
