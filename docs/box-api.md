@@ -243,7 +243,7 @@ Escape or the overlay calls `onClose` (and `onBeforeClose`), not `onCancel`.
 - `x-uno-trap` traps Tab/Shift+Tab and wraps in DOM order (enabled only for modal boxes).
 - Closing restores focus to the opener when focus is still inside the dialog or on `body`.
 - Underlay dialogs receive `inert` and `aria-hidden="true"`. A topmost modal also isolates the
-  page background (the `<body>` children outside `#uno-box-manager`) with native `inert`; close
+  page background (body children except `#uno-box-manager`, `#uno-notify-container` and `[data-uno-live]`) with native `inert`; close
   restores only the nodes the component inented, preserving the application's own inert state,
   and `closeAll()` restores the background too.
 - Escape is consumed only by the topmost open box (when `closeOnEsc` is set), and an open tooltip

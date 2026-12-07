@@ -70,6 +70,53 @@ describe('Notify Component', () => {
     vi.useRealTimers()
   })
 
+  it('refreshes transient hits and preserves a persistent upgrade', () => {
+    const opts = { dedupeKey: 'save', duration: 100 }
+    const id = notifyStore.error('Failed', opts)
+    expect(notifyStore.error('Retry failed', opts)).toBe(id)
+    vi.advanceTimersByTime(7999)
+    expect(notifyStore._findNotificationById(id).isVisible).toBe(true)
+    vi.advanceTimersByTime(1)
+    expect(notifyStore._findNotificationById(id).isVisible).toBe(false)
+    const replacement = notifyStore.error('Failed', opts)
+    expect(replacement).not.toBe(id)
+    notifyStore.error('Failed', { ...opts, duration: 0 })
+    expect(notifyStore.error('Failed', opts)).toBe(replacement)
+    vi.advanceTimersByTime(9000)
+    expect(notifyStore._findNotificationById(replacement).duration).toBe(0)
+    expect(notifyStore._findNotificationById(replacement).isVisible).toBe(true)
+  })
+
+  it('limits transient notifications independently in each position', () => {
+    const opts = { maxVisible: 1 }
+    const persistent = notifyStore.error('Failed', opts)
+    const first = notifyStore.success('First', opts)
+    const other = notifyStore.success('Other', { ...opts, position: 'bottom-left' })
+    const last = notifyStore.success('Last', opts)
+    expect(notifyStore._findNotificationById(first).isVisible).toBe(false)
+    for (const id of [persistent, other, last]) {
+      expect(notifyStore._findNotificationById(id).isVisible).toBe(true)
+    }
+  })
+
+  it('returns focus to the top open dialog after the last toast closes', () => {
+    const id = notifyStore.error('Failed')
+    mockStore.uno.box = {
+      items: [
+        { id: 'a', isOpen: true },
+        { id: 'b', isOpen: false }
+      ]
+    }
+    document.body.innerHTML =
+      '<div id="uno-box-content-a"></div><div data-testid="notify-item" data-id="' +
+      id +
+      '"><button>Close</button></div>'
+    document.querySelector('button').focus()
+    notifyStore.remove(id)
+    expect(document.activeElement.id).toBe('uno-box-content-a')
+    document.body.replaceChildren()
+  })
+
   it('should register store under uno namespace', () => {
     expect(Alpine.store).toHaveBeenCalledWith(
       'uno',

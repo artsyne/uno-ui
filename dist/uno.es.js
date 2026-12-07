@@ -1,5 +1,5 @@
-import Y from "alpinejs";
-let B = !1, N = null;
+import N from "alpinejs";
+let B = !1, Y = null;
 const h = {
   /**
    * Set debug mode
@@ -13,7 +13,7 @@ const h = {
    * @param {Function} reporter - (error, ...args) => void
    */
   setReporter(i) {
-    N = i;
+    Y = i;
   },
   /**
    * Log info message
@@ -41,9 +41,9 @@ const h = {
    * @param {...any} args - Arguments to log
    */
   error(...i) {
-    if (N)
+    if (Y)
       try {
-        N(...i);
+        Y(...i);
       } catch (e) {
         B && typeof console < "u" && typeof console.error == "function" && console.error("[Uno Error] Reporter failed:", e);
       }
@@ -211,7 +211,7 @@ const V = {
   } catch {
     return null;
   }
-}, K = (i) => {
+}, X = (i) => {
   const t = i?.detail?.xhr;
   return t ? {
     status: t.status,
@@ -243,7 +243,7 @@ function M(i, e) {
   }
   return t;
 }
-const I = {
+const T = {
   BASE: 0,
   DROPDOWN: 1e3,
   STICKY: 1100,
@@ -254,10 +254,10 @@ const I = {
   NOTIFY: 1600,
   TOOLTIP: 1700,
   MAX: 9999
-}, S = (i) => {
-  if (!i) return I.BASE;
+}, $ = (i) => {
+  if (!i) return T.BASE;
   const e = i.toUpperCase();
-  return I[e] !== void 0 ? I[e] : I.BASE;
+  return T[e] !== void 0 ? T[e] : T.BASE;
 };
 class me {
   /**
@@ -266,7 +266,7 @@ class me {
    * @param {Object} [options={}] - Global configuration options
    */
   constructor(e = {}) {
-    this.version = "0.10.1", this.options = e, this.pluginDefaults = {}, this.plugins = [], this.initialized = !1, this._preInitConfig = {}, this._htmxRequestHandlers = [], this._htmxActiveXhrs = typeof WeakSet == "function" ? /* @__PURE__ */ new WeakSet() : null, this.htmx = {
+    this.version = "0.11.0", this.options = e, this.pluginDefaults = {}, this.plugins = [], this.initialized = !1, this._preInitConfig = {}, this._htmxRequestHandlers = [], this._htmxActiveXhrs = typeof WeakSet == "function" ? /* @__PURE__ */ new WeakSet() : null, this.htmx = {
       /**
        * Check if HTMX is available.
        * @returns {boolean} True if HTMX is loaded and available
@@ -317,8 +317,8 @@ class me {
       onRequest: (r = {}) => {
         if (!r || typeof r != "object" || (this._htmxRequestHandlers.push(r), typeof window > "u" || typeof document > "u") || !window.htmx || !j(document, "uno:htmx:request-hooks")) return;
         const o = fe, s = (l, d) => {
-          for (const m of this._htmxRequestHandlers) {
-            const u = m?.[l];
+          for (const f of this._htmxRequestHandlers) {
+            const u = f?.[l];
             if (typeof u == "function")
               try {
                 u(d);
@@ -373,22 +373,22 @@ class me {
           h.warn("bindNotifyToHtmx: HTMX is not available");
           return;
         }
-        const m = () => typeof window < "u" && window.Alpine ? window.Alpine.store("uno")?.notify : null;
+        const f = () => typeof window < "u" && window.Alpine ? window.Alpine.store("uno")?.notify : null;
         let u = 0;
         const g = (p) => {
           if (u++, a) {
-            const x = m();
+            const x = f();
             x && typeof x.startProgress == "function" && x.startProgress();
           }
         }, w = (p) => {
           if (u = Math.max(0, u - 1), a && u === 0) {
-            const x = m();
+            const x = f();
             x && typeof x.stopProgress == "function" && x.stopProgress();
           }
           if (o) {
-            const x = K(p);
+            const x = X(p);
             if (!(x?.status >= 400)) {
-              const v = m();
+              const v = f();
               if (v && typeof v.success == "function") {
                 let C = c;
                 const E = x?.header("X-Notify-Message");
@@ -398,15 +398,15 @@ class me {
           }
         }, y = (p) => {
           if (u = Math.max(0, u - 1), a && u === 0) {
-            const x = m();
+            const x = f();
             x && typeof x.stopProgress == "function" && x.stopProgress();
           }
           if (s) {
-            const x = m();
+            const x = f();
             if (x && typeof x.error == "function") {
-              const f = K(p);
+              const m = X(p);
               let v = l;
-              const C = f?.header("X-Notify-Error");
+              const C = m?.header("X-Notify-Error");
               C && (v = C), x.error(v);
             }
           }
@@ -425,7 +425,7 @@ class me {
       plugins: {},
       ui: {
         base: "rounded-lg shadow-md border border-gray-200 dark:border-gray-700",
-        layers: { box: I.BOX, tooltip: I.TOOLTIP, notify: I.NOTIFY },
+        layers: { box: T.BOX, tooltip: T.TOOLTIP, notify: T.NOTIFY },
         box: {
           overlay: "fixed inset-0 bg-gray-500/75 transition-opacity",
           dialogWrapper: "fixed inset-0 z-10 w-screen overflow-y-auto",
@@ -639,13 +639,13 @@ class me {
    */
   async init(e = {}, t = {}) {
     if (this.initialized)
-      return h.warn("Uno has already been initialized."), Y || (typeof window < "u" ? window.Alpine : null);
-    let n = Y;
+      return h.warn("Uno has already been initialized."), N || (typeof window < "u" ? window.Alpine : null);
+    let n = N;
     return !n && typeof window < "u" && window.Alpine && (n = window.Alpine), e && (e.version || typeof e.start == "function" || typeof e.store == "function") && (n = e), this.options = M(this.options, this._preInitConfig), h.setDebug(this.options.debug !== !1), this.options.onError && h.setReporter(this.options.onError), n && typeof n.store == "function" ? (this._doInit(n), n) : typeof document > "u" ? (h.error("Alpine not found and document is unavailable. Cannot initialize Uno."), null) : (h.debug("Alpine not ready, waiting for alpine:init event..."), new Promise((o) => {
       document.addEventListener(
         "alpine:init",
         () => {
-          if (n = window.Alpine || Y, !n) {
+          if (n = window.Alpine || N, !n) {
             h.error("Alpine still not found after alpine:init event"), o(null);
             return;
           }
@@ -1135,7 +1135,7 @@ function Me() {
   }
   return "en";
 }
-function $e(i, e) {
+function Se(i, e) {
   const t = e.split(".");
   let n = i;
   for (const r of t) {
@@ -1148,7 +1148,7 @@ function J(i, e) {
   for (const t in e)
     e[t] && typeof e[t] == "object" ? (i[t] || Object.assign(i, { [t]: {} }), J(i[t], e[t])) : Object.assign(i, { [t]: e[t] });
 }
-function Se(i) {
+function $e(i) {
   const e = i.store("i18n"), t = {
     locale: Me(),
     messages: Z,
@@ -1157,7 +1157,7 @@ function Se(i) {
     init() {
     },
     t(n, r = {}) {
-      const o = z(this.locale), s = this.messages[o] || this.messages.en, a = $e(s, n);
+      const o = z(this.locale), s = this.messages[o] || this.messages.en, a = Se(s, n);
       return (typeof a == "string" ? a : n).replace(/\{(\w+)\}/g, (l, d) => d in r ? String(r[d]) : `{${d}}`);
     },
     setLocale(n) {
@@ -1198,8 +1198,8 @@ function Se(i) {
       const c = a();
       c.locale;
       const l = r, d = c.t(l);
-      o.length > 0 ? o.forEach((m) => {
-        n.setAttribute(m, d);
+      o.length > 0 ? o.forEach((f) => {
+        n.setAttribute(f, d);
       }) : n.textContent = d;
     });
   });
@@ -1215,7 +1215,7 @@ function H(i, e, t) {
     [e]: t
   }) : i.store("uno", { [e]: t }), i.store(e) || i.store(e, i.store("uno")?.[e]);
 }
-const Te = (i) => {
+const Ie = (i) => {
   const e = i || "center", t = {
     center: "items-center justify-center",
     "top-center": "items-start justify-center",
@@ -1228,7 +1228,7 @@ const Te = (i) => {
     "center-right": "items-center justify-end sm:px-8"
   };
   return t[e] || t.center;
-}, Ie = (i) => {
+}, Te = (i) => {
   const e = i || "top-right", t = {
     "top-right": "top-0 end-0",
     "top-left": "top-0 start-0",
@@ -1249,60 +1249,60 @@ const Te = (i) => {
   return e.includes("bottom") && (t = "flex-col-reverse", r = "space-y-reverse space-y-2"), e.includes("left") ? n = "items-start" : e.includes("center") ? e === "center" ? n = "items-center justify-center" : n = "items-center" : n = "items-end", { flexDir: t, alignItems: n, spaceY: r };
 };
 function Be(i, e, t, n = {}) {
-  const r = typeof n?.offset == "number" && Number.isFinite(n.offset) && n.offset >= 0 ? n.offset : 8, o = i.getBoundingClientRect(), s = e.getBoundingClientRect(), c = (typeof getComputedStyle == "function" && getComputedStyle(i).direction === "rtl" ? "rtl" : "ltr") === "rtl" ? t === "left" ? "right" : t === "right" ? "left" : t : t, l = s.width, d = s.height, m = o.width, u = o.height, g = { top: o.top, left: o.left }, w = window.innerWidth, y = window.innerHeight, p = 0, x = 0, f = y, v = w, C = (T, q) => {
+  const r = typeof n?.offset == "number" && Number.isFinite(n.offset) && n.offset >= 0 ? n.offset : 8, o = i.getBoundingClientRect(), s = e.getBoundingClientRect(), c = (typeof getComputedStyle == "function" && getComputedStyle(i).direction === "rtl" ? "rtl" : "ltr") === "rtl" ? t === "left" ? "right" : t === "right" ? "left" : t : t, l = s.width, d = s.height, f = o.width, u = o.height, g = { top: o.top, left: o.left }, w = window.innerWidth, y = window.innerHeight, p = 0, x = 0, m = y, v = w, C = (I, q) => {
     if (q) {
-      if (T + l > v)
+      if (I + l > v)
         return Math.max(x + 10, v - l - 10);
-      if (T < x)
+      if (I < x)
         return x + 10;
     } else {
-      if (T + d > f)
-        return f - d - 10;
-      if (T < p)
+      if (I + d > m)
+        return m - d - 10;
+      if (I < p)
         return p + 10;
     }
-    return T;
+    return I;
   };
   let E, k, L = ["top", "bottom", "left", "right"].includes(c) ? c : "bottom";
   switch (c) {
     case "left":
-      k = g.left - l - r, k < x && (k = g.left + m + r, L = "right"), E = C(g.top + u / 2 - d / 2, !1);
+      k = g.left - l - r, k < x && (k = g.left + f + r, L = "right"), E = C(g.top + u / 2 - d / 2, !1);
       break;
     case "top":
-      E = g.top - d - r, E < p && (E = g.top + u + r, L = "bottom"), k = g.left + (m - l) / 2, k = C(k, !0);
+      E = g.top - d - r, E < p && (E = g.top + u + r, L = "bottom"), k = g.left + (f - l) / 2, k = C(k, !0);
       break;
     case "right":
-      k = g.left + m + r, k + l > v && (k = g.left - l - r, L = "left"), E = C(g.top + u / 2 - d / 2, !1);
+      k = g.left + f + r, k + l > v && (k = g.left - l - r, L = "left"), E = C(g.top + u / 2 - d / 2, !1);
       break;
     default:
-      E = g.top + u + r, E + d > f && (E = g.top - d - r, L = "top"), k = g.left + (m - l) / 2, k = C(k, !0);
+      E = g.top + u + r, E + d > m && (E = g.top - d - r, L = "top"), k = g.left + (f - l) / 2, k = C(k, !0);
       break;
   }
-  const O = 8, $ = O / 2, F = (T, q, le) => Math.min(Math.max(T, q), Math.max(q, le)), ne = g.left + m / 2, oe = g.top + u / 2;
+  const O = 8, S = O / 2, F = (I, q, le) => Math.min(Math.max(I, q), Math.max(q, le)), ne = g.left + f / 2, oe = g.top + u / 2;
   let D;
   switch (L) {
     case "top":
       D = {
-        top: d - $,
-        left: F(ne - k - $, 0, l - O)
+        top: d - S,
+        left: F(ne - k - S, 0, l - O)
       };
       break;
     case "left":
       D = {
-        top: F(oe - E - $, 0, d - O),
-        left: l - $
+        top: F(oe - E - S, 0, d - O),
+        left: l - S
       };
       break;
     case "right":
       D = {
-        top: F(oe - E - $, 0, d - O),
-        left: -$
+        top: F(oe - E - S, 0, d - O),
+        left: -S
       };
       break;
     default:
       D = {
-        top: -$,
-        left: F(ne - k - $, 0, l - O)
+        top: -S,
+        left: F(ne - k - S, 0, l - O)
       };
       break;
   }
@@ -1333,12 +1333,12 @@ function re(i, e = {}) {
     if (l.key !== "Tab") return;
     const d = o();
     if (!d.length) return;
-    const m = d[0], u = d[d.length - 1], g = document.activeElement, w = d.some(
+    const f = d[0], u = d[d.length - 1], g = document.activeElement, w = d.some(
       (p) => g.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING
     ), y = d.some(
       (p) => g.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_PRECEDING
     );
-    l.shiftKey ? (g === m || !y) && (l.preventDefault(), u.focus()) : (g === u || !w) && (l.preventDefault(), m.focus());
+    l.shiftKey ? (g === f || !y) && (l.preventDefault(), u.focus()) : (g === u || !w) && (l.preventDefault(), f.focus());
   }, c = () => {
     if (i.contains(document.activeElement)) return;
     const l = s();
@@ -1348,7 +1348,7 @@ function re(i, e = {}) {
     i.removeEventListener("keydown", a);
   };
 }
-const _e = () => (b.options?.ui?.layers?.tooltip || S("TOOLTIP"), `
+const _e = () => (b.options?.ui?.layers?.tooltip || $("TOOLTIP"), `
     <div id="uno-tooltip-content"
          x-show="$store.uno.tooltip.visible"
          role="tooltip"
@@ -1421,7 +1421,7 @@ const ee = "uno-tooltip-content", Ae = (i) => {
     }, c = (l) => {
       const d = i.store("uno")?.tooltip;
       if (!d?.visible || d.triggerMode !== "click" || d.clickOutside !== !0) return;
-      const m = l.target, u = document.getElementById("uno-tooltip-content"), g = d.triggerEl && d.triggerEl.contains(m), w = u && u.contains(m);
+      const f = l.target, u = document.getElementById("uno-tooltip-content"), g = d.triggerEl && d.triggerEl.contains(f), w = u && u.contains(f);
       !g && !w && d.hide();
     };
     window.addEventListener("scroll", o, !0), window.addEventListener("resize", s), window.addEventListener("keydown", a), window.addEventListener("click", c), U = () => {
@@ -1434,7 +1434,7 @@ const ee = "uno-tooltip-content", Ae = (i) => {
     placement: "top",
     top: -9999,
     left: -9999,
-    zIndex: S("TOOLTIP"),
+    zIndex: $("TOOLTIP"),
     triggerEl: null,
     triggerMode: "hover",
     clickOutside: !0,
@@ -1460,7 +1460,7 @@ const ee = "uno-tooltip-content", Ae = (i) => {
         a ? this.content = R(a.innerHTML) : (h.warn(`Tooltip target element not found: ${s.target}`), this.content = R(s.content || ""));
       } else
         this.content = R(s.content || "");
-      this.placement = s.placement, this.triggerMode = s.trigger, this.clickOutside = s.clickOutside, this.offset = s.offset, this.arrow = s.arrow !== !1, this.zIndex = b.options?.ui?.layers?.tooltip || S("TOOLTIP"), this.hxUrl = s.hxUrl, this.hxHeaders = s.hxHeaders, this.hxTrigger = s.hxTrigger || "load", this.visible = !0, this.ensureContainer(), r(), n(), this.triggerEl && (Ae(this.triggerEl), this.triggerMode === "click" && (this.triggerEl.setAttribute("aria-haspopup", "true"), this.triggerEl.setAttribute("aria-expanded", "true"), this.bindPopupKeyboard())), i.nextTick(() => {
+      this.placement = s.placement, this.triggerMode = s.trigger, this.clickOutside = s.clickOutside, this.offset = s.offset, this.arrow = s.arrow !== !1, this.zIndex = b.options?.ui?.layers?.tooltip || $("TOOLTIP"), this.hxUrl = s.hxUrl, this.hxHeaders = s.hxHeaders, this.hxTrigger = s.hxTrigger || "load", this.visible = !0, this.ensureContainer(), r(), n(), this.triggerEl && (Ae(this.triggerEl), this.triggerMode === "click" && (this.triggerEl.setAttribute("aria-haspopup", "true"), this.triggerEl.setAttribute("aria-expanded", "true"), this.bindPopupKeyboard())), i.nextTick(() => {
         this.updatePosition(), this.focusPopupIfNeeded();
       });
     },
@@ -1556,7 +1556,7 @@ const ee = "uno-tooltip-content", Ae = (i) => {
     ensureContainer() {
       const o = "uno-tooltip-manager";
       if (document.getElementById(o)) return;
-      const s = b.options?.ui?.layers?.tooltip || S("TOOLTIP"), a = _e();
+      const s = b.options?.ui?.layers?.tooltip || $("TOOLTIP"), a = _e();
       V.ensureContainer(o, a, {
         "x-data": "{}",
         style: `position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: ${s};`
@@ -1567,43 +1567,43 @@ const ee = "uno-tooltip-content", Ae = (i) => {
   };
 }, De = (i) => {
   const e = (t, { expression: n, modifiers: r }, { evaluateLater: o, effect: s, cleanup: a }) => {
-    const c = n ? o(n) : null, l = (f) => (r.length > 0 && h.warn(
+    const c = n ? o(n) : null, l = (m) => (r.length > 0 && h.warn(
       "[Uno] x-uno-tooltip modifiers are deprecated in v2.0. Use configuration object instead."
-    ), { ...typeof f == "object" && f !== null ? f : f ? { content: f } : {}, element: t }), d = (f) => {
+    ), { ...typeof m == "object" && m !== null ? m : m ? { content: m } : {}, element: t }), d = (m) => {
       const v = i.store("uno")?.tooltip;
-      v && v.show(l(f));
-    }, m = (f) => {
+      v && v.show(l(m));
+    }, f = (m) => {
       const v = i.store("uno")?.tooltip;
-      v && (v.visible && v.triggerEl === t ? v.hide() : d(f));
+      v && (v.visible && v.triggerEl === t ? v.hide() : d(m));
     };
     let u = null;
     c && s(() => {
-      c((f) => {
-        u = f;
+      c((m) => {
+        u = m;
       });
     });
     const g = () => {
       if (n && u === null) return;
-      const f = l(u);
-      b.getConfig("tooltip", f).trigger === "hover" && d(u);
+      const m = l(u);
+      b.getConfig("tooltip", m).trigger === "hover" && d(u);
     }, w = () => {
-      const f = i.store("uno")?.tooltip;
-      f && f.triggerMode === "hover" && f.triggerEl === t && f.scheduleHide();
-    }, y = (f) => {
+      const m = i.store("uno")?.tooltip;
+      m && m.triggerMode === "hover" && m.triggerEl === t && m.scheduleHide();
+    }, y = (m) => {
       const v = l(u);
-      b.getConfig("tooltip", v).trigger === "click" && (f.preventDefault(), m(u));
+      b.getConfig("tooltip", v).trigger === "click" && (m.preventDefault(), f(u));
     }, p = () => {
       if (n && u === null) return;
-      const f = l(u), v = b.getConfig("tooltip", f);
+      const m = l(u), v = b.getConfig("tooltip", m);
       (v.trigger === "focus" || v.trigger === "hover") && d(u);
     }, x = () => {
-      const f = i.store("uno")?.tooltip;
-      !f || f.triggerEl !== t || (f.triggerMode === "focus" ? f.hide() : f.triggerMode === "hover" && !t.matches(":hover") && f.scheduleHide());
+      const m = i.store("uno")?.tooltip;
+      !m || m.triggerEl !== t || (m.triggerMode === "focus" ? m.hide() : m.triggerMode === "hover" && !t.matches(":hover") && m.scheduleHide());
     };
     t.addEventListener("mouseenter", g), t.addEventListener("mouseleave", w), t.addEventListener("click", y), t.addEventListener("focus", p), t.addEventListener("blur", x), a(() => {
       t.removeEventListener("mouseenter", g), t.removeEventListener("mouseleave", w), t.removeEventListener("click", y), t.removeEventListener("focus", p), t.removeEventListener("blur", x);
-      const f = i.store("uno")?.tooltip;
-      f && f.triggerEl === t && f.hide();
+      const m = i.store("uno")?.tooltip;
+      m && m.triggerEl === t && m.hide();
     });
   };
   i.directive("uno-tooltip", e);
@@ -1709,7 +1709,7 @@ const Pe = (i, e = {}) => {
   </template>
 `, ze = () => `
     <div :class="Uno.getStyle('notify', 'progressWrap')"
-         style="z-index: ${S("MAX")}"
+         style="z-index: ${$("MAX")}"
          x-show="$store.uno.notify.progressVisible"
          x-transition:enter="transition-opacity duration-200"
          x-transition:enter-start="opacity-0"
@@ -1794,11 +1794,11 @@ const Pe = (i, e = {}) => {
   },
   getContainerStyle() {
     return {
-      zIndex: b.options?.ui?.layers?.notify || S("NOTIFY")
+      zIndex: b.options?.ui?.layers?.notify || $("NOTIFY")
     };
   },
   getContainerClass(e) {
-    const t = b.getStyle("notify", "container"), n = Ie(e), r = Le(e);
+    const t = b.getStyle("notify", "container"), n = Te(e), r = Le(e);
     return [t, n, r.flexDir, r.alignItems].join(" ");
   },
   ensureContainer() {
@@ -1814,28 +1814,38 @@ const Pe = (i, e = {}) => {
   },
   show(e, t = {}) {
     this.ensureContainer();
-    const n = b.getConfig("notify", t), r = this.nextId++;
-    let o = e;
-    i.store("i18n") && typeof i.store("i18n").t == "function" && (o = i.store("i18n").t(e));
-    const s = n.duration !== void 0 ? n.duration : 3e3;
-    h.info("[Notify] Show:", { id: r, message: o, duration: s, config: n });
-    const a = {
-      id: r,
-      message: o,
+    const n = b.getConfig("notify", t);
+    let r = e;
+    i.store("i18n") && typeof i.store("i18n").t == "function" && (r = i.store("i18n").t(e));
+    const o = n.duration !== void 0 ? n.duration : 3e3, s = this.groups[n.position] || this.groups["top-right"], a = t.dedupeKey && s.find(
+      (d) => d.isVisible && d.type === n.type && d.dedupeKey === t.dedupeKey
+    );
+    if (a)
+      return a.message !== r && (a.message = r), a.duration > 0 && (this.pause(a.id), a.duration = o > 0 ? 8e3 : 0, a._remaining = a.duration, this._startDismiss(a)), a.id;
+    const c = this.nextId++;
+    h.info("[Notify] Show:", { id: c, message: r, duration: o, config: n });
+    const l = {
+      id: c,
+      message: r,
       isVisible: !0,
       // For x-show
       closable: !0,
-      duration: s,
+      duration: o,
       content: n.hxUrl ? "" : void 0,
       // Initialize content for HTMX-loaded content
       ...n,
       // 可暂停的自动关闭计时——保留剩余时长，hover/focus 期间不走表
-      _remaining: s,
+      _remaining: o,
       _timer: null,
       _startedAt: 0,
       _paused: { hover: !1, focus: !1 }
-    }, c = n.position || "top-right";
-    return this.groups[c] ? this.groups[c].push(a) : (this.groups["top-right"] || (this.groups["top-right"] = []), this.groups["top-right"].push(a)), this._startDismiss(this._findNotificationById(r)), r;
+    };
+    if (s.push(l), o > 0 && Number.isInteger(n.maxVisible) && n.maxVisible > 0) {
+      const d = s.filter((f) => f.isVisible && f.duration > 0);
+      for (const f of d.slice(0, Math.max(0, d.length - n.maxVisible)))
+        this.remove(f.id);
+    }
+    return this._startDismiss(this._findNotificationById(c)), c;
   },
   /**
    * 启动自动关闭计时。仅对 duration>0、可见、未暂停且未在计时的通知生效；
@@ -1868,10 +1878,17 @@ const Pe = (i, e = {}) => {
   remove(e) {
     const t = this._findNotificationById(e);
     if (t && t._timer && (clearTimeout(t._timer), t._timer = null), typeof document < "u") {
-      const n = document.querySelector(`[data-id="${e}"]`);
+      const n = document.querySelector(`[data-testid="notify-item"][data-id="${e}"]`);
       if (n && n.contains(document.activeElement)) {
-        const r = Array.from(document.querySelectorAll('[data-testid="notify-item"]')).filter((o) => o !== n).map((o) => o.querySelector("button")).find(Boolean);
-        r && r.focus();
+        const r = Array.from(document.querySelectorAll('[data-testid="notify-item"]')).filter((o) => {
+          const s = this._findNotificationById(Number(o.dataset.id));
+          return o !== n && s?.isVisible && s.closable;
+        }).map((o) => o.querySelector("button")).find(Boolean);
+        if (r) r.focus();
+        else {
+          const o = i.store("uno")?.box?.items.filter((a) => a.isOpen).at(-1), s = o && document.getElementById("uno-box-content-" + o.id);
+          s && (s.hasAttribute("tabindex") || s.setAttribute("tabindex", "-1"), s.focus({ preventScroll: !0 }));
+        }
       }
     }
     Object.keys(this.groups).forEach((n) => {
@@ -1949,7 +1966,7 @@ const qe = (i, e = {}) => {
     <template x-for="(item, index) in $store.uno.box.items" :key="item.id">
       <div :id="'uno-box-outer-container' + item.id"
            :class="[Uno.getStyle('box', 'itemWrapper'), $store.uno.box.getPositionClasses(item.position), 'col-start-1 row-start-1']"
-           :style="'z-index:' + (${b.options?.ui?.layers?.box || S("BOX")} + index * 10)"
+           :style="'z-index:' + (${b.options?.ui?.layers?.box || $("BOX")} + index * 10)"
            x-show="item.isOpen"
            x-transition:enter="ease-out duration-300"
            x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
@@ -2116,10 +2133,10 @@ const qe = (i, e = {}) => {
    */
   prompt(e, t = "", n = {}) {
     return new Promise((r) => {
-      const { onOk: o, onCancel: s, ...a } = n, c = "prompt-" + Math.random().toString(36).slice(2, 11), l = b.getStyle("box", "promptWrapper"), d = b.getStyle("box", "promptText"), m = b.getStyle("box", "promptInput"), u = b.dom.sanitize(e), g = b.dom.sanitize(t), w = `
+      const { onOk: o, onCancel: s, ...a } = n, c = "prompt-" + Math.random().toString(36).slice(2, 11), l = b.getStyle("box", "promptWrapper"), d = b.getStyle("box", "promptText"), f = b.getStyle("box", "promptInput"), u = b.dom.sanitize(e), g = b.dom.sanitize(t), w = `
         <div class="${l}">
           <label for="${c}" class="block ${d}">${u}</label>
-          <input id="${c}" type="text" class="${m}" value="${g}">
+          <input id="${c}" type="text" class="${f}" value="${g}">
         </div>
       `;
       this.open("confirm", {
@@ -2134,8 +2151,8 @@ const qe = (i, e = {}) => {
           if (y instanceof Promise)
             return y.then((x) => {
               if (x === !1) return !1;
-              const f = document.getElementById(c);
-              r(f ? f.value : null);
+              const m = document.getElementById(c);
+              r(m ? m.value : null);
             });
           const p = document.getElementById(c);
           r(p ? p.value : null);
@@ -2213,6 +2230,7 @@ const qe = (i, e = {}) => {
       opener: typeof document < "u" ? document.activeElement : null,
       // Internal state - start closed to trigger animation
       isOpen: !1,
+      _closing: !1,
       /**
        * B5 焦点还原：焦点仍在本 box 内（OK/Cancel/关闭按钮）或无处停留（body）时
        * 还原至 opener；焦点已被外部接管（如新弹窗/页面导航）时不抢占。
@@ -2229,7 +2247,7 @@ const qe = (i, e = {}) => {
        * Close this box dialog
        */
       close() {
-        this.onBeforeClose && this.onBeforeClose(), this.isOpen = !1;
+        this._closing = !0, this.onBeforeClose && this.onBeforeClose(), this.isOpen = !1;
         const u = i.store("uno")?.box;
         u && u.syncUnderlayInert(), this.restoreFocus();
         const g = typeof document < "u" ? document.getElementById("uno-box-outer-container" + this.id) : null, w = () => {
@@ -2248,10 +2266,10 @@ const qe = (i, e = {}) => {
       }
     };
     this.items.push(l), this.ensureContainer();
-    const d = this.items[this.items.length - 1], m = () => {
-      d.isOpen = !0, this.scheduleAutoFocus(d, i), this.syncUnderlayInert();
+    const d = this.items[this.items.length - 1], f = () => {
+      d._closing || (d.isOpen = !0, this.scheduleAutoFocus(d, i), this.syncUnderlayInert());
     };
-    return i && typeof i.nextTick == "function" && i.nextTick(m), d;
+    return i && typeof i.nextTick == "function" && i.nextTick(f), d;
   },
   /**
    * Handle extra button click
@@ -2340,7 +2358,7 @@ const qe = (i, e = {}) => {
     }
     const n = document.getElementById("uno-box-manager");
     Array.from(document.body.children).forEach((r) => {
-      r === n || r.hasAttribute("inert") || (r.setAttribute("inert", ""), t.add(r));
+      r === n || r.matches("#uno-notify-container, [data-uno-live]") || r.hasAttribute("inert") || (r.setAttribute("inert", ""), t.add(r));
     });
   },
   /**
@@ -2357,7 +2375,7 @@ const qe = (i, e = {}) => {
    * @returns {string} CSS classes
    */
   getPositionClasses(e) {
-    return Te(e);
+    return Ie(e);
   },
   /**
    * Handle HTMX content load completion
@@ -2423,14 +2441,14 @@ const qe = (i, e = {}) => {
     const r = {
       "x-data": "{}",
       class: "relative",
-      style: `z-index: ${b.options?.ui?.layers?.box || S("BOX")};`,
+      style: `z-index: ${b.options?.ui?.layers?.box || $("BOX")};`,
       "x-show": "$store.uno.box.items.length > 0",
       "x-cloak": ""
       // Hide until Alpine is ready
     }, o = je(), s = b.dom.ensureContainer(e, o, r);
     return s && i && typeof i.initTree == "function" && i.initTree(s), s;
   }
-}), Ye = (i) => {
+}), Ne = (i) => {
   i.directive("uno-trap", (e, { expression: t }, { cleanup: n, evaluateLater: r }) => {
     if (t)
       r(t)((s) => {
@@ -2460,7 +2478,7 @@ const qe = (i, e = {}) => {
     e.addEventListener("click", s), r(() => e.removeEventListener("click", s));
   });
 };
-const Ne = (i, e = {}) => {
+const Ye = (i, e = {}) => {
   const t = {
     defaultWidth: 400,
     defaultPosition: "center",
@@ -2471,7 +2489,7 @@ const Ne = (i, e = {}) => {
   };
   b.registerPluginDefaults("box", { ...t, ...e.plugins?.box, ...e.box });
   const n = Ve(i);
-  H(i, "box", n), Ye(i);
+  H(i, "box", n), Ne(i);
 }, se = {
   // --- Standard Types ---
   email: /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/,
@@ -2495,8 +2513,8 @@ const Ne = (i, e = {}) => {
   strongpwd: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,80}$/
   // Password must be 8-80 chars, contain letters, numbers, and at least 1 special char (@$!%*#?&)
 };
-let We = 0, Xe = 0;
-const W = () => typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", Ke = (i, e) => {
+let We = 0, Ke = 0;
+const W = () => typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", Xe = (i, e) => {
   const t = i.labels && i.labels[0] || i.closest && i.closest("label");
   if (t && t.textContent.trim()) return t.textContent.trim();
   const n = i.getAttribute && i.getAttribute("aria-label");
@@ -2701,9 +2719,9 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
     o.className = "ui-error-summary-title", o.id = r, o.textContent = this.getI18nMsg("valid.summary_title") || "Please fix the following problems", n.appendChild(o);
     const s = document.createElement("ul");
     return s.className = "ui-error-summary-list", t.forEach(({ input: a, fieldName: c }) => {
-      a.id || (a.id = `valid-field-${++Xe}`);
-      const l = a.id, d = this.errors[c] || "", m = Ke(a, c), u = document.createElement("a");
-      u.className = "ui-error-summary-link", u.setAttribute("href", `#${l}`), u.textContent = m && m !== d ? `${m}: ${d}` : d, u.addEventListener("click", (w) => {
+      a.id || (a.id = `valid-field-${++Ke}`);
+      const l = a.id, d = this.errors[c] || "", f = Xe(a, c), u = document.createElement("a");
+      u.className = "ui-error-summary-link", u.setAttribute("href", `#${l}`), u.textContent = f && f !== d ? `${f}: ${d}` : d, u.addEventListener("click", (w) => {
         w.preventDefault();
         const y = document.getElementById(l) || a;
         y && (y.focus({ preventScroll: !0 }), y.scrollIntoView({ behavior: W(), block: "center" }));
@@ -2781,7 +2799,7 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
   t && (t.insertBefore(i, e), t.removeChild(e));
 }, et = (i) => `${i}-error`, ae = (i, e) => {
   i.id || (i.id = et(e)), i.hasAttribute("role") || i.setAttribute("role", "alert");
-}, X = (i, e) => {
+}, K = (i, e) => {
   if (!e.id) return;
   const t = (i.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
   t.includes(e.id) || t.push(e.id), i.setAttribute("aria-describedby", t.join(" "));
@@ -2797,7 +2815,7 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
     if (s.autoError !== !1) {
       const u = `$store.uno.valid.errors['${o}']`, g = `[x-text="${u.replace(/"/g, '\\"')}"]`, w = e.form || e.closest("form"), y = w ? w.querySelector(g) : document.querySelector(g);
       if (y)
-        ae(y, o), X(e, y);
+        ae(y, o), K(e, y);
       else {
         let p;
         if (typeof s.createErrorElement == "function")
@@ -2807,7 +2825,7 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
           const x = s.errorClass || a.helperText || "text-xs text-red-500 mt-1";
           p.className = x;
         }
-        p && (ae(p, o), e.after(p), i.initTree(p), X(e, p));
+        p && (ae(p, o), e.after(p), i.initTree(p), K(e, p));
       }
     }
     const c = t ? n(t) : () => {
@@ -2825,17 +2843,17 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
           const p = y.max !== void 0 ? y.max : y.maxLength;
           if (y.stopOnMax === !0 && p !== void 0 && e.setAttribute("maxlength", p), y.showCounter === !0 && p !== void 0) {
             const x = `${o}-counter`;
-            let f = document.getElementById(x);
+            let m = document.getElementById(x);
             const v = Je(e);
-            f || (f = document.createElement("span"), f.id = x, f.className = "absolute bottom-1 end-2 text-xs text-gray-600 dark:text-gray-400 pointer-events-none transition-colors duration-200"), f.parentElement !== v && e.after(f), X(e, f);
+            m || (m = document.createElement("span"), m.id = x, m.className = "absolute bottom-1 end-2 text-xs text-gray-600 dark:text-gray-400 pointer-events-none transition-colors duration-200"), m.parentElement !== v && e.after(m), K(e, m);
             const C = () => {
               const E = e.value.length;
-              f.textContent = `${E}/${p}`;
+              m.textContent = `${E}/${p}`;
               const k = g.getI18nMsg ? g.getI18nMsg("valid.counter", { current: E, max: p }) : null;
-              f.setAttribute("aria-label", k || `${E}/${p}`), E > p ? (f.classList.add("text-red-600", "dark:text-red-400"), f.classList.remove("text-gray-600", "dark:text-gray-400")) : (f.classList.remove("text-red-600", "dark:text-red-400"), f.classList.add("text-gray-600", "dark:text-gray-400"));
+              m.setAttribute("aria-label", k || `${E}/${p}`), E > p ? (m.classList.add("text-red-600", "dark:text-red-400"), m.classList.remove("text-gray-600", "dark:text-gray-400")) : (m.classList.remove("text-red-600", "dark:text-red-400"), m.classList.add("text-gray-600", "dark:text-gray-400"));
             };
             C(), e.addEventListener("input", C), r(() => {
-              e.removeEventListener("input", C), f && f.parentNode && f.parentNode.removeChild(f), Qe(e, v);
+              e.removeEventListener("input", C), m && m.parentNode && m.parentNode.removeChild(m), Qe(e, v);
             });
           }
         }
@@ -2843,11 +2861,11 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
     }) : l([]);
     const d = () => {
       i.store("uno").valid.validate(o, e.value, "input");
-    }, m = () => {
+    }, f = () => {
       i.store("uno").valid.validate(o, e.value, "blur");
     };
-    e.addEventListener("input", d), e.addEventListener("blur", m), r(() => {
-      e.removeEventListener("input", d), e.removeEventListener("blur", m);
+    e.addEventListener("input", d), e.addEventListener("blur", f), r(() => {
+      e.removeEventListener("input", d), e.removeEventListener("blur", f);
     });
   }), typeof document < "u" && (document.body.addEventListener("htmx:confirm", async (e) => {
     const t = e.detail.elt, n = t.tagName === "FORM" ? t : t.closest("form");
@@ -2860,7 +2878,7 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
       }
     }
   }), document.body.addEventListener("htmx:afterRequest", (e) => {
-    const t = K(e);
+    const t = X(e);
     if (t && t.status === 422)
       try {
         const n = JSON.parse(t.text);
@@ -2971,32 +2989,32 @@ const nt = (i, e = {}) => {
     }
     const s = n(t);
     let a = null;
-    const c = (m) => typeof m == "object" && m !== null ? { ...m } : typeof m == "string" ? { name: m } : null;
-    s((m) => {
-      const u = c(m);
+    const c = (f) => typeof f == "object" && f !== null ? { ...f } : typeof f == "string" ? { name: f } : null;
+    s((f) => {
+      const u = c(f);
       if (!u) {
-        h.warn("[Uno] x-uno-tab directive value must be a string or object", m);
+        h.warn("[Uno] x-uno-tab directive value must be a string or object", f);
         return;
       }
       u.group || (u.group = "default"), a = u, u.name && (i.store("uno").tab.register(u.name, u.group), e.setAttribute("role", "tab"), e.id || (e.id = "tab-" + u.name), e.setAttribute("aria-controls", u.panel || "panel-" + u.name));
     }), r(() => {
       if (!a || !a.name) return;
-      const m = i.store("uno").tab.isActive(a.name, a.group);
-      e.setAttribute("aria-selected", m ? "true" : "false"), e.setAttribute("tabindex", m ? "0" : "-1");
+      const f = i.store("uno").tab.isActive(a.name, a.group);
+      e.setAttribute("aria-selected", f ? "true" : "false"), e.setAttribute("tabindex", f ? "0" : "-1");
     });
-    const l = (m) => {
-      m.preventDefault(), s((u) => {
+    const l = (f) => {
+      f.preventDefault(), s((u) => {
         const g = c(u);
         g && (g.group || (g.group = "default"), a = g, g.name && i.store("uno").tab.activate(g));
       });
-    }, d = (m) => {
-      if (m.key === " " || m.key === "Spacebar") {
-        m.preventDefault(), m.repeat || e.click();
+    }, d = (f) => {
+      if (f.key === " " || f.key === "Spacebar") {
+        f.preventDefault(), f.repeat || e.click();
         return;
       }
-      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(m.key) || !a || !a.name) return;
-      m.preventDefault();
-      const u = i.store("uno").tab, g = e.closest("[dir]") || document.documentElement, y = typeof getComputedStyle == "function" && getComputedStyle(g).direction === "rtl" ? m.key === "ArrowRight" ? "ArrowLeft" : m.key === "ArrowLeft" ? "ArrowRight" : m.key : m.key, p = u.rotate(a.group, a.name, y);
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(f.key) || !a || !a.name) return;
+      f.preventDefault();
+      const u = i.store("uno").tab, g = e.closest("[dir]") || document.documentElement, y = typeof getComputedStyle == "function" && getComputedStyle(g).direction === "rtl" ? f.key === "ArrowRight" ? "ArrowLeft" : f.key === "ArrowLeft" ? "ArrowRight" : f.key : f.key, p = u.rotate(a.group, a.name, y);
       if (!p) return;
       const x = document.getElementById("tab-" + p);
       x && (x.focus(), x.click());
@@ -3019,7 +3037,7 @@ const rt = (i, e = {}) => {
 };
 b.dom = V;
 typeof window < "u" && (window.Uno = b);
-b.use(Se).use(Pe).use(qe).use(Ne).use(nt).use(rt);
+b.use($e).use(Pe).use(qe).use(Ye).use(nt).use(rt);
 if (typeof window < "u") {
   const i = () => {
     window.Alpine && !b.initialized && b.init(window.Alpine);
@@ -3035,7 +3053,7 @@ if (typeof window < "u") {
 export {
   V as DomManager,
   b as Uno,
-  Ne as box,
+  Ye as box,
   b as default,
   qe as notify,
   rt as tab,

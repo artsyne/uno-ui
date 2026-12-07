@@ -50,10 +50,17 @@ describe('Box background inert isolation', () => {
   }
 
   it('模态顶层 → 背景 body 子节点 inert，管理器除外', () => {
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<div id="uno-notify-container"></div><div data-uno-live></div>'
+    )
     addDialog('A')
     boxStore.syncUnderlayInert()
     expect(document.getElementById('hdr').hasAttribute('inert')).toBe(true)
     expect(document.getElementById('app').hasAttribute('inert')).toBe(true)
+    for (const live of document.querySelectorAll('#uno-notify-container, [data-uno-live]')) {
+      expect(live.hasAttribute('inert')).toBe(false)
+    }
     expect(manager().hasAttribute('inert')).toBe(false)
   })
 

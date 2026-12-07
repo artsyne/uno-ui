@@ -10,7 +10,23 @@ describe('Notify axe scan (a11y gate)', () => {
     const { Alpine } = await bootUno()
     const notify = Alpine.store('uno').notify
 
-    notify.success('Saved successfully')
+    const opts = { dedupeKey: 'save' }
+    const id = notify.success('Saved successfully', opts)
+    await tick(150)
+    const node = document.querySelector('[data-testid="notify-item"]')
+    const live = node.querySelector('[aria-live]')
+    const changes = []
+    const observer = new MutationObserver((records) => changes.push(...records))
+    observer.observe(live, { childList: true, characterData: true, subtree: true })
+    expect(notify.success('Saved successfully', opts)).toBe(id)
+    await tick(30)
+    expect(changes).toHaveLength(0)
+    observer.disconnect()
+    notify.success('Updated', opts)
+    notify.error('Another error')
+    await tick(150)
+    expect(document.querySelectorAll('[data-testid="notify-item"]')).toHaveLength(2)
+    expect(node.textContent).toContain('Updated')
     await tick(150)
 
     // 前置断言：通知项确已水合渲染（防扫描空 DOM 假绿）

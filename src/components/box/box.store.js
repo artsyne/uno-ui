@@ -232,6 +232,7 @@ export const createBoxStore = (Alpine) => ({
 
       // Internal state - start closed to trigger animation
       isOpen: false,
+      _closing: false,
 
       /**
        * B5 焦点还原：焦点仍在本 box 内（OK/Cancel/关闭按钮）或无处停留（body）时
@@ -252,6 +253,7 @@ export const createBoxStore = (Alpine) => ({
        * Close this box dialog
        */
       close() {
+        this._closing = true
         // Execute onBeforeClose callback
         if (this.onBeforeClose) {
           this.onBeforeClose()
@@ -309,6 +311,8 @@ export const createBoxStore = (Alpine) => ({
     const reactiveItem = this.items[this.items.length - 1]
 
     const openNow = () => {
+      // A fast rejected content request can close the box before Alpine opens it.
+      if (reactiveItem._closing) return
       reactiveItem.isOpen = true
 
       this.scheduleAutoFocus(reactiveItem, Alpine)
@@ -453,7 +457,12 @@ export const createBoxStore = (Alpine) => ({
     const manager = document.getElementById('uno-box-manager')
     Array.from(document.body.children).forEach((el) => {
       // 管理器承载活动弹窗，不可 inert；已 inert 的节点（含应用自设）跳过以保留原状态
-      if (el === manager || el.hasAttribute('inert')) return
+      if (
+        el === manager ||
+        el.matches('#uno-notify-container, [data-uno-live]') ||
+        el.hasAttribute('inert')
+      )
+        return
       el.setAttribute('inert', '')
       tracked.add(el)
     })

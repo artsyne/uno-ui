@@ -183,7 +183,6 @@ export const createNotifyStore = (Alpine) => ({
   show(message, opts = {}) {
     this.ensureContainer()
     const config = Uno.getConfig('notify', opts)
-    const id = this.nextId++
 
     // i18n support: if message is a key, try to translate it
     let text = message
@@ -194,6 +193,24 @@ export const createNotifyStore = (Alpine) => ({
     // Default duration 3000ms, unless explicitly set to 0 or another value
     const duration = config.duration !== undefined ? config.duration : 3000
 
+    const group = this.groups[config.position] || this.groups['top-right']
+    const existing =
+      opts.dedupeKey &&
+      group.find(
+        (item) => item.isVisible && item.type === config.type && item.dedupeKey === opts.dedupeKey
+      )
+    if (existing) {
+      if (existing.message !== text) existing.message = text
+      if (existing.duration > 0) {
+        this.pause(existing.id)
+        existing.duration = duration > 0 ? 8000 : 0
+        existing._remaining = existing.duration
+        this._startDismiss(existing)
+      }
+      return existing.id
+    }
+
+    const id = this.nextId++
     log.info('[Notify] Show:', { id, message: text, duration, config })
 
     const notification = {
@@ -211,15 +228,13 @@ export const createNotifyStore = (Alpine) => ({
       _paused: { hover: false, focus: false }
     }
 
-    const position = config.position || 'top-right'
-    if (!this.groups[position]) {
-      // Fallback or create
-      if (!this.groups['top-right']) this.groups['top-right'] = []
-      this.groups['top-right'].push(notification)
-    } else {
-      this.groups[position].push(notification)
+    group.push(notification)
+    if (duration > 0 && Number.isInteger(config.maxVisible) && config.maxVisible > 0) {
+      const transient = group.filter((item) => item.isVisible && item.duration > 0)
+      for (const item of transient.slice(0, Math.max(0, transient.length - config.maxVisible))) {
+        this.remove(item.id)
+      }
     }
-
     // Auto dismiss（经响应式代理启动，pause/resume 与 remove 操作同一对象）
     this._startDismiss(this._findNotificationById(id))
 
@@ -278,13 +293,26 @@ export const createNotifyStore = (Alpine) => ({
       closing._timer = null
     }
     if (typeof document !== 'undefined') {
-      const el = document.querySelector(`[data-id="${id}"]`)
+      const el = document.querySelector(`[data-testid="notify-item"][data-id="${id}"]`)
       if (el && el.contains(document.activeElement)) {
         const next = Array.from(document.querySelectorAll('[data-testid="notify-item"]'))
-          .filter((n) => n !== el)
+          .filter((n) => {
+            const item = this._findNotificationById(Number(n.dataset.id))
+            return n !== el && item?.isVisible && item.closable
+          })
           .map((n) => n.querySelector('button'))
           .find(Boolean)
         if (next) next.focus()
+        else {
+          const top = Alpine.store('uno')
+            ?.box?.items.filter((item) => item.isOpen)
+            .at(-1)
+          const content = top && document.getElementById('uno-box-content-' + top.id)
+          if (content) {
+            if (!content.hasAttribute('tabindex')) content.setAttribute('tabindex', '-1')
+            content.focus({ preventScroll: true })
+          }
+        }
       }
     }
 

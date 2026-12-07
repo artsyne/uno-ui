@@ -3,7 +3,7 @@
  * Built on Alpine.js and Tailwind CSS.
  *
  * @module uno
- * @version 0.10.1
+ * @version 0.11.0
  * @license MIT
  */
 

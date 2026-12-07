@@ -223,6 +223,12 @@ describe('Box Component', () => {
       expect(item.content).not.toContain('<script>')
     })
 
+    it('does not reopen when closed before the deferred open callback', () => {
+      const item = boxStore.open({ title: 'Move entry' })
+      item.close()
+      vi.runAllTimers()
+      expect(item.isOpen).toBe(false)
+    })
     it('should set isOpen to false initially', () => {
       const item = boxStore.open('dialog')
       expect(item.isOpen).toBe(false)

@@ -1,7 +1,7 @@
 /**
  * Type definitions for Uno UI
  *
- * @version 0.10.1
+ * @version 0.11.0
  * @license MIT
  */
 
@@ -590,6 +590,7 @@ declare module '@artsyne/uno-ui' {
    * Notify plugin default configuration
    */
   export interface NotifyPluginDefaults {
+    maxVisible?: number | null
     duration?: number
     position?: NotifyPosition
   }
@@ -598,6 +599,7 @@ declare module '@artsyne/uno-ui' {
    * Notify options
    */
   export interface NotifyOptions {
+    dedupeKey?: string | null
     /** Notification type */
     type?: NotifyType
     /** Position */

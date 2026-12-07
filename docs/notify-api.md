@@ -170,7 +170,15 @@ See [HTMX integration](htmx.md#bindnotifytohtmx) for options and server headers.
 The role and live-region attributes sit on the message text and the HTMX content wrapper, not the
 whole item, so action buttons are not re-announced. The close button is an icon-only button with a
 visually hidden label from the `box.close` i18n key. Notifications do not steal focus; closing a
-focused notification hands focus to another visible notification.
+focused notification hands focus to another visible notification or the top open dialog's content.
+
+Set `Uno.setConfig({ notify: { maxVisible: 3 } })` to keep the three newest transient
+notifications per position. The default is unlimited. Persistent notifications are exempt.
+
+Repeated `notify.error(message, { dedupeKey: 'save', duration: 8000 })` calls reuse
+the visible toast with the same position, type and nonempty key and return its ID.
+Changed text updates in place. A transient hit restarts the eight-second timer, respecting
+hover and focus pauses. Passing `duration: 0` makes the toast persistent until closed.
 
 The global progress bar is visual only; it has no `progressbar` role in the current template.
 

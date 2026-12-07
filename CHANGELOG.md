@@ -15,6 +15,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   security policy. The root README now defaults to English with a Chinese translation; all other
   documentation is English.
 
+## [0.11.0]
+
+- Notify supports optional per-call `dedupeKey` and per-position transient limits via
+  `notify.maxVisible`. Repeated transient messages restart an eight-second timer and can
+  become persistent.
+- Modal background isolation preserves Notify and host live regions marked `data-uno-live`.
+  Closing a focused toast hands focus to the top open box when no other toast can receive it.
+
 ## [0.10.1] - 2026-11-17
 
 ### Added
