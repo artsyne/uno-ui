@@ -114,6 +114,7 @@ overlap.
 | `type` | `'info' \| 'success' \| 'warning' \| 'error'` | none | Controls the background, icon colour and announcement politeness. There is no default; pass a type for a styled notification. |
 | `duration` | `number` | `3000` (`0` for `error()`) | Auto-dismiss after this many milliseconds. `0` disables auto-dismiss. Auto-dismiss pauses on hover/focus and resumes with the remaining time. |
 | `position` | `NotifyPosition` | `'top-right'` | Screen position. Unknown values fall back to the `top-right` group. |
+| `dedupeKey` | `string` | — | Reuse a visible toast with the same position, type and nonempty key instead of creating a new one; returns its ID. Changed text updates in place; a transient hit restarts the eight-second timer. |
 | `closable` | `boolean` | `true` | Show the close button. |
 | `icon` | `string` | — | CSS class string for an `<i>` element, for example `fas fa-check`. The icon is only rendered when set. |
 | `hxUrl` | `string` | — | Load content with HTMX into the notification. |
@@ -199,6 +200,7 @@ The global progress bar is visual only; it has no `progressbar` role in the curr
 
 | Version | Date | Changes |
 | :--- | :--- | :--- |
+| 0.10.2 | 2026-12-07 | Per-call `dedupeKey` reuse; `notify.maxVisible` transient limit per position; closing a focused toast hands focus to the top open dialog when no other toast can receive it; modal isolation preserves Notify and `data-uno-live` regions. |
 | 0.10.1 | 2026-11-17 | `error()` persistent by default; auto-dismiss pauses on hover/focus and resumes remaining; live region on message text/HTMX wrapper; focus handoff on close. |
 | 0.10.0 | 2026-11-09 | Announcement politeness graded by type; close-button name uses Uno i18n. |
 | 0.9.0 | 2026-08-26 | Added `beginProgress()` / `endProgress()`; fixed `remove()` hiding via `isVisible`. |

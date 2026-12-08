@@ -8,6 +8,7 @@ the changelog.
 
 | Version | Date | Main theme |
 | :--- | :--- | :--- |
+| 0.10.2 | 2026-12-07 | Notify dedupe and transient limits, modal background isolation preserves live regions, toast focus handoff to dialog |
 | 0.10.1 | 2026-11-17 | Accessibility refinements: Box naming/inert, Tooltip focus hints, Notify persistence, Tab Space, Valid summary links |
 | 0.10.0 | 2026-11-09 | Accessibility contracts, Box fill mode, Tooltip offset function and sizing |
 | 0.9.0 | 2026-08-26 | Box extra buttons, Notify progress tracking, Tooltip fixes |
@@ -17,6 +18,36 @@ the changelog.
 
 TypeScript definitions have been part of the package since 0.6.0 according to the changelog and
 the `types/index.d.ts` header. Older README text that said "0.7.0+" was inaccurate.
+
+## Upgrading to 0.10.2
+
+0.10.2 is additive and opt-in; no public API breaks. The notable changes are:
+
+### Notify
+
+- `dedupeKey` is a new per-call option. Without it, behaviour is unchanged. With it, repeated
+  calls that share position, type and a nonempty key reuse the visible toast (text updates in
+  place, a transient hit restarts an eight-second timer) instead of stacking new toasts.
+- `notify.maxVisible` is a new config key, unlimited by default. Set it to cap the newest
+  transient toasts per position; persistent (`duration: 0`) toasts are exempt. Hosts that enable
+  it should keep persistent errors outside the cap so blocking failures are never hidden.
+- Closing a focused toast now hands focus to another visible closable toast, or to the top open
+  dialog's content when no other toast can receive it. Hosts that mount dialogs should ensure the
+  content root is focusable (the component sets `tabindex="-1"` when absent).
+
+### Box
+
+- Modal background isolation now exempts `#uno-notify-container` and any host live region marked
+  `data-uno-live`, so toasts stay clickable and announceable while a modal is open. Hosts that
+  render their own live regions outside the box manager should mark them `data-uno-live` to keep
+  them active during modals.
+- A content request rejected before the box opens no longer leaves a closed box visible.
+
+### Upgrade check
+
+- Existing `notify.show/error/...` calls without `dedupeKey` behave as before.
+- If you enable `maxVisible`, verify persistent errors remain visible under load.
+- Mark host live regions `data-uno-live` if they must survive modal background isolation.
 
 ## Upgrading to 0.10.1
 

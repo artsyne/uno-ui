@@ -29,7 +29,7 @@ contracts are covered by component tests for Box, Tab, Tooltip and Valid. See
 | Initial focus | First visible input/textarea/select when `autoFocus` is `true`; otherwise the title heading, or the container. Focus never lands on the floating close button. |
 | Focus trap | `x-uno-trap` cycles Tab/Shift+Tab, including DOM-order-aware wrapping from the neutral target. |
 | Focus restore | Closing restores focus to the opener when focus is still inside the dialog or has fallen to `body`. |
-| Stacking | Underlay dialogs receive `inert` and `aria-hidden="true"`. A topmost modal also isolates the page background (the `<body>` children outside `#uno-box-manager`) with native `inert`; close restores only the nodes the component inented, and `closeAll()` restores the background too. |
+| Stacking | Underlay dialogs receive `inert` and `aria-hidden="true"`. A topmost modal also isolates the page background (body children except `#uno-box-manager`, `#uno-notify-container` and `[data-uno-live]`) with native `inert`; close restores only the nodes the component inented, and `closeAll()` restores the background too. |
 | Dismissal | `closeOnEsc` and `closeOnOverlayClick` are opt-in (`false` by default); Escape is consumed only by the topmost open box, and an open tooltip consumes it first. The close button is always present unless `showCloseButton: false`. |
 | Buttons | OK, Cancel and extra buttons are real `<button type="button">` elements with visible text. |
 
@@ -43,7 +43,7 @@ that in mind for very short dialogs.
 | Live region | `role="alert"` + `aria-live="assertive"` for `error`/`warning`; `role="status"` + `aria-live="polite"` for `success`/`info`. |
 | Announcement | The live region sits on the message text and the HTMX content wrapper, not the whole item, so the message is announced when it appears but action buttons are not re-announced. |
 | Close button | Icon-only button with a visually hidden label from `box.close`. |
-| Focus | Notifications never steal focus; closing a focused notification hands focus to another visible notification. |
+| Focus | Notifications never steal focus; closing a focused notification hands focus to another visible closable notification, otherwise to the top open dialog's content. |
 | Persistence | `error()` is persistent by default (`duration: 0`); auto-dismiss pauses on hover/focus and resumes with the remaining time. |
 | Progress bar | Visual only; it has no `progressbar` role in the current template. |
 

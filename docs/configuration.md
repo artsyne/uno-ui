@@ -141,6 +141,7 @@ These are the built-in values registered by each plugin and then merged with use
 | :--- | :--- | :--- | :--- |
 | `duration` | `number` | `3000` | Auto-dismiss delay in milliseconds. `0` disables it. |
 | `position` | `NotifyPosition` | `'top-right'` | Default container position. |
+| `maxVisible` | `number` | unlimited | Cap on visible transient notifications per position; the oldest transient beyond the cap is removed. Persistent (`duration: 0`) notifications are exempt. |
 
 `type` has no registered default. If you call `notify.show('Saved')` without a `type`, the
 notification renders without a type-specific background or icon. Pass `type: 'info'` (or one

@@ -7,21 +7,23 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Documentation
+## [0.10.2] - 2026-12-07
 
-- Restructured the documentation under `docs/`, added getting-started, concepts, configuration,
-  i18n, theming, HTMX, CSP, accessibility, troubleshooting and migration guides, rewrote the
-  component API pages against the 0.10.0 source, and added community issue/PR templates and a
-  security policy. The root README now defaults to English with a Chinese translation; all other
-  documentation is English.
+### Added
 
-## [0.11.0]
+- **Notify**: optional per-call `dedupeKey` reuses a visible toast with the same position and
+  type, updates its text in place and restarts an eight-second timer (respecting hover/focus
+  pauses); passing `duration: 0` makes the reused toast persistent.
+- **Notify**: `notify.maxVisible` caps the newest transient toasts per position; persistent
+  toasts are exempt. The default is unlimited.
 
-- Notify supports optional per-call `dedupeKey` and per-position transient limits via
-  `notify.maxVisible`. Repeated transient messages restart an eight-second timer and can
-  become persistent.
-- Modal background isolation preserves Notify and host live regions marked `data-uno-live`.
-  Closing a focused toast hands focus to the top open box when no other toast can receive it.
+### Fixed
+
+- **Box**: modal background isolation preserves `#uno-notify-container` and host live regions
+  marked `data-uno-live`, so toasts stay clickable and announceable while a modal is open.
+- **Box**: a content request rejected before the box opens no longer leaves a closed box visible.
+- **Notify**: closing a focused toast hands focus to another visible closable toast, otherwise
+  to the top open dialog's content.
 
 ## [0.10.1] - 2026-11-17
 
@@ -106,6 +108,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Component-level axe scanning over all five components with real Alpine hydration, wired into
   CI.
+
+### Documentation
+
+- Restructured the documentation under `docs/`, added getting-started, concepts, configuration,
+  i18n, theming, HTMX, CSP, accessibility, troubleshooting and migration guides, rewrote the
+  component API pages against the 0.10.0 source, and added community issue/PR templates and a
+  security policy. The root README now defaults to English with a Chinese translation; all other
+  documentation is English.
 
 ## [0.9.0] - 2026-08-26
 
