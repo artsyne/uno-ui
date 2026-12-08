@@ -1,13 +1,13 @@
-# Uno UI 0.10.1 — Open Source Release
+# Uno UI 0.10.2 — Open Source Release
 
-Uno UI is open source under the MIT License. `0.10.1` is a follow-up to the first public npm
-release, refining the accessibility contracts across all five components.
+Uno UI is open source under the MIT License. `0.10.2` is an additive release focused on Notify
+deduplication, transient visibility limits, and modal/live-region interaction.
 
 | Item | Value |
 | :--- | :--- |
 | Package | `@artsyne/uno-ui` |
-| Version | `0.10.1` |
-| Release date | 2026-11-17 |
+| Version | `0.10.2` |
+| Release date | 2026-12-07 |
 | License | MIT |
 | Repository | https://github.com/artsyne/uno-ui |
 | npm | https://www.npmjs.com/package/@artsyne/uno-ui |
@@ -29,24 +29,24 @@ npm install @artsyne/uno-ui alpinejs
 ```
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@artsyne/uno-ui@0.10.1/dist/uno.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@artsyne/uno-ui@0.10.2/dist/uno.umd.js" defer></script>
 ```
 
 Load Uno before Alpine. See [Getting Started](docs/getting-started.md) for the full setup,
 including Tailwind CSS 4 `@source` configuration.
 
-## 0.10.1 highlights
+## 0.10.2 highlights
 
-- **Box**: accessible name resolution with `labelledBy`, a localized fallback, native `inert`
-  isolation of the page background for the topmost modal, and no backdrop/trap for non-modal
-  dialogs.
-- **Tooltip**: hover hints also respond to keyboard focus; all triggers associate
-  `aria-describedby`; delayed hides are cancelled when switching triggers.
-- **Notify**: `error()` is persistent by default; auto-dismiss pauses on hover/focus and resumes
-  with the remaining time; live regions exclude action buttons; focus hands off on close.
-- **Tab**: anchor tabs activate on Space with scroll prevention and key-repeat guarding.
-- **Valid**: error-summary links carry the field name and target the real control, with
-  reduced-motion-aware scrolling.
+- **Notify**: optional `dedupeKey` reuses a visible toast with the same position and type,
+  updates its text in place, and restarts an eight-second timer (respecting hover/focus pauses).
+- **Notify**: `notify.maxVisible` caps the newest transient toasts per position; persistent
+  notifications are exempt. The default is unlimited.
+- **Notify**: closing a focused toast hands focus to another visible closable toast, otherwise to
+  the top open dialog's content.
+- **Box**: modal background isolation preserves `#uno-notify-container` and host live regions
+  marked `data-uno-live`, so notifications stay clickable and announceable.
+- **Box**: a content request rejected before the dialog opens no longer leaves a closed box
+  visible.
 
 ## Project highlights
 
