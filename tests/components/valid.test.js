@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { TextEncoder, TextDecoder } from 'util'
-// JSDOM 在模块加载阶段引入，避免冷启动时占用 beforeEach 的 10s 钩子预算。
+// JSDOM is imported at module load time to avoid consuming the beforeEach 10s hook budget on cold start.
 import { JSDOM } from 'jsdom'
 
 global.TextEncoder = TextEncoder

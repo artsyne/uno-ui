@@ -12,7 +12,7 @@ export const createBoxStore = (Alpine) => ({
    */
   stack: [],
 
-  // 记录本组件 inert 过的背景节点，关闭时只恢复这些节点，保留应用原有 inert 状态。
+  // Track background nodes this component made inert; on close only restore these nodes, preserving the app's original inert state.
   _backgroundInert: new Set(),
 
   // ============================================================
@@ -95,7 +95,7 @@ export const createBoxStore = (Alpine) => ({
       const escapedMessage = Uno.dom.sanitize(message)
       const escapedDefaultValue = Uno.dom.sanitize(defaultValue)
 
-      // 可见 label 即提示文案本身（label[for] 关联输入框），读屏与视觉共用同一名称
+      // The visible label is the prompt text itself (label[for] associates it with the input); screen readers and sighted users share the same name
       const content = `
         <div class="${wrapperClass}">
           <label for="${id}" class="block ${textClass}">${escapedMessage}</label>
@@ -182,8 +182,8 @@ export const createBoxStore = (Alpine) => ({
       id,
       type,
       title: config.title || '',
-      // 外部/内容内标题元素 id（aria-labelledby 优先于 title 与通用兜底名），
-      // 供阅读弹窗等「标题在异步内容里」的场景关联真实标题，避免重复展示
+      // id of an external/in-content title element (aria-labelledby takes precedence over title and the generic fallback name),
+      // lets dialogs whose title lives in async content (e.g. reading dialogs) reference the real title without displaying it twice
       labelledBy: config.labelledBy || '',
       content: config._isTrustedPrompt
         ? config.content || ''
@@ -227,7 +227,7 @@ export const createBoxStore = (Alpine) => ({
       hxHeaders: config.hxHeaders,
       hxTrigger: config.hxTrigger || 'load',
 
-      // B5：记录 opener，关闭时焦点还原（2.4.3）
+      // B5: record the opener for focus restoration on close (2.4.3)
       opener: typeof document !== 'undefined' ? document.activeElement : null,
 
       // Internal state - start closed to trigger animation
@@ -235,10 +235,10 @@ export const createBoxStore = (Alpine) => ({
       _closing: false,
 
       /**
-       * B5 焦点还原：焦点仍在本 box 内（OK/Cancel/关闭按钮）或无处停留（body）时
-       * 还原至 opener；焦点已被外部接管（如新弹窗/页面导航）时不抢占。
-       * 容器锚点必须与 box.template.js 的 :id 绑定一致（uno-box-outer-container{id}，
-       * 即 role="dialog" 元素）——与模板漂移会导致 contains 判定恒为 false。
+       * B5 focus restoration: restore focus to the opener while focus is still inside this box
+       * (OK/Cancel/close button) or has nowhere to land (body); never steal focus already taken over externally (e.g. a new dialog or page navigation).
+       * The container anchor must match the :id binding in box.template.js (uno-box-outer-container{id},
+       * the role="dialog" element) — drift from the template makes the contains check always false.
        */
       restoreFocus() {
         const opener = this.opener
@@ -260,8 +260,8 @@ export const createBoxStore = (Alpine) => ({
         }
 
         this.isOpen = false
-        // B5：先重算下层 inert（多层弹窗），再还原焦点——顺序不可颠倒：
-        // 若 opener 位于下层弹窗内，下层仍为 inert 时 focus() 会静默失败
+        // B5: recompute underlay inert first (stacked dialogs), then restore focus — the order must not be reversed:
+        // if the opener sits inside an underlay dialog, focus() fails silently while that underlay is still inert
         const store = Alpine.store('uno')?.box
         if (store) store.syncUnderlayInert()
         this.restoreFocus()
@@ -316,7 +316,7 @@ export const createBoxStore = (Alpine) => ({
       reactiveItem.isOpen = true
 
       this.scheduleAutoFocus(reactiveItem, Alpine)
-      // B5：新弹窗置顶后，下层弹窗 inert + aria-hidden
+      // B5: once the new dialog is on top, mark underlay dialogs inert + aria-hidden
       this.syncUnderlayInert()
     }
 
@@ -396,14 +396,14 @@ export const createBoxStore = (Alpine) => ({
     const index = this.items.findIndex((i) => i.id === id)
     if (index !== -1) {
       this.items.splice(index, 1)
-      // B5：顶层移除后重算下层 inert 状态
+      // B5: recompute underlay inert state after the topmost item is removed
       this.syncUnderlayInert()
     }
   },
 
   /**
-   * Esc 只由最顶层打开的实例消费，下层弹窗不随之关闭；
-   * 顶层判定与 syncUnderlayInert 同口径（items 顺序 + isOpen）。
+   * Esc is consumed only by the topmost open instance; underlay dialogs do not close along with it.
+   * Topmost detection uses the same criteria as syncUnderlayInert (items order + isOpen).
    */
   isTopmost(item) {
     const open = this.items.filter((i) => i.isOpen)
@@ -411,18 +411,18 @@ export const createBoxStore = (Alpine) => ({
   },
 
   /**
-   * 存在打开的模态弹窗时遮罩与全屏 wrapper 才拦截背景；
-   * 非模态期间背景保持可点击（模板据此释放 wrapper 的 pointer-events）。
+   * The overlay and full-screen wrapper intercept the background only while an open modal dialog exists;
+   * during non-modal display the background stays clickable (the template releases the wrapper's pointer-events accordingly).
    */
   hasModalOpen() {
     return this.items.some((i) => i.isOpen && i.modal !== false)
   },
 
   /**
-   * B5 多层弹窗：仅顶层可交互/可感知，下层 inert + aria-hidden，
-   * 屏幕阅读器与键盘不穿透底层（不改现有 scheduleAutoFocus 契约）。
-   * 顶层为非模态时背景与下层均保持可交互，不做 inert 隔离。
-   * 模态顶层时另以原生 inert 隔离页面背景，杜绝任何引擎的焦点逃逸。
+   * B5 stacked dialogs: only the topmost is interactive/perceivable; underlays get inert + aria-hidden
+   * so screen readers and the keyboard cannot reach through to lower layers (the existing scheduleAutoFocus contract is unchanged).
+   * When the topmost is non-modal, the background and underlays stay interactive; no inert isolation.
+   * With a modal topmost, the page background is additionally isolated via native inert, preventing focus escape in any engine.
    */
   syncUnderlayInert() {
     if (typeof document === 'undefined') return
@@ -440,11 +440,11 @@ export const createBoxStore = (Alpine) => ({
   },
 
   /**
-   * 模态顶层时用原生 inert 隔离弹窗管理器（#uno-box-manager）之外的 body
-   * 子节点。inert 同时移出焦点序列与无障碍树，背景无法被 Tab 或程序聚焦命中，
-   * 不再依赖手写的 Tab 候选过滤来防逃逸。关闭（顶层非模态或无弹窗）时仅恢复
-   * 本组件 inert 过的节点，应用原本就 inert 的节点保持原状。
-   * @param {boolean} topModal - 当前顶层是否为模态弹窗
+   * With a modal topmost, use native inert to isolate body children other than the dialog
+   * manager (#uno-box-manager). inert removes nodes from both the focus order and the accessibility tree, so the background cannot be reached by Tab or programmatic focus,
+   * without relying on hand-written Tab candidate filtering to prevent escape. On close (topmost non-modal or no dialogs), only nodes
+   * this component made inert are restored; nodes the app already marked inert keep their original state.
+   * @param {boolean} topModal - whether the current topmost dialog is modal
    */
   syncBackgroundInert(topModal) {
     if (!document.body) return
@@ -485,7 +485,7 @@ export const createBoxStore = (Alpine) => ({
       if (item.onClose) item.onClose()
     })
     this.items = []
-    // 清空后恢复背景 inert 原状态（closeAll 不走单项 close 的 sync 路径）
+    // Restore the background's original inert state after clearing (closeAll does not go through the per-item close sync path)
     this.syncUnderlayInert()
   },
 
@@ -518,9 +518,9 @@ export const createBoxStore = (Alpine) => ({
   scheduleAutoFocus(item, alpine) {
     const containerId = 'uno-box-container' + item.id
     const run = () => {
-      // 延迟初始聚焦可能在弹窗已关闭后才执行（nextTick + 双 rAF）；
-      // 此时若仍聚焦中性目标，会覆盖 close() 已还原的 opener 焦点，
-      // 随后容器被移除导致焦点丢失到 body，故关闭后直接放弃。
+      // The deferred initial focus may run after the dialog has already closed (nextTick + double rAF);
+      // focusing the neutral target then would override the opener focus restored by close(),
+      // and the container's subsequent removal would drop focus to body, so bail out once closed.
       if (!item.isOpen) return
       const container = document.getElementById(containerId)
       if (!container) return

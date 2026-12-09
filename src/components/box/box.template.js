@@ -8,7 +8,7 @@ import { getZIndex } from '../../core/layer'
 export const getBoxTemplate = () => {
   const zBase = Uno.options?.ui?.layers?.box || getZIndex('BOX')
   return `
-  <!-- Backdrop / Overlay（仅模态弹窗存在时显示，非模态不遮挡背景） -->
+  <!-- Backdrop / Overlay (shown only while a modal dialog exists; non-modal dialogs do not block the background) -->
   <div id="uno-box-overlay"
        :class="Uno.getStyle('box', 'overlay')"
        x-show="$store.uno.box.hasModalOpen()"
@@ -57,7 +57,7 @@ export const getBoxTemplate = () => {
             </svg>
           </button>
 
-          <!-- Content Area（fill 模式下至加载容器逐层 flex 传递剩余高度） -->
+          <!-- Content Area (in fill mode, remaining height is passed down layer by layer via flex to the loading container) -->
           <div :class="[Uno.getStyle('box', 'content'), item.fill ? Uno.getStyle('box', 'contentFill') : '']">
             <h3 :id="'uno-box-title-' + item.id"
                 :class="[Uno.getStyle('box', 'title'), 'focus:outline-none']"

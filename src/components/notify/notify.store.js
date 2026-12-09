@@ -221,7 +221,7 @@ export const createNotifyStore = (Alpine) => ({
       duration,
       content: config.hxUrl ? '' : undefined, // Initialize content for HTMX-loaded content
       ...config,
-      // 可暂停的自动关闭计时——保留剩余时长，hover/focus 期间不走表
+      // Pausable auto-dismiss timer — keeps the remaining time; the clock does not run during hover/focus
       _remaining: duration,
       _timer: null,
       _startedAt: 0,
@@ -235,15 +235,15 @@ export const createNotifyStore = (Alpine) => ({
         this.remove(item.id)
       }
     }
-    // Auto dismiss（经响应式代理启动，pause/resume 与 remove 操作同一对象）
+    // Auto dismiss (started via the reactive proxy so pause/resume and remove operate on the same object)
     this._startDismiss(this._findNotificationById(id))
 
     return id
   },
 
   /**
-   * 启动自动关闭计时。仅对 duration>0、可见、未暂停且未在计时的通知生效；
-   * 以 _remaining 为延时，暂停后恢复时续走剩余时长而非重置。
+   * Start the auto-dismiss timer. Only applies to notifications with duration>0 that are visible, not paused, and not already timing;
+   * uses _remaining as the delay, so resuming after a pause continues the remaining time instead of resetting.
    */
   _startDismiss(item) {
     if (!item || !(item.duration > 0) || !item.isVisible || item._timer) return
@@ -256,8 +256,8 @@ export const createNotifyStore = (Alpine) => ({
   },
 
   /**
-   * 暂停自动关闭（鼠标悬停或键盘聚焦）。结算已走时长并保留剩余，
-   * 使读者/键盘用户有充足时间阅读与操作，不被超时打断。
+   * Pause auto-dismiss (mouse hover or keyboard focus). Settles the elapsed time and keeps the remainder,
+   * giving readers/keyboard users ample time to read and act without being interrupted by the timeout.
    * @param {number} id
    * @param {'hover'|'focus'} reason
    */
@@ -273,7 +273,7 @@ export const createNotifyStore = (Alpine) => ({
   },
 
   /**
-   * 恢复自动关闭。仅当 hover 与 focus 两种暂停都解除后续走剩余时长。
+   * Resume auto-dismiss. Continues the remaining time only after both hover and focus pauses are cleared.
    * @param {number} id
    * @param {'hover'|'focus'} reason
    */
@@ -285,8 +285,8 @@ export const createNotifyStore = (Alpine) => ({
   },
 
   remove(id) {
-    // 关闭前清理计时并把焦点合理交接——若焦点正落在被关通知内，
-    // 移到另一条可见通知的操作按钮，避免 DOM 移除后焦点坠回 body
+    // Before closing, clear the timer and hand focus over properly — if focus is inside the notification being closed,
+    // move it to another visible notification's action button so focus does not fall back to body after DOM removal
     const closing = this._findNotificationById(id)
     if (closing && closing._timer) {
       clearTimeout(closing._timer)
@@ -341,7 +341,7 @@ export const createNotifyStore = (Alpine) => ({
     return this.show(message, { type: 'success', ...opts })
   },
   error(message, opts = {}) {
-    // 关键错误默认持久可读（duration 0），不被超时删除；调用方显式传 duration 可覆盖
+    // Critical errors stay readable by default (duration 0) and are not removed by timeout; callers can override by passing duration explicitly
     return this.show(message, { type: 'error', duration: 0, ...opts })
   },
   warning(message, opts = {}) {

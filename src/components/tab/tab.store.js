@@ -6,7 +6,7 @@ export const createTabStore = (Alpine) => ({
   groups: {},
   // Registry: { [tabName]: { group, name, ... } }
   registry: {},
-  // B4: { [group]: [tabName...] } 组内注册序（DOM 序代理），供方向键旋转
+  // B4: { [group]: [tabName...] } registration order within a group (proxy for DOM order), used for arrow-key rotation
   order: {},
   // Initialization state
   initialized: false,
@@ -81,8 +81,8 @@ export const createTabStore = (Alpine) => ({
     // Update state
     this.groups[config.group] = config.name
 
-    // B4 共享面板模式（htmx swap）：面板容器声明 role=tabpanel + data-tab-group，
-    // aria-labelledby 随激活 tab 更新；每 tab 独立面板用静态 labelledby，不受影响
+    // B4 shared-panel mode (htmx swap): the panel container declares role=tabpanel + data-tab-group,
+    // and aria-labelledby updates with the active tab; per-tab dedicated panels use static labelledby and are unaffected
     if (typeof document !== 'undefined') {
       document
         .querySelectorAll('[role="tabpanel"][data-tab-group="' + config.group + '"]')
@@ -137,7 +137,7 @@ export const createTabStore = (Alpine) => ({
 
     log.info(`[Tab] Registering ${name} in ${group}. Hash: ${window.location.hash}`)
     this.registry[name] = { name, group }
-    // B4：记录组内注册序（去重），供方向键旋转
+    // B4: record registration order within the group (deduplicated), used for arrow-key rotation
     if (!this.order[group]) this.order[group] = []
     if (!this.order[group].includes(name)) this.order[group].push(name)
     // If no active tab for this group, set this one
@@ -159,8 +159,8 @@ export const createTabStore = (Alpine) => ({
   },
 
   /**
-   * B4 APG 键盘旋转：计算目标 tab 名（不激活），调用方负责 activate + focus
-   * （roving tabindex）。←→ 循环旋转，Home/End 跳首尾。
+   * B4 APG keyboard rotation: compute the target tab name (without activating); the caller handles activate + focus
+   * (roving tabindex). ←→ rotate cyclically, Home/End jump to first/last.
    * @param {string} group
    * @param {string} current
    * @param {string} key - ArrowRight/ArrowLeft/Home/End

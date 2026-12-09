@@ -1,16 +1,16 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { TextEncoder, TextDecoder } from 'util'
-// JSDOM 在模块加载阶段引入，避免冷启动时占用 beforeEach 的 10s 钩子预算。
+// JSDOM is imported at module load time to avoid consuming the beforeEach 10s hook budget on cold start.
 import { JSDOM } from 'jsdom'
 
 global.TextEncoder = TextEncoder
 global.TextDecoder = TextDecoder
 
-// E4（docs/a11y-design.md / ui-style-guide.md §10.4，WCAG 3.3.1/3.3.3）：
-// 多字段表单提交失败时，validateForm 在表单顶部渲染可聚焦错误摘要
-// （role="alert" tabindex="-1" aria-labelledby），每条链接到对应字段，
-// 焦点移至摘要；单错维持聚焦首错字段现状；内联错误保留（摘要不替代）。
-// 摘要视觉类 .ui-error-summary（容器/标题/列表/链接）由 website tailwind.css 提供。
+// E4 (docs/a11y-design.md / ui-style-guide.md §10.4, WCAG 3.3.1/3.3.3):
+// when a multi-field form submission fails, validateForm renders a focusable error summary at the top of the form
+// (role="alert" tabindex="-1" aria-labelledby), each entry linking to its field,
+// and moves focus to the summary; a single error keeps the current behavior of focusing the first invalid field; inline errors are kept (the summary does not replace them).
+// The summary's visual classes .ui-error-summary (container/title/list/links) are provided by website tailwind.css.
 describe('Valid error summary (E4, WCAG 3.3.1/3.3.3)', () => {
   let ValidPlugin
   let UnoInstance
@@ -41,12 +41,12 @@ describe('Valid error summary (E4, WCAG 3.3.1/3.3.3)', () => {
     ValidPlugin = validModule.default
     const unoModule = await import('../../src/core/uno')
     UnoInstance = unoModule.UnoInstance
-    // 插件读取的是模块单例（export const Uno = new UnoInstance()），非 global.Uno；
-    // 每个用例前重置插件配置，防跨用例泄漏
+    // The plugin reads the module singleton (export const Uno = new UnoInstance()), not global.Uno;
+    // reset plugin options before each test to prevent cross-test leakage
     Uno = unoModule.Uno
     Uno.options.valid = {}
 
-    // 焦点/滚动 mock 在元素上留痕：共享 vi.fn() 无法区分哪个元素被处理
+    // Focus/scroll mocks leave traces on the element: a shared vi.fn() cannot tell which element was handled
     dom.window.HTMLElement.prototype.focus = vi.fn(function () {
       this.dataset.testFocus = '1'
     })
@@ -70,7 +70,7 @@ describe('Valid error summary (E4, WCAG 3.3.1/3.3.3)', () => {
     ValidPlugin(Alpine)
   })
 
-  /** user 必填 / email 格式 / pwd 必填（无 id 无 label，测控件 id 兜底与字段名回退） */
+  /** user required / email format / pwd required (no id, no label — exercises the control-id fallback and field-name fallback) */
   const setupForm = () => {
     document.body.innerHTML = `
       <form id="testForm">
@@ -106,11 +106,11 @@ describe('Valid error summary (E4, WCAG 3.3.1/3.3.3)', () => {
     expect(ok).toBe(false)
     const summary = summaryOf(form)
     expect(summary).not.toBeNull()
-    expect(form.firstElementChild).toBe(summary) // 表单顶部
+    expect(form.firstElementChild).toBe(summary) // top of the form
     expect(summary.getAttribute('role')).toBe('alert')
     expect(summary.getAttribute('tabindex')).toBe('-1')
     expect(titleOf(summary).textContent).toBe('请修正以下问题')
-    // 内联错误保留（摘要不替代）
+    // Inline errors are kept (the summary does not replace them)
     expect(store.uno.valid.errors['user']).toBeTruthy()
     expect(store.uno.valid.errors['pwd']).toBeTruthy()
   })
@@ -126,15 +126,15 @@ describe('Valid error summary (E4, WCAG 3.3.1/3.3.3)', () => {
     expect(links).toHaveLength(3)
     expect(links[0].getAttribute('href')).toBe('#user')
     expect(links[1].getAttribute('href')).toBe('#email')
-    // 无 id 的 pwd 被补上稳定 id，链接锚定控件本身而非 {field}-error 错误 div
+    // pwd without an id gets a stable id assigned; the link anchors the control itself, not the {field}-error error div
     const pwd = document.querySelector('[name="pwd"]')
     expect(pwd.id).toBeTruthy()
     expect(links[2].getAttribute('href')).toBe(`#${pwd.id}`)
     expect(document.getElementById(pwd.id)).toBe(pwd)
-    // 链接文字 = 字段名（label）+ 错误消息
+    // Link text = field name (label) + error message
     expect(links[0].textContent).toBe(`用户名: ${store.uno.valid.errors['user']}`)
     expect(links[1].textContent).toBe(`邮箱: ${store.uno.valid.errors['email']}`)
-    // 无 label 时回退字段名
+    // Falls back to the field name when there is no label
     expect(links[2].textContent).toBe(`pwd: ${store.uno.valid.errors['pwd']}`)
   })
 
@@ -182,7 +182,7 @@ describe('Valid error summary (E4, WCAG 3.3.1/3.3.3)', () => {
     addRules()
 
     await store.uno.valid.validateForm(form)
-    await store.uno.valid.validateForm(form) // 连续失败重提交
+    await store.uno.valid.validateForm(form) // failing resubmission
     expect(form.querySelectorAll('.ui-error-summary')).toHaveLength(1)
 
     document.getElementById('user').value = 'tom'

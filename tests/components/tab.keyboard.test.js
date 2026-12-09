@@ -18,9 +18,9 @@ vi.mock('../../src/utils/log', () => ({
   }
 }))
 
-// B4（docs/a11y-design.md）：APG tabs 指令键盘契约——Space 激活焦点 tab（锚点无原生
-// Space 激活，须合成 click 并阻止滚动；按钮原生 Space 被接管不双重激活；长按不连发），
-// ←→/Home/End 旋转焦点跟随并复用 click 路径激活。
+// B4 (docs/a11y-design.md): APG tabs directive keyboard contract — Space activates the focused tab (anchors have no native
+// Space activation, so a click must be synthesized and scrolling prevented; native button Space is taken over without double activation; holding the key must not auto-repeat),
+// ←→/Home/End move the roving focus and reuse the click path for activation.
 describe('Tab directive keyboard (B4, APG tabs)', () => {
   let store
   let handler
@@ -43,7 +43,7 @@ describe('Tab directive keyboard (B4, APG tabs)', () => {
     )
   }
 
-  // 模拟 Alpine effect 的响应式重跑：激活态变化后同步 aria-selected/roving tabindex
+  // Simulate Alpine effect reactive re-runs: sync aria-selected/roving tabindex after the active state changes
   const sync = () => effects.forEach((fn) => fn())
 
   const press = (el, key, opts = {}) => {

@@ -241,7 +241,7 @@ export const registerValidDirectives = (Alpine) => {
                 counterEl.textContent = `${current}/${max}`
 
                 // B6: screen-reader label carries the full semantic sentence
-                // ("123/5000 字"); the compact visual text stays unchanged
+                // ("123/5000 characters"); the compact visual text stays unchanged
                 const counterMsg = validStore.getI18nMsg
                   ? validStore.getI18nMsg('valid.counter', { current, max })
                   : null

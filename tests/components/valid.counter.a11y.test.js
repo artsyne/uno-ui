@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { TextEncoder, TextDecoder } from 'util'
-// JSDOM 在模块加载阶段引入，避免冷启动时占用 beforeEach 的 10s 钩子预算。
+// JSDOM is imported at module load time to avoid consuming the beforeEach 10s hook budget on cold start.
 import { JSDOM } from 'jsdom'
 
 global.TextEncoder = TextEncoder
 global.TextDecoder = TextDecoder
 
-// B6（docs/a11y-design.md）：showCounter 字符计数器必须通过 aria-describedby
-// 关联到输入框，屏幕阅读器聚焦输入时才能播报剩余字数上下文（WCAG 1.3.1/4.1.2）。
+// B6 (docs/a11y-design.md): the showCounter character counter must be associated with the input via aria-describedby
+// so screen readers announce the remaining-character context when the input is focused (WCAG 1.3.1/4.1.2).
 describe('Valid counter a11y (B6)', () => {
   let ValidPlugin
   let UnoInstance
@@ -103,7 +103,7 @@ describe('Valid counter a11y (B6)', () => {
   })
 
   it('counter exposes full semantic label via i18n', () => {
-    // 注册 i18n store（真实环境由 core/i18n 提供 t(key, vars) 插值）
+    // Register the i18n store (in production core/i18n provides t(key, vars) interpolation)
     Alpine.store('i18n', {
       t: (key, vars) =>
         key === 'valid.counter' ? `已输入 ${vars.current} 字，共 ${vars.max} 字` : key
@@ -111,7 +111,7 @@ describe('Valid counter a11y (B6)', () => {
     const input = mountCounter('bio')
     const counter = document.getElementById('bio-counter')
 
-    expect(counter.textContent).toBe('0/20') // 视觉保持紧凑
+    expect(counter.textContent).toBe('0/20') // keep the visual label compact
     expect(counter.getAttribute('aria-label')).toBe('已输入 0 字，共 20 字')
 
     input.value = 'hello'
@@ -137,27 +137,27 @@ describe('Valid counter a11y (B6)', () => {
     expect(input.hasAttribute('aria-invalid')).toBe(false)
   })
 
-  // 对比度专项（docs/a11y-design.md Decision 4）：计数器色阶须达 WCAG AA——
-  // 默认态 text-gray-600、超限态 text-red-600（与错误文本 helperText 同源）；
-  // 暗色配对 gray-400 red-400。禁止回退 gray-400/red-500。
-  // 断言用 classList.contains 精确匹配 token：避开 'dark:text-gray-400' 子串误命中裸类。
+  // Contrast check (docs/a11y-design.md Decision 4): counter color tokens must meet WCAG AA —
+  // default state text-gray-600, over-limit state text-red-600 (same source as the helperText error text);
+  // dark-mode pairs gray-400 red-400. Regressing to gray-400/red-500 is forbidden.
+  // Assertions use classList.contains for exact token matching: avoids 'dark:text-gray-400' substring false hits on the bare class.
   it('counter color tokens meet AA contrast (gray-600 default / red-600 over-limit)', () => {
     const input = mountCounter('bio')
     const counter = document.getElementById('bio-counter')
 
-    // 默认态：亮色 gray-600，暗色 gray-400
+    // Default state: light gray-600, dark gray-400
     expect(counter.classList.contains('text-gray-600')).toBe(true)
     expect(counter.classList.contains('dark:text-gray-400')).toBe(true)
     expect(counter.classList.contains('text-gray-400')).toBe(false)
 
-    // 超限态：亮色 red-600，暗色 red-400
+    // Over-limit state: light red-600, dark red-400
     input.value = 'x'.repeat(21)
     input.dispatchEvent(new global.Event('input'))
     expect(counter.classList.contains('text-red-600')).toBe(true)
     expect(counter.classList.contains('dark:text-red-400')).toBe(true)
     expect(counter.classList.contains('text-red-500')).toBe(false)
 
-    // 回到限内：恢复默认态（red 类清除、gray 类复原）
+    // Back within the limit: restore the default state (red classes removed, gray classes restored)
     input.value = 'ok'
     input.dispatchEvent(new global.Event('input'))
     expect(counter.classList.contains('text-gray-600')).toBe(true)

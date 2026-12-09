@@ -126,19 +126,19 @@ describe('Box Template', () => {
 
   it('should localize close button aria-label via i18n instead of hardcoding (B7)', () => {
     const template = getBoxTemplate()
-    // 关闭按钮 aria-label 走 x-t 指令本地化（box.close），不硬编码 "Close"
+    // Close button aria-label is localized via the x-t directive (box.close), not hardcoded "Close"
     expect(template).toContain('x-t.aria-label="box.close"')
     expect(template).not.toContain('aria-label="Close"')
   })
 
   // ============================================================
-  // 可访问名 / Esc 顶层消费与非模态语义
+  // Accessible name / topmost Esc consumption and non-modal semantics
   // ============================================================
 
   it('aria-labelledby 优先 labelledBy，其次标题，均无时回退本地化 aria-label', () => {
     const template = getBoxTemplate()
-    // 绑定用 null 而非 undefined：Alpine 对含点表达式的 undefined 强转空串，
-    // 会留下 aria-labelledby="" 空属性；null 才真正移除属性
+    // Bind with null instead of undefined: Alpine coerces undefined in dotted expressions to an empty string,
+    // leaving an empty aria-labelledby="" attribute; only null actually removes the attribute
     expect(template).toContain(
       `:aria-labelledby="item.labelledBy || (item.title ? 'uno-box-title-' + item.id : null)"`
     )

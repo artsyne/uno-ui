@@ -303,8 +303,8 @@ export class UnoInstance {
           itemWrapper: 'flex min-h-full p-4 text-center sm:p-0 pointer-events-none',
           container:
             'relative transform overflow-hidden {base} bg-white dark:bg-gray-900 text-start shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] pointer-events-auto outline-none',
-          // fill 模式：未指定 height/heightClass 时的默认高度；dvh 排除移动端地址栏，
-          // 手机扣除 itemWrapper p-4，sm 起扣除 container my-8
+          // fill mode: default height when height/heightClass is not specified; dvh excludes the mobile address bar,
+          // phones subtract itemWrapper p-4, sm and up subtract container my-8
           containerFill: 'h-[calc(100dvh-2rem)] sm:h-[min(85dvh,56rem)]',
           cancelBtn:
             'mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto',
@@ -313,15 +313,15 @@ export class UnoInstance {
           okBtn:
             'inline-flex w-full justify-center rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 sm:ms-3 sm:w-auto',
           title: 'text-base font-semibold leading-6 text-gray-900 dark:text-slate-200',
-          // 目标尺寸（D5，WCAG 2.5.8）：p-1 使图标命中区达 28×28；-m-1 抵消绝对定位偏移
-          // 非文本对比度（E7，WCAG 1.4.11）：亮色 slate-500（hover slate-600）；
-          // 暗底配对 slate-400/300
+          // Target size (D5, WCAG 2.5.8): p-1 makes the icon hit area 28×28; -m-1 offsets the absolute-positioning shift
+          // Non-text contrast (E7, WCAG 1.4.11): light slate-500 (hover slate-600);
+          // dark pairing slate-400/300
           closeBtnFloating:
             'absolute top-2 end-2 z-10 p-1 -m-1 text-slate-500 hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-300 focus:outline-none',
           closeIconSmall: 'h-5 w-5',
           content:
             'px-4 pb-4 pt-5 sm:p-6 sm:pb-4 overflow-auto flex-1 text-slate-600 dark:text-slate-300',
-          // fill 模式：内容区与正文容器逐层传递剩余高度，供加载内容以 flex-1 撑满
+          // fill mode: the content area and body container pass remaining height down layer by layer so loaded content can fill it with flex-1
           contentFill: 'flex flex-col min-h-0',
           bodyFill: 'flex-1 min-h-0 flex flex-col',
           loadingWrap: 'flex justify-center items-center h-full',
@@ -342,7 +342,7 @@ export class UnoInstance {
           textWrap: 'ms-3 min-w-0 flex-1 pt-0.5',
           text: 'text-sm font-medium text-gray-900 dark:text-slate-100 break-words',
           closeWrap: 'ms-4 flex flex-shrink-0',
-          // 目标尺寸（D5，WCAG 2.5.8）：p-1 使图标命中区达 28×28；-m-1 抵消行内占位
+          // Target size (D5, WCAG 2.5.8): p-1 makes the icon hit area 28×28; -m-1 offsets the inline footprint
           closeBtn:
             'inline-flex rounded-md p-1 -m-1 text-gray-500 hover:text-gray-700 hover:bg-black/5 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500',
           closeIcon: 'h-5 w-5',

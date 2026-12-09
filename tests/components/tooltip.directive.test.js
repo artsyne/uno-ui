@@ -12,8 +12,8 @@ vi.mock('../../src/utils/log', () => ({
   log: { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }))
 
-// 默认 hover 提示也响应键盘聚焦（APG tooltip 对 hover/focus
-// 两种输入均显示），失焦隐藏；click 为披露模式不随聚焦自动打开。
+// The default hover tooltip also responds to keyboard focus (APG tooltip shows for both hover/focus
+// inputs) and hides on blur; click is disclosure mode and does not auto-open on focus.
 describe('Tooltip directive focus response', () => {
   let handler
   let store

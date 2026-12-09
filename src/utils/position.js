@@ -156,9 +156,9 @@ export function calculatePosition(triggerEl, tooltipEl, preferredPosition, optio
   const triggerRect = triggerEl.getBoundingClientRect()
   const tooltipRect = tooltipEl.getBoundingClientRect()
 
-  // placement 按锚点元素实际计算出的 direction 镜像，而不是按站点语言清单猜测：
-  // RTL 下语义「start/end」与物理 left/right 相反，调用方传 left/right 时交换物理侧，
-  // 保证 tooltip 出现在文本阅读方向的同一侧。不读取 document.documentElement.dir。
+  // placement is mirrored by the anchor element's actual computed direction, not guessed from a site language list:
+  // in RTL the semantic "start/end" is opposite to physical left/right, so swap the physical side when callers pass left/right,
+  // keeping the tooltip on the same side as the text reading direction. Does not read document.documentElement.dir.
   const anchorDirection =
     typeof getComputedStyle === 'function'
       ? getComputedStyle(triggerEl).direction === 'rtl'
@@ -206,8 +206,8 @@ export function calculatePosition(triggerEl, tooltipEl, preferredPosition, optio
   const constrainToViewport = (position, isHorizontal) => {
     if (isHorizontal) {
       if (position + containerWidth > viewportRight) {
-        // 容器宽于视口时不能让坐标变成负数（左侧露白、右侧溢出视口）：
-        // 夹取结果不低于 10px 左安全边，超出部分由调用方的最大宽度约束兑现
+        // When the container is wider than the viewport the coordinate must not go negative (blank on the left, overflow past the viewport on the right):
+        // clamp to no less than the 10px left safety margin; the excess is handled by the caller's max-width constraint
         return Math.max(viewportLeft + 10, viewportRight - containerWidth - 10)
       }
       if (position < viewportLeft) {

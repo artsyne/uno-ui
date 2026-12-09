@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-// 组件级 axe 门禁（docs/a11y-design.md §3.5）：Tab 标签页水合后 DOM 零违规。
-// fixture 采用项目规范用法（ul[role=tablist] > li[role=presentation] > a[x-uno-tab]），
-// role=tab/aria-selected/aria-controls/roving tabindex 均由指令运行时注入——
-// 静态模板扫描完全看不到，故走真实运行时。
+// Component-level axe gate (docs/a11y-design.md §3.5): Tabs have zero DOM violations after hydration.
+// The fixture uses the project's canonical markup (ul[role=tablist] > li[role=presentation] > a[x-uno-tab]);
+// role=tab/aria-selected/aria-controls/roving tabindex are all injected by the directive at runtime —
+// completely invisible to static template scans, hence real runtime.
 import { describe, it, expect } from 'vitest'
 import { bootUno, scanA11y, tick } from '../helpers/axe'
 
@@ -24,7 +24,7 @@ describe('Tab axe scan (a11y gate)', () => {
     Alpine.initTree(document.querySelector('ul[role="tablist"]'))
     await tick()
 
-    // 激活首个 tab：验证指令运行时 ARIA 注入 + 面板关联（防扫描空 DOM 假绿）
+    // Activate the first tab: verifies the directive's runtime ARIA injection + panel association (guards against false-green scans of empty DOM)
     document.getElementById('fixture-tab-a').click()
     await tick()
 

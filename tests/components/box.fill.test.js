@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// fill 模式：类名由 Alpine :class 运行时合成，走真实运行时断言水合后 DOM。
+// fill mode: class names are composed at runtime by Alpine :class; assert the hydrated DOM via the real runtime.
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest'
 import { bootUno } from '../helpers/axe'
 
@@ -19,7 +19,7 @@ describe('Box fill mode', () => {
 
   afterEach(async () => {
     try {
-      // 打开、过渡与焦点任务先完成，再移除 DOM，避免取消回调跨用例存活。
+      // Let open, transition and focus tasks finish before removing the DOM, so cancelled callbacks do not survive across cases.
       await vi.runAllTimersAsync()
       box.closeAll()
       await vi.runAllTimersAsync()
@@ -33,7 +33,7 @@ describe('Box fill mode', () => {
   const nodes = (id) => {
     const container = document.getElementById('uno-box-container' + id)
     const body = document.getElementById('uno-box-content-' + id)
-    // x-if 渲染的节点插在 <template> 之后，取首个 div 子节点
+    // Nodes rendered by x-if are inserted after the <template>; take the first div child
     return {
       container,
       content: body?.parentElement,

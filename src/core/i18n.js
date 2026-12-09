@@ -35,8 +35,8 @@ const initialMessages = {
 
 const supported = Object.keys(initialMessages)
 
-// 语言码归一：不区分大小写与 _/- 分隔符；zh-Hant 及 zh-HK / zh-MO 归入繁体，
-// 与主站 NormalizeLocale 的判定保持一致。
+// Locale normalization: case-insensitive, treats _/- separators alike; zh-Hant and zh-HK / zh-MO map to Traditional Chinese,
+// consistent with the main site's NormalizeLocale logic.
 function normalizeLocale(lang) {
   if (!lang) return ''
   const raw = String(lang).trim().replace(/_/g, '-')
@@ -47,8 +47,8 @@ function normalizeLocale(lang) {
     if (/(?:^|-)(?:tw|hk|mo)(?:-|$)/.test(lower)) return 'zh-TW'
     return 'zh-CN'
   }
-  // 非中文标签按基础语言回退（ja-JP → ja、pt-BR → pt），未登记仍回退 en。
-  // 主站与 Uno 使用同一内部代码（zh 特殊处理之外不含地区后缀）。
+  // Non-Chinese tags fall back to the base language (ja-JP → ja, pt-BR → pt); unregistered codes still fall back to en.
+  // The main site and Uno share the same internal codes (no region suffixes except for the special zh handling).
   const base = lower.split('-')[0]
   const matched = supported.find((code) => code.toLowerCase() === lower || code.toLowerCase() === base)
   return matched || raw
@@ -98,7 +98,7 @@ export function installAlpine(Alpine) {
     messages: initialMessages,
     loading: false,
 
-    // <html lang> 只由服务端模板输出；Uno 只维护组件词条语言，不回写文档属性。
+    // <html lang> is emitted only by server-side templates; Uno only maintains the component message language and never writes back the document attribute.
     init() {},
 
     t(key, vars = {}) {

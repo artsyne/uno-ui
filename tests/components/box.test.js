@@ -755,7 +755,7 @@ describe('Box Component', () => {
     })
   })
 
-  // 可访问名 / Esc 顶层消费与非模态语义
+  // Accessible name / topmost Esc consumption and non-modal semantics
   describe('accessible name, topmost Esc and non-modal semantics', () => {
     const mount = (item) => {
       const el = document.createElement('div')

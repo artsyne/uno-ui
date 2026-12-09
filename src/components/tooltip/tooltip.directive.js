@@ -82,8 +82,8 @@ export const registerTooltipDirectives = (Alpine) => {
 
       const config = resolveConfig(currentVal)
       const finalConfig = Uno.getConfig('tooltip', config)
-      // hover 提示也响应键盘聚焦（APG tooltip 对 hover/focus 两种输入均显示），
-      // click 为披露模式不随聚焦自动打开
+      // hover tooltips also respond to keyboard focus (the APG tooltip shows for both hover/focus inputs);
+      // click is a disclosure pattern and does not open automatically on focus
       if (finalConfig.trigger === 'focus' || finalConfig.trigger === 'hover') {
         show(currentVal)
       }
@@ -95,7 +95,7 @@ export const registerTooltipDirectives = (Alpine) => {
       if (store.triggerMode === 'focus') {
         store.hide()
       } else if (store.triggerMode === 'hover' && !el.matches(':hover')) {
-        // 鼠标仍悬停时不因失焦隐藏（hover 与 focus 任一存在即保持）
+        // Do not hide on blur while the mouse is still hovering (stay shown while either hover or focus is present)
         store.scheduleHide()
       }
     }

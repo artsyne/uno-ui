@@ -282,7 +282,7 @@ describe('Tooltip Component', () => {
       expect(tooltipStore.visible).toBe(true)
     })
 
-    // 离开触发器 A 后 300ms 内进入 B，A 的延迟隐藏不得隐藏 B 的提示
+    // Entering trigger B within 300ms of leaving trigger A: A's delayed hide must not hide B's tooltip
     it('show() cancels pending hide so a fast trigger switch keeps the new tooltip', () => {
       const other = document.createElement('button')
       document.body.appendChild(other)
@@ -612,10 +612,10 @@ describe('Tooltip Component', () => {
     })
   })
 
-  // D2（WCAG 1.4.13 Content on Hover or Focus）：hover 提示三要素回归锁。
-  // dismissible=Esc 全局关闭（本块覆盖）；hoverable=指针移入弹层 cancelHide、
-  // persistent=移开后 scheduleHide 延迟 300ms（已由上方 cancelHide()/scheduleHide() 块覆盖）。
-  // ensureGlobalListeners() 在 show() 内、click 分支之前调用，故 hover 触发同样注册 Esc 监听。
+  // D2 (WCAG 1.4.13 Content on Hover or Focus): regression lock for the three hover-tooltip requirements.
+  // dismissible = global Escape dismissal (covered by this block); hoverable = pointer entering the popup calls cancelHide;
+  // persistent = scheduleHide delays 300ms after the pointer leaves (already covered by the cancelHide()/scheduleHide() blocks above).
+  // ensureGlobalListeners() is called inside show() before the click branch, so hover triggers also register the Esc listener.
   describe('Hover content dismissible (D2, WCAG 1.4.13)', () => {
     it('should hide a visible hover tooltip on Escape', () => {
       const triggerEl = document.createElement('button')
@@ -653,8 +653,8 @@ describe('Tooltip Component', () => {
     })
   })
 
-  // hover/focus/click 都把触发器 aria-describedby 关联到稳定提示 id，
-  // 以 token 方式增删并保留触发器原有的其他 describedby 引用。
+  // hover/focus/click all associate the trigger's aria-describedby with the stable tooltip id,
+  // adding/removing it as a token while preserving the trigger's other existing describedby references.
   describe('describedby association', () => {
     it.each(['hover', 'focus', 'click'])('associates %s trigger with the tooltip content id', (mode) => {
       const triggerEl = document.createElement('button')

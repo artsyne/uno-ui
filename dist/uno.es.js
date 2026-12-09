@@ -431,20 +431,20 @@ class me {
           dialogWrapper: "fixed inset-0 z-10 w-screen overflow-y-auto",
           itemWrapper: "flex min-h-full p-4 text-center sm:p-0 pointer-events-none",
           container: "relative transform overflow-hidden {base} bg-white dark:bg-gray-900 text-start shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] pointer-events-auto outline-none",
-          // fill 模式：未指定 height/heightClass 时的默认高度；dvh 排除移动端地址栏，
-          // 手机扣除 itemWrapper p-4，sm 起扣除 container my-8
+          // fill mode: default height when height/heightClass is not specified; dvh excludes the mobile address bar,
+          // phones subtract itemWrapper p-4, sm and up subtract container my-8
           containerFill: "h-[calc(100dvh-2rem)] sm:h-[min(85dvh,56rem)]",
           cancelBtn: "mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto",
           extraBtn: "mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-normal text-gray-700 hover:bg-gray-50 sm:mt-0 sm:w-auto",
           okBtn: "inline-flex w-full justify-center rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 sm:ms-3 sm:w-auto",
           title: "text-base font-semibold leading-6 text-gray-900 dark:text-slate-200",
-          // 目标尺寸（D5，WCAG 2.5.8）：p-1 使图标命中区达 28×28；-m-1 抵消绝对定位偏移
-          // 非文本对比度（E7，WCAG 1.4.11）：亮色 slate-500（hover slate-600）；
-          // 暗底配对 slate-400/300
+          // Target size (D5, WCAG 2.5.8): p-1 makes the icon hit area 28×28; -m-1 offsets the absolute-positioning shift
+          // Non-text contrast (E7, WCAG 1.4.11): light slate-500 (hover slate-600);
+          // dark pairing slate-400/300
           closeBtnFloating: "absolute top-2 end-2 z-10 p-1 -m-1 text-slate-500 hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-300 focus:outline-none",
           closeIconSmall: "h-5 w-5",
           content: "px-4 pb-4 pt-5 sm:p-6 sm:pb-4 overflow-auto flex-1 text-slate-600 dark:text-slate-300",
-          // fill 模式：内容区与正文容器逐层传递剩余高度，供加载内容以 flex-1 撑满
+          // fill mode: the content area and body container pass remaining height down layer by layer so loaded content can fill it with flex-1
           contentFill: "flex flex-col min-h-0",
           bodyFill: "flex-1 min-h-0 flex flex-col",
           loadingWrap: "flex justify-center items-center h-full",
@@ -463,7 +463,7 @@ class me {
           textWrap: "ms-3 min-w-0 flex-1 pt-0.5",
           text: "text-sm font-medium text-gray-900 dark:text-slate-100 break-words",
           closeWrap: "ms-4 flex flex-shrink-0",
-          // 目标尺寸（D5，WCAG 2.5.8）：p-1 使图标命中区达 28×28；-m-1 抵消行内占位
+          // Target size (D5, WCAG 2.5.8): p-1 makes the icon hit area 28×28; -m-1 offsets the inline footprint
           closeBtn: "inline-flex rounded-md p-1 -m-1 text-gray-500 hover:text-gray-700 hover:bg-black/5 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500",
           closeIcon: "h-5 w-5",
           progressWrap: "fixed top-0 start-0 end-0 h-1 bg-gray-200 dark:bg-gray-700 pointer-events-none",
@@ -1153,7 +1153,7 @@ function $e(i) {
     locale: Me(),
     messages: Z,
     loading: !1,
-    // <html lang> 只由服务端模板输出；Uno 只维护组件词条语言，不回写文档属性。
+    // <html lang> is emitted only by server-side templates; Uno only maintains the component message language and never writes back the document attribute.
     init() {
     },
     t(n, r = {}) {
@@ -1470,10 +1470,10 @@ const ee = "uno-tooltip-content", Ae = (i) => {
       this.visible = !1, this.triggerEl = null, a && this.onPopupKeydown && (a.removeEventListener("keydown", this.onPopupKeydown), this.onPopupKeydown = null), o && this.onTriggerKeydown && (o.removeEventListener("keydown", this.onTriggerKeydown), this.onTriggerKeydown = null), o && o.setAttribute && (Ue(o), s && o.setAttribute("aria-expanded", "false")), U && (U(), U = null), t(), A && (cancelAnimationFrame(A), A = 0), s && o && typeof o.focus == "function" && (l || c === document.body) && o.focus();
     },
     /**
-     * A3 click 弹层键盘绑定（APG menu-button）：Tab 关闭弹层并离开（焦点先还原触发器，
-     * 浏览器默认 Tab 动作随后落到触发器之后的元素，不 trap）；role=menu 内容方向键导航；
-     * 锚点菜单项 Space 合成 click（Enter 由原生 click 覆盖，按钮 Space 亦原生）；
-     * 锚点触发器 Space 合成关闭（仅有关闭态需合成，打开由 click 覆盖）。
+     * A3 click-popup keyboard bindings (APG menu-button): Tab closes the popup and leaves (focus is first restored to the trigger,
+     * then the browser's default Tab action lands on the element after the trigger; no trap); arrow-key navigation for role=menu content;
+     * Space on anchor menu items synthesizes a click (Enter is covered by native click, and button Space is native too);
+     * Space on an anchor trigger synthesizes close (only closing needs synthesis; opening is covered by click).
      */
     bindPopupKeyboard() {
       const o = document.getElementById("uno-tooltip-content");
@@ -1499,8 +1499,8 @@ const ee = "uno-tooltip-content", Ae = (i) => {
       }, this.triggerEl.addEventListener("keydown", this.onTriggerKeydown)));
     },
     /**
-     * A3 焦点移入弹层首个可聚焦元素，键盘用户落在刚打开的披露内容内（2.4.3）；
-     * 弹层无可聚焦内容时为 no-op（焦点留在触发器）。
+     * A3 move focus to the first focusable element in the popup so keyboard users land inside the just-opened disclosure content (2.4.3);
+     * a no-op when the popup has no focusable content (focus stays on the trigger).
      */
     focusPopupIfNeeded() {
       if (this.triggerMode !== "click") return;
@@ -1834,7 +1834,7 @@ const Pe = (i, e = {}) => {
       content: n.hxUrl ? "" : void 0,
       // Initialize content for HTMX-loaded content
       ...n,
-      // 可暂停的自动关闭计时——保留剩余时长，hover/focus 期间不走表
+      // Pausable auto-dismiss timer — keeps the remaining time; the clock does not run during hover/focus
       _remaining: o,
       _timer: null,
       _startedAt: 0,
@@ -1848,8 +1848,8 @@ const Pe = (i, e = {}) => {
     return this._startDismiss(this._findNotificationById(c)), c;
   },
   /**
-   * 启动自动关闭计时。仅对 duration>0、可见、未暂停且未在计时的通知生效；
-   * 以 _remaining 为延时，暂停后恢复时续走剩余时长而非重置。
+   * Start the auto-dismiss timer. Only applies to notifications with duration>0 that are visible, not paused, and not already timing;
+   * uses _remaining as the delay, so resuming after a pause continues the remaining time instead of resetting.
    */
   _startDismiss(e) {
     !e || !(e.duration > 0) || !e.isVisible || e._timer || e._paused.hover || e._paused.focus || (e._startedAt = Date.now(), e._timer = setTimeout(() => {
@@ -1857,8 +1857,8 @@ const Pe = (i, e = {}) => {
     }, e._remaining));
   },
   /**
-   * 暂停自动关闭（鼠标悬停或键盘聚焦）。结算已走时长并保留剩余，
-   * 使读者/键盘用户有充足时间阅读与操作，不被超时打断。
+   * Pause auto-dismiss (mouse hover or keyboard focus). Settles the elapsed time and keeps the remainder,
+   * giving readers/keyboard users ample time to read and act without being interrupted by the timeout.
    * @param {number} id
    * @param {'hover'|'focus'} reason
    */
@@ -1867,7 +1867,7 @@ const Pe = (i, e = {}) => {
     n && (t && (n._paused[t] = !0), n._timer && (clearTimeout(n._timer), n._timer = null, n._remaining = Math.max(0, n._remaining - (Date.now() - n._startedAt))));
   },
   /**
-   * 恢复自动关闭。仅当 hover 与 focus 两种暂停都解除后续走剩余时长。
+   * Resume auto-dismiss. Continues the remaining time only after both hover and focus pauses are cleared.
    * @param {number} id
    * @param {'hover'|'focus'} reason
    */
@@ -1949,7 +1949,7 @@ const qe = (i, e = {}) => {
   const n = He(i);
   H(i, "notify", n), Fe(i);
 }, je = () => `
-  <!-- Backdrop / Overlay（仅模态弹窗存在时显示，非模态不遮挡背景） -->
+  <!-- Backdrop / Overlay (shown only while a modal dialog exists; non-modal dialogs do not block the background) -->
   <div id="uno-box-overlay"
        :class="Uno.getStyle('box', 'overlay')"
        x-show="$store.uno.box.hasModalOpen()"
@@ -1998,7 +1998,7 @@ const qe = (i, e = {}) => {
             </svg>
           </button>
 
-          <!-- Content Area（fill 模式下至加载容器逐层 flex 传递剩余高度） -->
+          <!-- Content Area (in fill mode, remaining height is passed down layer by layer via flex to the loading container) -->
           <div :class="[Uno.getStyle('box', 'content'), item.fill ? Uno.getStyle('box', 'contentFill') : '']">
             <h3 :id="'uno-box-title-' + item.id"
                 :class="[Uno.getStyle('box', 'title'), 'focus:outline-none']"
@@ -2069,7 +2069,7 @@ const qe = (i, e = {}) => {
    * @type {Array}
    */
   stack: [],
-  // 记录本组件 inert 过的背景节点，关闭时只恢复这些节点，保留应用原有 inert 状态。
+  // Track background nodes this component made inert; on close only restore these nodes, preserving the app's original inert state.
   _backgroundInert: /* @__PURE__ */ new Set(),
   // ============================================================
   // Public API - Convenience Methods
@@ -2191,8 +2191,8 @@ const qe = (i, e = {}) => {
       id: s,
       type: n,
       title: o.title || "",
-      // 外部/内容内标题元素 id（aria-labelledby 优先于 title 与通用兜底名），
-      // 供阅读弹窗等「标题在异步内容里」的场景关联真实标题，避免重复展示
+      // id of an external/in-content title element (aria-labelledby takes precedence over title and the generic fallback name),
+      // lets dialogs whose title lives in async content (e.g. reading dialogs) reference the real title without displaying it twice
       labelledBy: o.labelledBy || "",
       content: o._isTrustedPrompt ? o.content || "" : b.dom.sanitize(o.content || ""),
       // Security: Always sanitize content (trustedHTML removed)
@@ -2226,16 +2226,16 @@ const qe = (i, e = {}) => {
       hxMethod: o.hxMethod || "GET",
       hxHeaders: o.hxHeaders,
       hxTrigger: o.hxTrigger || "load",
-      // B5：记录 opener，关闭时焦点还原（2.4.3）
+      // B5: record the opener for focus restoration on close (2.4.3)
       opener: typeof document < "u" ? document.activeElement : null,
       // Internal state - start closed to trigger animation
       isOpen: !1,
       _closing: !1,
       /**
-       * B5 焦点还原：焦点仍在本 box 内（OK/Cancel/关闭按钮）或无处停留（body）时
-       * 还原至 opener；焦点已被外部接管（如新弹窗/页面导航）时不抢占。
-       * 容器锚点必须与 box.template.js 的 :id 绑定一致（uno-box-outer-container{id}，
-       * 即 role="dialog" 元素）——与模板漂移会导致 contains 判定恒为 false。
+       * B5 focus restoration: restore focus to the opener while focus is still inside this box
+       * (OK/Cancel/close button) or has nowhere to land (body); never steal focus already taken over externally (e.g. a new dialog or page navigation).
+       * The container anchor must match the :id binding in box.template.js (uno-box-outer-container{id},
+       * the role="dialog" element) — drift from the template makes the contains check always false.
        */
       restoreFocus() {
         const u = this.opener;
@@ -2312,25 +2312,25 @@ const qe = (i, e = {}) => {
     t !== -1 && (this.items.splice(t, 1), this.syncUnderlayInert());
   },
   /**
-   * Esc 只由最顶层打开的实例消费，下层弹窗不随之关闭；
-   * 顶层判定与 syncUnderlayInert 同口径（items 顺序 + isOpen）。
+   * Esc is consumed only by the topmost open instance; underlay dialogs do not close along with it.
+   * Topmost detection uses the same criteria as syncUnderlayInert (items order + isOpen).
    */
   isTopmost(e) {
     const t = this.items.filter((n) => n.isOpen);
     return t.length > 0 && t[t.length - 1] === e;
   },
   /**
-   * 存在打开的模态弹窗时遮罩与全屏 wrapper 才拦截背景；
-   * 非模态期间背景保持可点击（模板据此释放 wrapper 的 pointer-events）。
+   * The overlay and full-screen wrapper intercept the background only while an open modal dialog exists;
+   * during non-modal display the background stays clickable (the template releases the wrapper's pointer-events accordingly).
    */
   hasModalOpen() {
     return this.items.some((e) => e.isOpen && e.modal !== !1);
   },
   /**
-   * B5 多层弹窗：仅顶层可交互/可感知，下层 inert + aria-hidden，
-   * 屏幕阅读器与键盘不穿透底层（不改现有 scheduleAutoFocus 契约）。
-   * 顶层为非模态时背景与下层均保持可交互，不做 inert 隔离。
-   * 模态顶层时另以原生 inert 隔离页面背景，杜绝任何引擎的焦点逃逸。
+   * B5 stacked dialogs: only the topmost is interactive/perceivable; underlays get inert + aria-hidden
+   * so screen readers and the keyboard cannot reach through to lower layers (the existing scheduleAutoFocus contract is unchanged).
+   * When the topmost is non-modal, the background and underlays stay interactive; no inert isolation.
+   * With a modal topmost, the page background is additionally isolated via native inert, preventing focus escape in any engine.
    */
   syncUnderlayInert() {
     if (typeof document > "u") return;
@@ -2343,11 +2343,11 @@ const qe = (i, e = {}) => {
     }), this.syncBackgroundInert(t);
   },
   /**
-   * 模态顶层时用原生 inert 隔离弹窗管理器（#uno-box-manager）之外的 body
-   * 子节点。inert 同时移出焦点序列与无障碍树，背景无法被 Tab 或程序聚焦命中，
-   * 不再依赖手写的 Tab 候选过滤来防逃逸。关闭（顶层非模态或无弹窗）时仅恢复
-   * 本组件 inert 过的节点，应用原本就 inert 的节点保持原状。
-   * @param {boolean} topModal - 当前顶层是否为模态弹窗
+   * With a modal topmost, use native inert to isolate body children other than the dialog
+   * manager (#uno-box-manager). inert removes nodes from both the focus order and the accessibility tree, so the background cannot be reached by Tab or programmatic focus,
+   * without relying on hand-written Tab candidate filtering to prevent escape. On close (topmost non-modal or no dialogs), only nodes
+   * this component made inert are restored; nodes the app already marked inert keep their original state.
+   * @param {boolean} topModal - whether the current topmost dialog is modal
    */
   syncBackgroundInert(e) {
     if (!document.body) return;
@@ -2907,7 +2907,7 @@ const nt = (i, e = {}) => {
   groups: {},
   // Registry: { [tabName]: { group, name, ... } }
   registry: {},
-  // B4: { [group]: [tabName...] } 组内注册序（DOM 序代理），供方向键旋转
+  // B4: { [group]: [tabName...] } registration order within a group (proxy for DOM order), used for arrow-key rotation
   order: {},
   // Initialization state
   initialized: !1,
@@ -2970,8 +2970,8 @@ const nt = (i, e = {}) => {
     !n && window.location.href.includes("#") && (n = window.location.href.split("#")[1]), n === e && (h.info(`[Tab] Hash match for ${e}. Activating.`), this.activate({ group: t, name: e, updateHash: !1 }));
   },
   /**
-   * B4 APG 键盘旋转：计算目标 tab 名（不激活），调用方负责 activate + focus
-   * （roving tabindex）。←→ 循环旋转，Home/End 跳首尾。
+   * B4 APG keyboard rotation: compute the target tab name (without activating); the caller handles activate + focus
+   * (roving tabindex). ←→ rotate cyclically, Home/End jump to first/last.
    * @param {string} group
    * @param {string} current
    * @param {string} key - ArrowRight/ArrowLeft/Home/End

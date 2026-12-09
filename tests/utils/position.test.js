@@ -333,7 +333,7 @@ describe('Position Utils - calculatePosition()', () => {
 
       const result = calculatePosition(triggerEl, tooltipEl, 'bottom')
 
-      // 右侧夹取结果为负（375 - 400 - 10）时不得直接落盘，左侧安全边保底
+      // A negative right-edge clamp result (375 - 400 - 10) must not be applied directly; the left safe margin is the floor
       expect(result.left).toBe(10)
     })
   })

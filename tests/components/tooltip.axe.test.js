@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-// 组件级 axe 门禁（docs/a11y-design.md §3.5）：Tooltip 弹层水合后 DOM 零违规。
-// 弹层由全局容器运行时渲染，ARIA 关联（aria-describedby/expanded）由 A3 指令注入——
-// 静态模板扫描不可见，故走真实运行时。
+// Component-level axe gate (docs/a11y-design.md §3.5): the Tooltip popup has zero DOM violations after hydration.
+// The popup is rendered at runtime by the global container; ARIA associations (aria-describedby/expanded) are injected by the A3 directive —
+// invisible to static template scans, hence real runtime.
 import { describe, it, expect } from 'vitest'
 import { bootUno, scanA11y, tick } from '../helpers/axe'
 
@@ -19,7 +19,7 @@ describe('Tooltip axe scan (a11y gate)', () => {
     document.getElementById('fixture-tt').click()
     await tick(150)
 
-    // 前置断言：弹层确已水合渲染（防扫描空 DOM 假绿）
+    // Precondition assertion: the popup is actually hydrated and rendered (guards against false-green scans of empty DOM)
     expect(document.querySelector('[role="tooltip"]')).not.toBeNull()
 
     const results = await scanA11y()

@@ -16,9 +16,9 @@ const Alpine = {
   initTree: vi.fn()
 }
 
-// 模态顶层以原生 inert 隔离页面背景（弹窗管理器之外的 body 子节点），任何引擎的
-// Tab/程序聚焦都无法逃逸；关闭后仅恢复本组件 inert 过的节点，应用原本 inert 的节点
-// 保持原状。覆盖空态、非模态、叠层、closeAll 与 opener/背景销毁。
+// The modal top layer isolates the page background (body children outside the dialog manager) with native
+// inert, so Tab/programmatic focus cannot escape in any engine; on close only nodes inerted by this component
+// are restored, while nodes the app already made inert stay as they were. Covers empty state, non-modal, stacking, closeAll and opener/background removal.
 describe('Box background inert isolation', () => {
   let boxStore
   let mockStore
@@ -99,7 +99,7 @@ describe('Box background inert isolation', () => {
     boxStore.syncUnderlayInert()
     expect(document.getElementById('hdr').hasAttribute('inert')).toBe(false)
     expect(document.getElementById('app').hasAttribute('inert')).toBe(false)
-    // 应用自设 inert 未被本组件跟踪，恢复时保持原状
+    // App-set inert is not tracked by this component and stays unchanged on restore
     expect(pre.hasAttribute('inert')).toBe(true)
   })
 
@@ -119,14 +119,14 @@ describe('Box background inert isolation', () => {
     expect(document.getElementById('uno-box-outer-containerB').hasAttribute('inert')).toBe(false)
     expect(document.getElementById('app').hasAttribute('inert')).toBe(true)
 
-    // 关闭顶层 B：A 成为顶层，解除 inert，背景仍隔离
+    // Close top layer B: A becomes topmost, its inert is released, background stays isolated
     boxStore.items.find((i) => i.id === 'B').isOpen = false
     boxStore.syncUnderlayInert()
     expect(a.hasAttribute('inert')).toBe(false)
     expect(a.hasAttribute('aria-hidden')).toBe(false)
     expect(document.getElementById('app').hasAttribute('inert')).toBe(true)
 
-    // 关闭 A：背景恢复
+    // Close A: background restored
     boxStore.items.find((i) => i.id === 'A').isOpen = false
     boxStore.syncUnderlayInert()
     expect(document.getElementById('app').hasAttribute('inert')).toBe(false)
@@ -142,13 +142,13 @@ describe('Box background inert isolation', () => {
   })
 
   it('空态同步无副作用；背景节点销毁后恢复不抛错', () => {
-    // 空态：未跟踪任何节点，同步为无操作
+    // Empty state: no nodes tracked, sync is a no-op
     boxStore.syncUnderlayInert()
     expect(document.getElementById('hdr').hasAttribute('inert')).toBe(false)
 
     addDialog('A')
     boxStore.syncUnderlayInert()
-    // 模拟 opener 所在背景节点被外部销毁（htmx 替换/导航）
+    // Simulate the background node containing the opener being destroyed externally (htmx swap/navigation)
     document.getElementById('hdr').remove()
     boxStore.items.length = 0
     expect(() => boxStore.syncUnderlayInert()).not.toThrow()

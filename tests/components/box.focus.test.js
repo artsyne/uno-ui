@@ -26,8 +26,8 @@ const Alpine = {
   initTree: vi.fn()
 }
 
-// B5（docs/a11y-design.md）：Box 关闭后焦点还原至 opener（2.4.3），多层弹窗下层
-// inert + aria-hidden（屏幕阅读器不穿透底层）。不改现有 scheduleAutoFocus 契约。
+// B5 (docs/a11y-design.md): after Box closes, focus returns to the opener (2.4.3); lower layers of
+// stacked dialogs get inert + aria-hidden (screen readers must not reach the underlay). The existing scheduleAutoFocus contract is unchanged.
 describe('Box focus restore & multilayer inert (B5)', () => {
   let boxStore
   let mockStore
@@ -64,11 +64,11 @@ describe('Box focus restore & multilayer inert (B5)', () => {
     vi.useRealTimers()
   })
 
-  // 模拟渲染层产出 box 容器（真实应用由 Alpine 模板渲染）。
-  // ID 必须与 box.template.js 的 :id 绑定（uno-box-outer-container{id}）保持一致；
-  // 与模板漂移会使 store 的选择器查询静默失效。容器挂在 #uno-box-manager 内，
-  // 与生产一致——背景 inert 隔离以管理器为弹窗overlay 根，管理器之外的
-  // body 子节点才是背景。
+  // Simulate the render layer producing the box container (rendered by the Alpine template in real apps).
+  // The ID must match the :id binding in box.template.js (uno-box-outer-container{id});
+  // drift from the template would silently break the store's selector queries. The container is mounted
+  // inside #uno-box-manager, same as production — background inert isolation treats the manager as the
+  // dialog overlay root; only body children outside the manager count as background.
   const mountBoxContainer = (item, innerHtml = '') => {
     let manager = document.getElementById('uno-box-manager')
     if (!manager) {
@@ -147,23 +147,23 @@ describe('Box focus restore & multilayer inert (B5)', () => {
     opener.focus()
 
     const item = boxStore.open({ content: '<p>body</p>' })
-    // 渲染层产出外层 dialog 与内层 trap 容器（scheduleAutoFocus 定位后者）
+    // The render layer produces the outer dialog and the inner trap container (scheduleAutoFocus targets the latter)
     const outer = mountBoxContainer(item, '<button id="in-box">x</button>')
     const inner = document.createElement('div')
     inner.id = 'uno-box-container' + item.id
     inner.setAttribute('tabindex', '-1')
     outer.appendChild(inner)
 
-    // 先让 openNow（nextTick）置 isOpen=true，但双 rAF 的初始聚焦尚未执行
+    // Let openNow (nextTick) set isOpen=true first, while the double-rAF initial autofocus has not run yet
     vi.advanceTimersByTime(1)
     expect(item.isOpen).toBe(true)
 
-    // 在延迟初始聚焦执行前关闭：焦点已还原到 opener
+    // Close before the deferred initial autofocus runs: focus has already been restored to the opener
     document.getElementById('in-box').focus()
     item.close()
     expect(document.activeElement).toBe(opener)
 
-    // 延迟 run 此时才触发；item.isOpen=false 必须放弃，不得把焦点抢回即将移除的容器
+    // The deferred run fires only now; item.isOpen=false must abort and never steal focus back into the container about to be removed
     vi.advanceTimersByTime(50)
     expect(document.activeElement).toBe(opener)
     vi.advanceTimersByTime(400)
@@ -174,7 +174,7 @@ describe('Box focus restore & multilayer inert (B5)', () => {
     document.body.appendChild(openerA)
     openerA.focus()
 
-    // 下层 A：内部提供打开 B 的按钮（即 B 的 opener）
+    // Underlay A: provides the button inside it that opens B (i.e. B's opener)
     const itemA = boxStore.open({ content: '<p>a</p>' })
     mountBoxContainer(itemA, '<button id="opener-b">open b</button>')
     vi.advanceTimersByTime(10)
@@ -188,11 +188,11 @@ describe('Box focus restore & multilayer inert (B5)', () => {
     const elA = document.getElementById('uno-box-outer-container' + itemA.id)
     expect(elA.hasAttribute('inert')).toBe(true)
 
-    // 焦点在顶层内部（模拟点击 B 的关闭按钮后关闭）
+    // Focus is inside the top layer (simulates closing after clicking B's close button)
     document.getElementById('close-in-b').focus()
     itemB.close()
 
-    // 下层 inert 必须先解除（否则 opener 不可聚焦），再将焦点还原到 B 的 opener
+    // The underlay's inert must be released first (otherwise the opener is not focusable), then focus is restored to B's opener
     expect(elA.hasAttribute('inert')).toBe(false)
     expect(document.activeElement).toBe(openerB)
 

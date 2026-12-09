@@ -38,19 +38,19 @@ vi.mock('../../src/utils/position', () => ({
   }))
 }))
 
-// Mock Alpine（initTree 由 ensureContainer mock 的 _x_dataStack 标记跳过）
+// Mock Alpine (initTree is skipped via the _x_dataStack marker set by the ensureContainer mock)
 const Alpine = {
   store: vi.fn(),
   nextTick: vi.fn((fn) => setTimeout(fn, 0)),
   initTree: vi.fn()
 }
 
-// A3（docs/a11y-design.md）：click 触发 = 弹层/披露模式键盘契约（APG menu-button，
-// WCAG 2.1.1 / 2.4.3 / 4.1.2）。打开时焦点移入弹层首个可聚焦元素；Tab 关闭弹层并离开
-// （焦点还原触发器后由浏览器默认动作移出，不 trap）；关闭时焦点还原触发器；
-// 触发器暴露 aria-haspopup/aria-expanded 并与弹层 aria-describedby 关联；
-// 弹层含 role="menu" 时支持方向键导航；锚点菜单项与锚点触发器补 Space 键合成
-// （Enter 由原生 click 覆盖）。hover/focus 触发的提示不得抢占或还原焦点。
+// A3 (docs/a11y-design.md): click trigger = popup/disclosure-mode keyboard contract (APG menu-button,
+// WCAG 2.1.1 / 2.4.3 / 4.1.2). On open, focus moves to the first focusable element in the popup; Tab closes the popup and leaves
+// (focus returns to the trigger, then the browser's default action moves it away — no trap); on close, focus returns to the trigger;
+// the trigger exposes aria-haspopup/aria-expanded and is associated with the popup via aria-describedby;
+// arrow-key navigation is supported when the popup contains role="menu"; anchor menu items and anchor triggers get synthesized Space
+// (Enter is covered by native click). hover/focus-triggered tooltips must not steal or restore focus.
 describe('Tooltip keyboard support (A3, click trigger popup)', () => {
   let store
   let trigger
@@ -70,7 +70,7 @@ describe('Tooltip keyboard support (A3, click trigger popup)', () => {
       ...opts
     }))
 
-    // 真实容器入 DOM（焦点断言前提）；_x_dataStack 标记跳过 store 的 Alpine.initTree 调用
+    // Put a real container into the DOM (precondition for focus assertions); the _x_dataStack marker skips the store's Alpine.initTree call
     vi.mocked(DomManager.ensureContainer).mockImplementation((id, html) => {
       const container = document.createElement('div')
       container.id = id
@@ -90,7 +90,7 @@ describe('Tooltip keyboard support (A3, click trigger popup)', () => {
     vi.useRealTimers()
   })
 
-  // 模拟 Alpine x-html 将 sanitize 后的内容注入弹层 body
+  // Simulate Alpine x-html injecting sanitized content into the popup body
   const injectPopupContent = (html) => {
     document.getElementById('uno-tooltip-body').innerHTML = html
   }

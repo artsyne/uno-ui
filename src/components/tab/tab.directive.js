@@ -3,8 +3,8 @@ import { log } from '../../utils/log'
 export const registerTabDirectives = (Alpine) => {
   // ============================================================
   // Tab Directive (x-uno-tab)  // Usage: <button x-uno-tab="{ name: 'tab1' }">
-  // B4 APG tabs：role=tab、aria-selected/roving tabindex 响应式同步、
-  // aria-controls 关联面板、←→/Home/End 键盘旋转（激活后焦点跟随）、Space 激活焦点 tab。
+  // B4 APG tabs: role=tab, reactive sync of aria-selected/roving tabindex,
+  // aria-controls links the panel, ←→/Home/End keyboard rotation (focus follows activation), Space activates the focused tab.
   // ============================================================
   Alpine.directive('uno-tab', (el, { expression }, { evaluateLater, effect, cleanup }) => {
     if (!expression) {
@@ -36,14 +36,14 @@ export const registerTabDirectives = (Alpine) => {
       // Register on init
       if (config.name) {
         Alpine.store('uno').tab.register(config.name, config.group)
-        // B4：tab 角色与面板关联；id 约定 tab-{name}（store 深链 HTMX 触发同口径）
+        // B4: tab role and panel association; id convention tab-{name} (same convention as the store's deep-link HTMX trigger)
         el.setAttribute('role', 'tab')
         if (!el.id) el.id = 'tab-' + config.name
         el.setAttribute('aria-controls', config.panel || 'panel-' + config.name)
       }
     })
 
-    // B4：aria-selected + roving tabindex 随激活态响应式同步
+    // B4: aria-selected + roving tabindex sync reactively with the active state
     effect(() => {
       if (!lastConfig || !lastConfig.name) return
       const active = Alpine.store('uno').tab.isActive(lastConfig.name, lastConfig.group)
@@ -66,12 +66,12 @@ export const registerTabDirectives = (Alpine) => {
       })
     }
 
-    // B4 APG 键盘：←→ 循环旋转、Home/End 跳首尾；焦点跟随至目标 tab 并复用
-    // click 路径激活（htmx swap 型 tab 的内容装载由锚点 hx-get 承担，裸 activate 会脱节）
+    // B4 APG keyboard: ←→ rotate cyclically, Home/End jump to first/last; focus follows to the target tab and reuses
+    // the click path to activate (content loading for htmx-swap tabs is handled by the anchor's hx-get; a bare activate would decouple them)
     const onKeyDown = (e) => {
-      // APG 要求 Space 激活焦点 tab：锚点无原生 Space 激活（默认动作是滚动页面），
-      // 统一 preventDefault 后合成 click；按钮的原生 Space 在 keyup 触发，被此处接管
-      // 不会双重激活；repeat 拦截避免长按连发
+      // APG requires Space to activate the focused tab: anchors have no native Space activation (the default action scrolls the page),
+      // so preventDefault uniformly and synthesize a click; a button's native Space fires on keyup and is taken over here,
+      // so no double activation; the repeat guard avoids rapid-fire on key hold
       if (e.key === ' ' || e.key === 'Spacebar') {
         e.preventDefault()
         if (!e.repeat) el.click()
@@ -81,7 +81,7 @@ export const registerTabDirectives = (Alpine) => {
       if (!lastConfig || !lastConfig.name) return
       e.preventDefault()
       const store = Alpine.store('uno').tab
-      // RTL 下左右方向键的视觉含义互换：先按最近的方向容器判定，未标注时回退文档方向。
+      // In RTL the visual meaning of left/right arrow keys is swapped: decide by the nearest direction container first, falling back to the document direction when unmarked.
       const scope = el.closest('[dir]') || document.documentElement
       const isRTL = typeof getComputedStyle === 'function' && getComputedStyle(scope).direction === 'rtl'
       const key = isRTL

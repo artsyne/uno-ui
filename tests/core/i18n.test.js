@@ -132,7 +132,7 @@ describe('i18n Store', () => {
     store.setLocale('zh-tw')
     expect(store.locale).toBe('zh-TW')
     expect(global.localStorage.setItem).toHaveBeenCalledWith('uno.lang', 'zh-TW')
-    // <html lang> 只由服务端输出：Uno 不再回写文档属性
+    // <html lang> is emitted only by the server: Uno no longer writes back the document attribute
     expect(document.documentElement.lang).toBe('en')
   })
 
@@ -154,7 +154,7 @@ describe('i18n Store', () => {
 })
 
 describe('locale files', () => {
-  // 键集与占位符一致性遍历 uno/src/locales 目录，新增语言无需改测试
+  // Key-set and placeholder consistency iterate the uno/src/locales directory; adding a language needs no test changes
   const modules = import.meta.glob('../../src/locales/*.js', { eager: true })
   const locales = Object.fromEntries(
     Object.entries(modules).map(([file, mod]) => [

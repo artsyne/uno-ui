@@ -23,8 +23,8 @@ const Alpine = {
   nextTick: vi.fn((fn) => setTimeout(fn, 0))
 }
 
-// B4（docs/a11y-design.md）：APG tabs 模式的 store 契约——组内注册序（DOM 序代理）、
-// 方向键/Home/End 旋转目标计算、共享面板（htmx swap 模式）aria-labelledby 随激活 tab 更新。
+// B4 (docs/a11y-design.md): store contract for the APG tabs pattern — in-group registration order (proxy for DOM order),
+// arrow-key/Home/End rotation target computation, and shared-panel (htmx swap mode) aria-labelledby updating with the active tab.
 describe('Tab ARIA store contract (B4)', () => {
   let store
 

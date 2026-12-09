@@ -12,8 +12,8 @@ let rafId = 0
 let globalListenersCleanup = null
 let sizeObserver = null
 
-// hover/focus/click 三种触发都把触发器 aria-describedby 关联到稳定的提示内容 id；
-// 以 token 方式增删，保留触发器原有的其他 describedby 引用
+// All three triggers (hover/focus/click) link the trigger's aria-describedby to the stable tooltip content id;
+// tokens are added/removed individually, preserving the trigger's other existing describedby references
 const DESCRIBEDBY_ID = 'uno-tooltip-content'
 const addDescribedBy = (el) => {
   const tokens = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean)
@@ -46,9 +46,9 @@ export const createTooltipStore = (Alpine) => {
   }
 
   /**
-   * 弹层尺寸变化后重算位置：打开瞬间测得的宽度只对同步内容有效，
-   * htmx 异步内容、字体晚到、切换文案都会改变宽高；不重算则贴近视口边界的弹层
-   * 仍按旧尺寸定位而越界。实例存在模块级闭包而非 store 字段，避免被 Alpine 响应式代理包裹。
+   * Recompute position after the popup's size changes: the width measured at open time is only valid for synchronous content;
+   * htmx async content, late-arriving fonts, and text swaps all change width/height. Without recomputation, popups near the viewport edge
+   * would still be positioned by the old size and overflow. The instance lives in a module-level closure rather than a store field to avoid being wrapped by Alpine's reactive proxy.
    */
   const observeSize = () => {
     disconnectSizeObserver()
@@ -130,8 +130,8 @@ export const createTooltipStore = (Alpine) => {
 
     show(instanceOpts = {}) {
       log.info('Tooltip show called', instanceOpts)
-      // 快速切换触发器（A 离开后 300ms 内进入 B）时清除 A 的延迟隐藏，
-      // 否则旧 timer 会把 B 刚打开的提示隐藏掉
+      // When switching triggers quickly (entering B within 300ms of leaving A), cancel A's delayed hide;
+      // otherwise the old timer would hide the tooltip B just opened
       this.cancelHide()
       // 4-level merge via Uno.getConfig
       const config = Uno.getConfig('tooltip', instanceOpts)
@@ -183,11 +183,11 @@ export const createTooltipStore = (Alpine) => {
       ensureGlobalListeners()
       observeSize()
 
-      // A3：click 触发 = 弹层/披露模式（APG menu-button）。暴露触发器状态并与弹层关联、
-      // 绑定键盘支持（Space 合成/方向键导航/Tab 关闭离开），渲染后焦点移入弹层，
-      // 使菜单链接紧随触发器加入 Tab 序（WCAG 2.1.1 / 2.4.3 / 4.1.2）。
-      // hover/focus 触发为纯提示，不抢焦点不改展开状态，但同样关联 describedby，
-      // 使读屏在聚焦/悬停时播报提示内容。
+      // A3: click trigger = popup/disclosure mode (APG menu-button). Expose the trigger's state and associate it with the popup,
+      // bind keyboard support (Space synthesis/arrow-key navigation/Tab closes and leaves), and move focus into the popup after render
+      // so menu links join the Tab order right after the trigger (WCAG 2.1.1 / 2.4.3 / 4.1.2).
+      // hover/focus triggers are pure tooltips: they neither steal focus nor change expanded state, but still link describedby
+      // so screen readers announce the tooltip content on focus/hover.
       if (this.triggerEl) {
         addDescribedBy(this.triggerEl)
         if (this.triggerMode === 'click') {
@@ -215,7 +215,7 @@ export const createTooltipStore = (Alpine) => {
       this.visible = false
       this.triggerEl = null
 
-      // A3：解除键盘绑定并收起触发器状态
+      // A3: unbind keyboard handlers and collapse the trigger's state
       if (container && this.onPopupKeydown) {
         container.removeEventListener('keydown', this.onPopupKeydown)
         this.onPopupKeydown = null
@@ -225,7 +225,7 @@ export const createTooltipStore = (Alpine) => {
         this.onTriggerKeydown = null
       }
       if (trigger && trigger.setAttribute) {
-        // 所有触发模式都解除 describedby 关联（保留其他 token）；click 另收起展开态
+        // All trigger modes remove the describedby association (keeping other tokens); click also collapses the expanded state
         removeDescribedBy(trigger)
         if (wasClickMode) trigger.setAttribute('aria-expanded', 'false')
       }
@@ -242,8 +242,8 @@ export const createTooltipStore = (Alpine) => {
         rafId = 0
       }
 
-      // A3：焦点曾位于关闭中的弹层（Esc/动作/Space）或无处停留（outside click 落在
-      // 不可聚焦区域）时还原至触发器，键盘用户不会坠回 body
+      // A3: restore focus to the trigger when focus was inside the closing popup (Esc/action/Space) or has nowhere to land
+      // (outside click on a non-focusable area), so keyboard users do not fall back to body
       if (
         wasClickMode &&
         trigger &&
@@ -255,10 +255,10 @@ export const createTooltipStore = (Alpine) => {
     },
 
     /**
-     * A3 click 弹层键盘绑定（APG menu-button）：Tab 关闭弹层并离开（焦点先还原触发器，
-     * 浏览器默认 Tab 动作随后落到触发器之后的元素，不 trap）；role=menu 内容方向键导航；
-     * 锚点菜单项 Space 合成 click（Enter 由原生 click 覆盖，按钮 Space 亦原生）；
-     * 锚点触发器 Space 合成关闭（仅有关闭态需合成，打开由 click 覆盖）。
+     * A3 click-popup keyboard bindings (APG menu-button): Tab closes the popup and leaves (focus is first restored to the trigger,
+     * then the browser's default Tab action lands on the element after the trigger; no trap); arrow-key navigation for role=menu content;
+     * Space on anchor menu items synthesizes a click (Enter is covered by native click, and button Space is native too);
+     * Space on an anchor trigger synthesizes close (only closing needs synthesis; opening is covered by click).
      */
     bindPopupKeyboard() {
       const container = document.getElementById('uno-tooltip-content')
@@ -302,8 +302,8 @@ export const createTooltipStore = (Alpine) => {
     },
 
     /**
-     * A3 焦点移入弹层首个可聚焦元素，键盘用户落在刚打开的披露内容内（2.4.3）；
-     * 弹层无可聚焦内容时为 no-op（焦点留在触发器）。
+     * A3 move focus to the first focusable element in the popup so keyboard users land inside the just-opened disclosure content (2.4.3);
+     * a no-op when the popup has no focusable content (focus stays on the trigger).
      */
     focusPopupIfNeeded() {
       if (this.triggerMode !== 'click') return

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-// 组件级 axe 门禁（docs/a11y-design.md §3.5）：Valid 校验错误态水合后 DOM 零违规。
-// 错误元素（role=alert + 稳定 id）、输入框 aria-invalid/aria-describedby 联动均由
-// A1 在运行时注入——静态模板扫描完全看不到，故走真实运行时。
+// Component-level axe gate (docs/a11y-design.md §3.5): Valid's error state has zero DOM violations after hydration.
+// The error element (role=alert + stable id) and the input's aria-invalid/aria-describedby wiring are
+// injected at runtime by A1 — completely invisible to static template scans, hence real runtime.
 import { describe, it, expect } from 'vitest'
 import { bootUno, scanA11y, tick } from '../helpers/axe'
 
@@ -26,7 +26,7 @@ describe('Valid axe scan (a11y gate)', () => {
     input.dispatchEvent(new Event('input', { bubbles: true }))
     await tick(150)
 
-    // 前置断言：错误元素已生成且 ARIA 关联到位（A1 契约，防扫描空 DOM 假绿）
+    // Precondition assertion: the error element exists and ARIA associations are in place (A1 contract; guards against false-green scans of empty DOM)
     const errorEl = document.getElementById('fixture-email-error')
     expect(errorEl).not.toBeNull()
     expect(errorEl.getAttribute('role')).toBe('alert')

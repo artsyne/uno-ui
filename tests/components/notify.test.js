@@ -329,8 +329,8 @@ describe('Notify Component', () => {
     // which is complex to mock perfectly, but we can verify registration.
   })
 
-  // 关键错误默认持久；定时反馈 hover/focus 暂停并保留剩余时长；
-  // 关闭被聚焦的通知时把焦点交接给另一条通知的操作按钮。
+  // Critical errors are persistent by default; timed feedback pauses on hover/focus and keeps the remaining time;
+  // closing a focused notification hands focus over to another notification's action button.
   describe('Dismiss timer & persistence', () => {
     it('keeps error notifications persistent by default', () => {
       const id = notifyStore.error('boom')
@@ -350,11 +350,11 @@ describe('Notify Component', () => {
       const id = notifyStore.show('read me', { duration: 1000 })
       vi.advanceTimersByTime(400)
       notifyStore.pause(id, 'hover')
-      // 暂停期间远超原 duration 也不关闭
+      // Staying paused far beyond the original duration must not dismiss it
       vi.advanceTimersByTime(5000)
       expect(notifyStore.groups['top-right'][0].isVisible).toBe(true)
       notifyStore.resume(id, 'hover')
-      // 剩余 600ms：599ms 仍在，再 1ms 关闭
+      // 600ms remaining: still visible at 599ms, dismissed 1ms later
       vi.advanceTimersByTime(599)
       expect(notifyStore.groups['top-right'][0].isVisible).toBe(true)
       vi.advanceTimersByTime(1)

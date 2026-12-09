@@ -1,15 +1,15 @@
 /**
- * 组件级 axe 无障碍扫描助手（组件门禁，docs/a11y-design.md §3.5）
+ * Component-level axe accessibility scan helper (component gate, docs/a11y-design.md §3.5)
  *
- * 设计取舍：
- * - 以真实 Alpine 运行时驱动 uno 组件（jsdom 环境），扫描"水合后"的真实 DOM，
- *   而非静态模板字符串——`x-t.aria-label`、`:aria-modal`、`role=tab`（指令在
- *   运行时 setAttribute）在静态扫描中不可见，会制造 button-name 等误报。
- * - 本地实现 `toHaveNoViolations` 匹配器（与 jest-axe/vitest-axe 语义一致），
- *   不引入仅适配旧版 vitest 的包装包，避免版本兼容风险。
- * - 组件片段非完整页面：文档级规则（region/landmark/bypass/html-has-lang/
- *   document-title/page-has-heading-one）属宿主页职责，组件扫描关闭；
- *   color-contrast 依赖真实布局引擎（jsdom 无），由《对比度专项》人工取样覆盖。
+ * Design trade-offs:
+ * - Drive uno components with the real Alpine runtime (jsdom environment) and scan the real "hydrated" DOM
+ *   instead of static template strings — `x-t.aria-label`, `:aria-modal`, `role=tab` (directives
+ *   setAttribute at runtime) are invisible to static scans and would cause false positives like button-name.
+ * - Implement the `toHaveNoViolations` matcher locally (same semantics as jest-axe/vitest-axe),
+ *   without wrapper packages that only support old vitest versions, avoiding version compatibility risks.
+ * - Component fragments are not full pages: document-level rules (region/landmark/bypass/html-has-lang/
+ *   document-title/page-has-heading-one) belong to the host page and are disabled for component scans;
+ *   color-contrast needs a real layout engine (jsdom has none) and is covered by manual sampling in the dedicated contrast review.
  */
 import { expect } from 'vitest'
 import axe from 'axe-core'
@@ -45,12 +45,12 @@ expect.extend({
   }
 })
 
-/** 等待 Alpine 效应与过渡定时器落定 */
+/** Wait for Alpine effects and transition timers to settle */
 export const tick = (ms = 50) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * 启动真实 Alpine + uno（须在 jsdom 环境的测试文件中使用）。
- * vitest 默认按文件隔离环境，各测试文件互不污染。
+ * Boot the real Alpine + uno (must be used in test files with the jsdom environment).
+ * vitest isolates environments per file by default, so test files never pollute each other.
  *
  * @returns {Promise<{Alpine: Object, Uno: Object}>}
  */
@@ -64,11 +64,11 @@ export const bootUno = async () => {
 }
 
 /**
- * 对给定容器执行 axe 扫描（组件级规则集）。
- * 内置有效性守卫：引擎未分析到任何节点时抛错，防"扫描空 DOM 而假绿"。
+ * Run an axe scan on the given context (component-level rule set).
+ * Built-in validity guard: throws when the engine analyzed no nodes, preventing "false green from scanning an empty DOM".
  *
- * @param {Element|Document} [context] - 扫描上下文，默认整个文档体
- * @returns {Promise<Object>} axe 原始结果，供 toHaveNoViolations 断言
+ * @param {Element|Document} [context] - Scan context, defaults to the whole document body
+ * @returns {Promise<Object>} Raw axe results for toHaveNoViolations assertions
  */
 export const scanA11y = async (context = document.body) => {
   const results = await axe.run(context, {

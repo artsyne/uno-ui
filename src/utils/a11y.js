@@ -23,7 +23,7 @@ export const FOCUSABLE_SELECTOR = [
  * @param {HTMLElement} el - The element to trap focus in
  * @param {Object} options
  * @param {boolean} [options.initialFocus=true] - Focus first focusable on mount
- * @param {boolean} [options.enabled=true] - false 时不注册 trap（非模态弹窗允许焦点离开）
+ * @param {boolean} [options.enabled=true] - when false, no trap is registered (non-modal dialogs allow focus to leave)
  * @returns {Function} cleanup function
  */
 export function trapFocus(el, options = {}) {
