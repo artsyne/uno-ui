@@ -64,6 +64,27 @@ describe('Box background inert isolation', () => {
     expect(manager().hasAttribute('inert')).toBe(false)
   })
 
+  it('modal top layer → pre-existing tooltip manager stays interactive', () => {
+    // The tooltip container is created lazily on first show: it does not exist
+    // yet when a dialog first opens, but is already attached to body on reopen.
+    // If background isolation inerts it, the popup renders but every click and
+    // focus attempt fails (emoji menu dying after dialog reopen).
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<div id="uno-tooltip-manager"></div>'
+    )
+    addDialog('A')
+    boxStore.syncUnderlayInert()
+    expect(
+      document.getElementById('uno-tooltip-manager').hasAttribute('inert')
+    ).toBe(false)
+    boxStore.items.length = 0
+    boxStore.syncUnderlayInert()
+    expect(
+      document.getElementById('uno-tooltip-manager').hasAttribute('inert')
+    ).toBe(false)
+  })
+
   it('关闭后恢复背景，且保留应用原本 inert 的节点', () => {
     const pre = document.createElement('aside')
     pre.id = 'pre'

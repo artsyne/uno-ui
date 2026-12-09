@@ -2358,7 +2358,9 @@ const qe = (i, e = {}) => {
     }
     const n = document.getElementById("uno-box-manager");
     Array.from(document.body.children).forEach((r) => {
-      r === n || r.matches("#uno-notify-container, [data-uno-live]") || r.hasAttribute("inert") || (r.setAttribute("inert", ""), t.add(r));
+      r === n || r.matches(
+        "#uno-notify-container, #uno-tooltip-manager, [data-uno-live]"
+      ) || r.hasAttribute("inert") || (r.setAttribute("inert", ""), t.add(r));
     });
   },
   /**

@@ -456,10 +456,18 @@ export const createBoxStore = (Alpine) => ({
     }
     const manager = document.getElementById('uno-box-manager')
     Array.from(document.body.children).forEach((el) => {
-      // 管理器承载活动弹窗，不可 inert；已 inert 的节点（含应用自设）跳过以保留原状态
+      // The manager hosts active dialogs and must never be inert. Notify and
+      // tooltip are Uno's own overlays layered above Box and must stay
+      // interactive while a modal is open: the tooltip container is created
+      // lazily on first show, so it already exists when a dialog reopens —
+      // inerring it would leave the popup visible but dead to clicks and
+      // focus. Nodes already inert (including app-set ones) are skipped to
+      // preserve their original state.
       if (
         el === manager ||
-        el.matches('#uno-notify-container, [data-uno-live]') ||
+        el.matches(
+          '#uno-notify-container, #uno-tooltip-manager, [data-uno-live]',
+        ) ||
         el.hasAttribute('inert')
       )
         return
