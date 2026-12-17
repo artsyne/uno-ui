@@ -1,4 +1,5 @@
 export default {
+  date: { label: 'Fecha', time: 'Fecha y hora', invalid: 'Fecha no válida' },
   box: {
     ok: 'Aceptar',
     cancel: 'Cancelar',

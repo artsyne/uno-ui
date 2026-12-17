@@ -1,4 +1,5 @@
 export default {
+  date: { label: 'Дата', time: 'Дата и время', invalid: 'Неверная дата' },
   box: {
     ok: 'ОК',
     cancel: 'Отмена',

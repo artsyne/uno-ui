@@ -269,3 +269,11 @@ uno-ui/
 ## License
 
 MIT License. See [LICENSE](LICENSE).
+
+### Date input
+
+Use `<input x-uno-date>` for a local calendar date or
+`<input x-uno-date.time data-utc="1797426000000">` for local date and time.
+The browser supplies the native picker and keyboard controls. The optional
+UTC timestamp is in milliseconds. Read `input.dataset.utc` after input,
+or use the native form value for a plain date. Use minute precision.

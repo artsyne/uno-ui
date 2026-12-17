@@ -1,4 +1,5 @@
 export default {
+  date: { label: '날짜', time: '날짜 및 시간', invalid: '잘못된 날짜' },
   box: {
     ok: '확인',
     cancel: '취소',

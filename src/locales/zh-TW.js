@@ -1,4 +1,5 @@
 export default {
+  date: { label: '日期', time: '日期與時間', invalid: '日期無效' },
   box: {
     ok: '確認',
     cancel: '取消',

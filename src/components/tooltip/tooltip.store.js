@@ -321,6 +321,7 @@ export const createTooltipStore = (Alpine) => {
     },
 
     scheduleHide(delay = 300) {
+      if (this.triggerMode === 'click') return
       this.cancelHide()
       this.hideTimeout = setTimeout(() => {
         this.hide()

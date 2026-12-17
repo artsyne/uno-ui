@@ -1,4 +1,5 @@
 export default {
+  date: { label: '日付', time: '日時', invalid: '無効な日付' },
   box: {
     ok: '確認',
     cancel: 'キャンセル',
