@@ -6,6 +6,52 @@ export function localValue(date) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
 }
 
+/**
+ * Project an instant onto the Gregorian wall clock in an IANA time zone.
+ * Use numeric parts so neither separators nor the user's numbering system
+ * affect the machine-readable HTML input value.
+ */
+export function zonedClock(timeZone) {
+  const clock = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  })
+  const format = (date) => {
+    const parts = Object.fromEntries(
+      clock.formatToParts(date).map(({ type, value }) => [type, value])
+    )
+    return (
+      parts.year.padStart(4, '0') +
+      '-' +
+      parts.month +
+      '-' +
+      parts.day +
+      'T' +
+      parts.hour +
+      ':' +
+      parts.minute
+    )
+  }
+  const parse = (value) => {
+    const target = Date.parse(value + 'Z')
+    let instant = new Date(target)
+    // Correct the initial UTC guess for the offset at the requested time.
+    // A second pass handles transitions. The caller verifies the round trip.
+    for (let i = 0; i < 2 && Number.isFinite(instant.getTime()); i++) {
+      const diff = target - Date.parse(format(instant) + 'Z')
+      if (!diff) break
+      instant = new Date(instant.getTime() + diff)
+    }
+    return instant
+  }
+  return { format, parse }
+}
+
 export default (Alpine) => {
   Alpine.directive('uno-date', (el, { modifiers }, { cleanup, effect }) => {
     const timed = modifiers.includes('time')
@@ -18,13 +64,16 @@ export default (Alpine) => {
     ) {
       effect(() => el.setAttribute('aria-label', i18n.t(timed ? 'date.time' : 'date.label')))
     }
-    const format = (date) => localValue(date).slice(0, timed ? 16 : 10)
+    const clock = el.dataset.timeZone ? zonedClock(el.dataset.timeZone) : null
+    const format = (date) =>
+      (clock ? clock.format(date) : localValue(date)).slice(0, timed ? 16 : 10)
     const initial = el.dataset.utc
     if (initial && Number.isFinite(new Date(Number(initial)).getTime())) {
       el.value = format(new Date(Number(initial)))
     }
     const update = () => {
-      const date = new Date(timed ? el.value : el.value + 'T00:00')
+      const value = timed ? el.value : el.value + 'T00:00'
+      const date = clock ? clock.parse(value) : new Date(value)
       // Reject nonexistent local times during daylight-saving transitions.
       const valid = Number.isFinite(date.getTime()) && format(date) === el.value
       el.setCustomValidity(el.value && !valid ? i18n.t('date.invalid') : '')

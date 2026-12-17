@@ -277,3 +277,5 @@ Use `<input x-uno-date>` for a local calendar date or
 The browser supplies the native picker and keyboard controls. The optional
 UTC timestamp is in milliseconds. Read `input.dataset.utc` after input,
 or use the native form value for a plain date. Use minute precision.
+Set `data-time-zone="Asia/Tokyo"` to edit wall time in a specific IANA
+time zone. By default the control uses the browser's time zone.
