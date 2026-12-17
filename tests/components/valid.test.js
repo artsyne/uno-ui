@@ -933,6 +933,64 @@ describe('Valid Component', () => {
     })
   })
 
+  describe('Error Lifecycle', () => {
+    it('should drop the field error when the directive is torn down (empty required form closed, then reopened)', async () => {
+      document.body.innerHTML = `
+        <form x-uno-valid>
+          <textarea name="info_body" x-uno-valid="['required']"></textarea>
+        </form>
+      `
+      const textarea = document.querySelector('textarea')
+      global.Uno.options.valid = {}
+
+      const directiveFn = directives['uno-valid']
+      const evaluateLater = () => (cb) => cb(['required'])
+      const cleanups = []
+      const cleanup = (cb) => {
+        cleanups.push(cb)
+      }
+
+      directiveFn(textarea, { expression: "['required']" }, { evaluateLater, cleanup })
+
+      // Closing the dialog restores focus to the opener, which blurs the still-empty field
+      textarea.dispatchEvent(new Event('blur'))
+      await Promise.resolve()
+      expect(store.uno.valid.errors.info_body).toBeTruthy()
+
+      // The dialog content is removed: Alpine runs the directive cleanups
+      cleanups.forEach((cb) => cb())
+      expect(store.uno.valid.errors.info_body).toBeUndefined()
+    })
+
+    it('should not write an error from a pending debounced rule after teardown', async () => {
+      document.body.innerHTML = `
+        <form>
+          <input name="pending" />
+        </form>
+      `
+      const input = document.querySelector('input')
+      global.Uno.options.valid = {}
+
+      const directiveFn = directives['uno-valid']
+      const evaluateLater = () => (cb) => cb([{ type: 'custom', debounce: 20, fn: () => false }])
+      const cleanups = []
+      const cleanup = (cb) => {
+        cleanups.push(cb)
+      }
+
+      directiveFn(input, { expression: '...' }, { evaluateLater, cleanup })
+
+      store.uno.valid.validate('pending', 'value', 'input')
+      expect(store.uno.valid.validating.pending).toBe(true)
+
+      cleanups.forEach((cb) => cb())
+      await new Promise((resolve) => setTimeout(resolve, 40))
+
+      expect(store.uno.valid.errors.pending).toBeUndefined()
+      expect(store.uno.valid.validating.pending).toBeUndefined()
+    })
+  })
+
   describe('A11y: Error Element Wiring (A1)', () => {
     const runDirective = (input, config = {}) => {
       global.Uno.options.valid = config

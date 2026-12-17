@@ -299,6 +299,10 @@ export const registerValidDirectives = (Alpine) => {
     cleanup(() => {
       el.removeEventListener('input', onInput)
       el.removeEventListener('blur', onBlur)
+      // A field's error must not outlive its control: closing a dialog restores
+      // focus to the opener, which blurs the still-empty required field right
+      // before the dialog content is torn down.
+      Alpine.store('uno').valid.clearField(fieldName)
     })
   })
 

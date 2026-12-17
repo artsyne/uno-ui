@@ -300,6 +300,14 @@ Set or remove one field error, updating `aria-invalid`.
 
 Clears all errors and updates `aria-invalid` for each affected field.
 
+### `clearField(fieldName)`
+
+Clears one field: removes its error (updating `aria-invalid`) and cancels a pending
+debounced validation. `x-uno-valid` calls it when the control is removed from the DOM, so an
+error never outlives its control — for example, closing a dialog restores focus to the opener,
+which blurs a still-empty required field right before the dialog content is torn down, and the
+reopened form must not show that stale message.
+
 ### `showErrors(errors)`
 
 Merges a map of field errors and updates `aria-invalid` for each:

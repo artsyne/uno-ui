@@ -1,5 +1,5 @@
-import N from "alpinejs";
-let B = !1, Y = null;
+import Y from "alpinejs";
+let B = !1, N = null;
 const h = {
   /**
    * Set debug mode
@@ -13,7 +13,7 @@ const h = {
    * @param {Function} reporter - (error, ...args) => void
    */
   setReporter(i) {
-    Y = i;
+    N = i;
   },
   /**
    * Log info message
@@ -41,9 +41,9 @@ const h = {
    * @param {...any} args - Arguments to log
    */
   error(...i) {
-    if (Y)
+    if (N)
       try {
-        Y(...i);
+        N(...i);
       } catch (e) {
         B && typeof console < "u" && typeof console.error == "function" && console.error("[Uno Error] Reporter failed:", e);
       }
@@ -243,7 +243,7 @@ function M(i, e) {
   }
   return t;
 }
-const T = {
+const I = {
   BASE: 0,
   DROPDOWN: 1e3,
   STICKY: 1100,
@@ -255,9 +255,9 @@ const T = {
   TOOLTIP: 1700,
   MAX: 9999
 }, $ = (i) => {
-  if (!i) return T.BASE;
+  if (!i) return I.BASE;
   const e = i.toUpperCase();
-  return T[e] !== void 0 ? T[e] : T.BASE;
+  return I[e] !== void 0 ? I[e] : I.BASE;
 };
 class me {
   /**
@@ -425,7 +425,7 @@ class me {
       plugins: {},
       ui: {
         base: "rounded-lg shadow-md border border-gray-200 dark:border-gray-700",
-        layers: { box: T.BOX, tooltip: T.TOOLTIP, notify: T.NOTIFY },
+        layers: { box: I.BOX, tooltip: I.TOOLTIP, notify: I.NOTIFY },
         box: {
           overlay: "fixed inset-0 bg-gray-500/75 transition-opacity",
           dialogWrapper: "fixed inset-0 z-10 w-screen overflow-y-auto",
@@ -639,13 +639,13 @@ class me {
    */
   async init(e = {}, t = {}) {
     if (this.initialized)
-      return h.warn("Uno has already been initialized."), N || (typeof window < "u" ? window.Alpine : null);
-    let n = N;
+      return h.warn("Uno has already been initialized."), Y || (typeof window < "u" ? window.Alpine : null);
+    let n = Y;
     return !n && typeof window < "u" && window.Alpine && (n = window.Alpine), e && (e.version || typeof e.start == "function" || typeof e.store == "function") && (n = e), this.options = M(this.options, this._preInitConfig), h.setDebug(this.options.debug !== !1), this.options.onError && h.setReporter(this.options.onError), n && typeof n.store == "function" ? (this._doInit(n), n) : typeof document > "u" ? (h.error("Alpine not found and document is unavailable. Cannot initialize Uno."), null) : (h.debug("Alpine not ready, waiting for alpine:init event..."), new Promise((o) => {
       document.addEventListener(
         "alpine:init",
         () => {
-          if (n = window.Alpine || N, !n) {
+          if (n = window.Alpine || Y, !n) {
             h.error("Alpine still not found after alpine:init event"), o(null);
             return;
           }
@@ -1204,7 +1204,7 @@ function $e(i) {
     });
   });
 }
-function H(i, e, t) {
+function F(i, e, t) {
   if (!i || typeof i.store != "function") {
     h.error("[Uno] Alpine.store is not available");
     return;
@@ -1215,7 +1215,7 @@ function H(i, e, t) {
     [e]: t
   }) : i.store("uno", { [e]: t }), i.store(e) || i.store(e, i.store("uno")?.[e]);
 }
-const Ie = (i) => {
+const Te = (i) => {
   const e = i || "center", t = {
     center: "items-center justify-center",
     "top-center": "items-start justify-center",
@@ -1228,7 +1228,7 @@ const Ie = (i) => {
     "center-right": "items-center justify-end sm:px-8"
   };
   return t[e] || t.center;
-}, Te = (i) => {
+}, Ie = (i) => {
   const e = i || "top-right", t = {
     "top-right": "top-0 end-0",
     "top-left": "top-0 start-0",
@@ -1249,19 +1249,19 @@ const Ie = (i) => {
   return e.includes("bottom") && (t = "flex-col-reverse", r = "space-y-reverse space-y-2"), e.includes("left") ? n = "items-start" : e.includes("center") ? e === "center" ? n = "items-center justify-center" : n = "items-center" : n = "items-end", { flexDir: t, alignItems: n, spaceY: r };
 };
 function Be(i, e, t, n = {}) {
-  const r = typeof n?.offset == "number" && Number.isFinite(n.offset) && n.offset >= 0 ? n.offset : 8, o = i.getBoundingClientRect(), s = e.getBoundingClientRect(), c = (typeof getComputedStyle == "function" && getComputedStyle(i).direction === "rtl" ? "rtl" : "ltr") === "rtl" ? t === "left" ? "right" : t === "right" ? "left" : t : t, l = s.width, d = s.height, f = o.width, u = o.height, g = { top: o.top, left: o.left }, w = window.innerWidth, y = window.innerHeight, p = 0, x = 0, m = y, v = w, C = (I, q) => {
+  const r = typeof n?.offset == "number" && Number.isFinite(n.offset) && n.offset >= 0 ? n.offset : 8, o = i.getBoundingClientRect(), s = e.getBoundingClientRect(), c = (typeof getComputedStyle == "function" && getComputedStyle(i).direction === "rtl" ? "rtl" : "ltr") === "rtl" ? t === "left" ? "right" : t === "right" ? "left" : t : t, l = s.width, d = s.height, f = o.width, u = o.height, g = { top: o.top, left: o.left }, w = window.innerWidth, y = window.innerHeight, p = 0, x = 0, m = y, v = w, C = (T, q) => {
     if (q) {
-      if (I + l > v)
+      if (T + l > v)
         return Math.max(x + 10, v - l - 10);
-      if (I < x)
+      if (T < x)
         return x + 10;
     } else {
-      if (I + d > m)
+      if (T + d > m)
         return m - d - 10;
-      if (I < p)
+      if (T < p)
         return p + 10;
     }
-    return I;
+    return T;
   };
   let E, k, L = ["top", "bottom", "left", "right"].includes(c) ? c : "bottom";
   switch (c) {
@@ -1278,31 +1278,31 @@ function Be(i, e, t, n = {}) {
       E = g.top + u + r, E + d > m && (E = g.top - d - r, L = "top"), k = g.left + (f - l) / 2, k = C(k, !0);
       break;
   }
-  const O = 8, S = O / 2, F = (I, q, le) => Math.min(Math.max(I, q), Math.max(q, le)), ne = g.left + f / 2, oe = g.top + u / 2;
+  const O = 8, S = O / 2, H = (T, q, le) => Math.min(Math.max(T, q), Math.max(q, le)), ne = g.left + f / 2, oe = g.top + u / 2;
   let D;
   switch (L) {
     case "top":
       D = {
         top: d - S,
-        left: F(ne - k - S, 0, l - O)
+        left: H(ne - k - S, 0, l - O)
       };
       break;
     case "left":
       D = {
-        top: F(oe - E - S, 0, d - O),
+        top: H(oe - E - S, 0, d - O),
         left: l - S
       };
       break;
     case "right":
       D = {
-        top: F(oe - E - S, 0, d - O),
+        top: H(oe - E - S, 0, d - O),
         left: -S
       };
       break;
     default:
       D = {
         top: -S,
-        left: F(ne - k - S, 0, l - O)
+        left: H(ne - k - S, 0, l - O)
       };
       break;
   }
@@ -1623,7 +1623,7 @@ const Pe = (i, e = {}) => {
     ...e.tooltip
   });
   const n = Oe(i);
-  H(i, "tooltip", n), De(i);
+  F(i, "tooltip", n), De(i);
 }, Re = () => `
   <template x-for="(items, position) in $store.uno.notify.groups" :key="position">
     <div :class="$store.uno.notify.getContainerClass(position)"
@@ -1721,7 +1721,7 @@ const Pe = (i, e = {}) => {
              :style="{ width: $store.uno.notify.progressPercent + '%' }">
         </div>
     </div>
-  `, He = (i) => ({
+  `, Fe = (i) => ({
   groups: {
     "top-left": [],
     "top-center": [],
@@ -1798,7 +1798,7 @@ const Pe = (i, e = {}) => {
     };
   },
   getContainerClass(e) {
-    const t = b.getStyle("notify", "container"), n = Te(e), r = Le(e);
+    const t = b.getStyle("notify", "container"), n = Ie(e), r = Le(e);
     return [t, n, r.flexDir, r.alignItems].join(" ");
   },
   ensureContainer() {
@@ -1912,7 +1912,7 @@ const Pe = (i, e = {}) => {
   info(e, t = {}) {
     return this.show(e, { type: "info", ...t });
   }
-}), Fe = (i) => {
+}), He = (i) => {
   i.directive("uno-notify", (e, { expression: t }, { evaluateLater: n }) => {
     if (!t) {
       h.warn("[Uno] x-uno-notify directive requires a configuration object or message string.");
@@ -1946,8 +1946,8 @@ const qe = (i, e = {}) => {
     ...e.plugins?.notify,
     ...e.notify
   });
-  const n = He(i);
-  H(i, "notify", n), Fe(i);
+  const n = Fe(i);
+  F(i, "notify", n), He(i);
 }, je = () => `
   <!-- Backdrop / Overlay (shown only while a modal dialog exists; non-modal dialogs do not block the background) -->
   <div id="uno-box-overlay"
@@ -2377,7 +2377,7 @@ const qe = (i, e = {}) => {
    * @returns {string} CSS classes
    */
   getPositionClasses(e) {
-    return Ie(e);
+    return Te(e);
   },
   /**
    * Handle HTMX content load completion
@@ -2450,7 +2450,7 @@ const qe = (i, e = {}) => {
     }, o = je(), s = b.dom.ensureContainer(e, o, r);
     return s && i && typeof i.initTree == "function" && i.initTree(s), s;
   }
-}), Ne = (i) => {
+}), Ye = (i) => {
   i.directive("uno-trap", (e, { expression: t }, { cleanup: n, evaluateLater: r }) => {
     if (t)
       r(t)((s) => {
@@ -2480,7 +2480,7 @@ const qe = (i, e = {}) => {
     e.addEventListener("click", s), r(() => e.removeEventListener("click", s));
   });
 };
-const Ye = (i, e = {}) => {
+const Ne = (i, e = {}) => {
   const t = {
     defaultWidth: 400,
     defaultPosition: "center",
@@ -2491,7 +2491,7 @@ const Ye = (i, e = {}) => {
   };
   b.registerPluginDefaults("box", { ...t, ...e.plugins?.box, ...e.box });
   const n = Ve(i);
-  H(i, "box", n), Ne(i);
+  F(i, "box", n), Ye(i);
 }, se = {
   // --- Standard Types ---
   email: /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/,
@@ -2753,6 +2753,16 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
     const e = Object.keys(this.errors);
     this.errors = {}, e.forEach((t) => this.syncAriaInvalid(t));
   },
+  /**
+   * Drops every trace of a field when its control is removed from the DOM:
+   * the error message plus any pending debounced validation, which would
+   * otherwise write an error for a control that no longer exists.
+   *
+   * @param {string} fieldName - The field identifier.
+   */
+  clearField(e) {
+    this.timers[e] && (clearTimeout(this.timers[e]), delete this.timers[e], delete this.validating[e]), this.errors[e] && this.hideError(e);
+  },
   showErrors(e) {
     Object.assign(this.errors, e), Object.keys(e || {}).forEach((t) => this.syncAriaInvalid(t));
   },
@@ -2867,7 +2877,7 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
       i.store("uno").valid.validate(o, e.value, "blur");
     };
     e.addEventListener("input", d), e.addEventListener("blur", f), r(() => {
-      e.removeEventListener("input", d), e.removeEventListener("blur", f);
+      e.removeEventListener("input", d), e.removeEventListener("blur", f), i.store("uno").valid.clearField(o);
     });
   }), typeof document < "u" && (document.body.addEventListener("htmx:confirm", async (e) => {
     const t = e.detail.elt, n = t.tagName === "FORM" ? t : t.closest("form");
@@ -2901,7 +2911,7 @@ const nt = (i, e = {}) => {
     ...e.valid
   });
   const n = Ze(i);
-  H(i, "valid", n), tt(i);
+  F(i, "valid", n), tt(i);
 }, ot = (i) => ({
   // State: { [group]: activeTabName }
   groups: {},
@@ -3035,11 +3045,11 @@ const rt = (i, e = {}) => {
   };
   b.registerPluginDefaults("tab", { ...t, ...e.plugins?.tab, ...e.tab });
   const n = ot();
-  H(i, "tab", n), it(i);
+  F(i, "tab", n), it(i);
 };
 b.dom = V;
 typeof window < "u" && (window.Uno = b);
-b.use($e).use(Pe).use(qe).use(Ye).use(nt).use(rt);
+b.use($e).use(Pe).use(qe).use(Ne).use(nt).use(rt);
 if (typeof window < "u") {
   const i = () => {
     window.Alpine && !b.initialized && b.init(window.Alpine);
@@ -3055,7 +3065,7 @@ if (typeof window < "u") {
 export {
   V as DomManager,
   b as Uno,
-  Ye as box,
+  Ne as box,
   b as default,
   qe as notify,
   rt as tab,
