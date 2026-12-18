@@ -1,7 +1,8 @@
 # Components
 
-Uno provides five components. They share the same Store-First API, lazy container
-initialization and Tailwind-based styling.
+Uno provides six components. They share plugin registration and Tailwind-based styling; the
+container components use the Store-First API and lazy initialization, while Date is a native
+input directive.
 
 | Component | Use it for | API |
 | :--- | :--- | :--- |
@@ -10,6 +11,7 @@ initialization and Tailwind-based styling.
 | **Tooltip** | Hover, click and focus popups with auto-flipping, viewport clamping and HTMX content. | [Tooltip API](tooltip-api.md) |
 | **Tab** | Tab groups with hash deep links, HTMX panels and APG keyboard behaviour. | [Tab API](tab-api.md) |
 | **Valid** | Array-based form validation, async validators, counters and error summaries. | [Valid API](valid-api.md) |
+| **Date** | Native calendar and date-time inputs with UTC timestamps and IANA time zones. | [Date API](date-api.md) |
 
 ## Shared setup
 
@@ -53,6 +55,7 @@ directive:
 | Tooltip | `Alpine.store('uno').tooltip` | `x-uno-tooltip` |
 | Tab | `Alpine.store('uno').tab` | `x-uno-tab` |
 | Valid | `Alpine.store('uno').valid` | `x-uno-valid` |
+| Date | — | `x-uno-date` |
 
 See [Core Concepts](concepts.md) for the architecture and [Configuration](configuration.md) for
 the four-level merge, `ui` tokens and the `{base}` / `+` conventions.

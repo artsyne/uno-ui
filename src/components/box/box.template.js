@@ -89,7 +89,7 @@ export const getBoxTemplate = () => {
 
           <!-- Footer with Buttons -->
           <div :class="Uno.getStyle('box', 'footer')"
-               x-show="item.showOkButton || item.showCancelButton || (item.extraButtons && item.extraButtons.length > 0)">
+               x-show="item.showOkButton || item.showCancelButton || (item.extraButtons && item.extraButtons.length > 0) || item.footerStatusId">
             <!-- Extra buttons: position='before' (visually LEFT of OK; sm:order-last counters flex-row-reverse) -->
             <template x-for="(btn, xbi) in (item.extraButtons || []).filter(b => (b.position || 'before') === 'before')" :key="'xb-'+xbi">
               <button type="button"
@@ -97,6 +97,11 @@ export const getBoxTemplate = () => {
                       x-text="btn.text"
                       @click="$store.uno.box.handleExtraButton(item, btn)"></button>
             </template>
+            <!-- Optional externally managed live status region; hidden while empty to avoid reserving a row. -->
+            <div :id="item.footerStatusId || null"
+                 x-show="item.footerStatusId"
+                 :class="[Uno.getStyle('box', 'footerStatus'), 'empty:hidden']"
+                 role="status" aria-live="polite"></div>
             <button type="button"
                     :id="'uno-box-ok' + item.id"
                     :class="[Uno.getStyle('box', 'okBtn'), item.okButtonClass]"

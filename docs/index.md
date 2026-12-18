@@ -17,8 +17,8 @@ hero:
       link: https://github.com/artsyne/uno-ui
 
 features:
-  - title: Five components
-    details: Box dialogs, Notify toasts, Tooltip, Tab and Valid form validation.
+  - title: Six components
+    details: Box dialogs, Notify toasts, Tooltip, Tab, Valid form validation and Date inputs.
   - title: Small runtime
     details: Alpine.js is the only runtime dependency. HTMX 2 is an optional peer.
   - title: Store-First

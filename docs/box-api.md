@@ -165,6 +165,7 @@ Returns the flex alignment classes for a 9-point position. Mainly used by the te
 | `okButtonClass` | `string` | — | Extra classes for the OK button. |
 | `cancelButtonClass` | `string` | — | Extra classes for the Cancel button. |
 | `extraButtons` | `BoxExtraButton[]` | `[]` | Additional buttons; see below. |
+| `footerStatusId` | `string` | — | Id of an optional externally managed live status region rendered in the footer. The element has `role="status"` and `aria-live="polite"`; update its text through the DOM. Empty text is hidden and does not reserve a row. |
 | `closeOnEsc` | `boolean` | `false` | Close on Escape. |
 | `closeOnOverlayClick` | `boolean` | `false` | Close on backdrop/dialog-wrapper click. |
 | `autoFocus` | `boolean` | `true` | Focus the first inputable element. The neutral target is still focused when disabled. |
@@ -215,6 +216,24 @@ const item = box.open({
 
 // Replace the array later; Alpine's proxy keeps the template reactive.
 item.extraButtons = [{ text: 'Archive', position: 'after', onClick: () => archive() }]
+```
+
+## Footer status
+
+Set `footerStatusId` when a dialog needs a live status message in its footer, such as an autosave
+timestamp. The status element is rendered before the action buttons, stays empty and hidden until
+you populate it, and does not add a reserved row while empty. Its visual style is controlled by the
+`footerStatus` UI token.
+
+```javascript
+const item = box.open({
+  title: 'Edit entry',
+  showOkButton: true,
+  extraButtons: [{ text: 'Save draft', position: 'before' }],
+  footerStatusId: 'editor-save-status'
+})
+
+document.getElementById('editor-save-status').textContent = 'Last saved: 12:16'
 ```
 
 ## Events and callbacks

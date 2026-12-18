@@ -222,17 +222,17 @@ const V = {
 function _(i) {
   return Object.prototype.toString.call(i) === "[object Object]";
 }
-function T(i, e) {
+function S(i, e) {
   if (!_(i)) return _(e) ? { ...e } : e;
   if (!_(e)) return e === void 0 ? { ...i } : e;
   const t = { ...i };
   for (const [n, r] of Object.entries(e)) {
     if (_(r) && _(t[n])) {
-      t[n] = T(t[n], r);
+      t[n] = S(t[n], r);
       continue;
     }
     if (_(r)) {
-      t[n] = T({}, r);
+      t[n] = S({}, r);
       continue;
     }
     if (typeof r == "string" && r.trim().indexOf("+") === 0 && typeof t[n] == "string") {
@@ -243,7 +243,7 @@ function T(i, e) {
   }
   return t;
 }
-const I = {
+const $ = {
   BASE: 0,
   DROPDOWN: 1e3,
   STICKY: 1100,
@@ -254,10 +254,10 @@ const I = {
   NOTIFY: 1600,
   TOOLTIP: 1700,
   MAX: 9999
-}, S = (i) => {
-  if (!i) return I.BASE;
+}, M = (i) => {
+  if (!i) return $.BASE;
   const e = i.toUpperCase();
-  return I[e] !== void 0 ? I[e] : I.BASE;
+  return $[e] !== void 0 ? $[e] : $.BASE;
 };
 class me {
   /**
@@ -425,7 +425,7 @@ class me {
       plugins: {},
       ui: {
         base: "rounded-lg shadow-md border border-gray-200 dark:border-gray-700",
-        layers: { box: I.BOX, tooltip: I.TOOLTIP, notify: I.NOTIFY },
+        layers: { box: $.BOX, tooltip: $.TOOLTIP, notify: $.NOTIFY },
         box: {
           overlay: "fixed inset-0 bg-gray-500/75 transition-opacity",
           dialogWrapper: "fixed inset-0 z-10 w-screen overflow-y-auto",
@@ -450,6 +450,7 @@ class me {
           loadingWrap: "flex justify-center items-center h-full",
           spinner: "animate-spin h-8 w-8 text-blue-500",
           footer: "bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-slate-200 dark:border-slate-700 dark:bg-slate-800",
+          footerStatus: "order-first w-full text-start text-xs leading-5 text-gray-500 dark:text-gray-400 sm:order-last sm:me-auto sm:w-auto sm:self-center",
           promptWrapper: "space-y-3",
           promptText: "text-slate-700 dark:text-slate-200",
           promptInput: "w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500 outline-none"
@@ -523,7 +524,7 @@ class me {
         }
       }
     };
-    this.options = T(n, e);
+    this.options = S(n, e);
   }
   /**
    * ✅ Unified configuration retrieval method
@@ -542,7 +543,7 @@ class me {
   getConfig(e, t = {}) {
     const n = this.options || {};
     let r = this.pluginDefaults[e] ? { ...this.pluginDefaults[e] } : {};
-    return n.plugins && n.plugins[e] && (r = T(r, n.plugins[e])), n[e] && (r = T(r, n[e])), t && (r = T(r, t)), r;
+    return n.plugins && n.plugins[e] && (r = S(r, n.plugins[e])), n[e] && (r = S(r, n[e])), t && (r = S(r, t)), r;
   }
   /**
    * ✅ Register plugin defaults
@@ -603,7 +604,7 @@ class me {
    * Uno.setConfig({ debug: true }).setConfig({ ui: { base: 'shadow' } })
    */
   setConfig(e) {
-    return !e || typeof e != "object" ? (h.warn("setConfig called with invalid argument, expected object"), this) : (this.initialized ? (h.info("Uno configuration updated after initialization"), this.options = T(this.options, e)) : this._preInitConfig = T(this._preInitConfig, e), this);
+    return !e || typeof e != "object" ? (h.warn("setConfig called with invalid argument, expected object"), this) : (this.initialized ? (h.info("Uno configuration updated after initialization"), this.options = S(this.options, e)) : this._preInitConfig = S(this._preInitConfig, e), this);
   }
   /**
    * Get current global configuration
@@ -641,7 +642,7 @@ class me {
     if (this.initialized)
       return h.warn("Uno has already been initialized."), N || (typeof window < "u" ? window.Alpine : null);
     let n = N;
-    return !n && typeof window < "u" && window.Alpine && (n = window.Alpine), e && (e.version || typeof e.start == "function" || typeof e.store == "function") && (n = e), this.options = T(this.options, this._preInitConfig), h.setDebug(this.options.debug !== !1), this.options.onError && h.setReporter(this.options.onError), n && typeof n.store == "function" ? (this._doInit(n), n) : typeof document > "u" ? (h.error("Alpine not found and document is unavailable. Cannot initialize Uno."), null) : (h.debug("Alpine not ready, waiting for alpine:init event..."), new Promise((o) => {
+    return !n && typeof window < "u" && window.Alpine && (n = window.Alpine), e && (e.version || typeof e.start == "function" || typeof e.store == "function") && (n = e), this.options = S(this.options, this._preInitConfig), h.setDebug(this.options.debug !== !1), this.options.onError && h.setReporter(this.options.onError), n && typeof n.store == "function" ? (this._doInit(n), n) : typeof document > "u" ? (h.error("Alpine not found and document is unavailable. Cannot initialize Uno."), null) : (h.debug("Alpine not ready, waiting for alpine:init event..."), new Promise((o) => {
       document.addEventListener(
         "alpine:init",
         () => {
@@ -666,7 +667,7 @@ class me {
       n && e.initTree(n);
     }), this.plugins.forEach(({ plugin: t, options: n }) => {
       try {
-        const r = T(this.options, n);
+        const r = S(this.options, n);
         t(e, r);
       } catch (r) {
         h.error("Failed to load plugin", r);
@@ -1131,7 +1132,7 @@ function R(i) {
   const n = t.split("-")[0];
   return G.find((o) => o.toLowerCase() === t || o.toLowerCase() === n) || e;
 }
-function Te() {
+function Se() {
   if (typeof localStorage < "u") {
     const i = R(localStorage.getItem("uno.lang"));
     if (i && G.includes(i)) return i;
@@ -1146,7 +1147,7 @@ function Te() {
   }
   return "en";
 }
-function Me(i, e) {
+function Te(i, e) {
   const t = e.split(".");
   let n = i;
   for (const r of t) {
@@ -1159,16 +1160,16 @@ function J(i, e) {
   for (const t in e)
     e[t] && typeof e[t] == "object" ? (i[t] || Object.assign(i, { [t]: {} }), J(i[t], e[t])) : Object.assign(i, { [t]: e[t] });
 }
-function Se(i) {
+function Me(i) {
   const e = i.store("i18n"), t = {
-    locale: Te(),
+    locale: Se(),
     messages: Z,
     loading: !1,
     // <html lang> is emitted only by server-side templates; Uno only maintains the component message language and never writes back the document attribute.
     init() {
     },
     t(n, r = {}) {
-      const o = R(this.locale), s = this.messages[o] || this.messages.en, a = Me(s, n);
+      const o = R(this.locale), s = this.messages[o] || this.messages.en, a = Te(s, n);
       return (typeof a == "string" ? a : n).replace(/\{(\w+)\}/g, (l, d) => d in r ? String(r[d]) : `{${d}}`);
     },
     setLocale(n) {
@@ -1226,7 +1227,7 @@ function z(i, e, t) {
     [e]: t
   }) : i.store("uno", { [e]: t }), i.store(e) || i.store(e, i.store("uno")?.[e]);
 }
-const $e = (i) => {
+const Ie = (i) => {
   const e = i || "center", t = {
     center: "items-center justify-center",
     "top-center": "items-start justify-center",
@@ -1239,7 +1240,7 @@ const $e = (i) => {
     "center-right": "items-center justify-end sm:px-8"
   };
   return t[e] || t.center;
-}, Ie = (i) => {
+}, $e = (i) => {
   const e = i || "top-right", t = {
     "top-right": "top-0 end-0",
     "top-left": "top-0 start-0",
@@ -1260,19 +1261,19 @@ const $e = (i) => {
   return e.includes("bottom") && (t = "flex-col-reverse", r = "space-y-reverse space-y-2"), e.includes("left") ? n = "items-start" : e.includes("center") ? e === "center" ? n = "items-center justify-center" : n = "items-center" : n = "items-end", { flexDir: t, alignItems: n, spaceY: r };
 };
 function Be(i, e, t, n = {}) {
-  const r = typeof n?.offset == "number" && Number.isFinite(n.offset) && n.offset >= 0 ? n.offset : 8, o = i.getBoundingClientRect(), s = e.getBoundingClientRect(), c = (typeof getComputedStyle == "function" && getComputedStyle(i).direction === "rtl" ? "rtl" : "ltr") === "rtl" ? t === "left" ? "right" : t === "right" ? "left" : t : t, l = s.width, d = s.height, f = o.width, u = o.height, m = { top: o.top, left: o.left }, w = window.innerWidth, y = window.innerHeight, p = 0, x = 0, g = y, v = w, C = ($, q) => {
+  const r = typeof n?.offset == "number" && Number.isFinite(n.offset) && n.offset >= 0 ? n.offset : 8, o = i.getBoundingClientRect(), s = e.getBoundingClientRect(), c = (typeof getComputedStyle == "function" && getComputedStyle(i).direction === "rtl" ? "rtl" : "ltr") === "rtl" ? t === "left" ? "right" : t === "right" ? "left" : t : t, l = s.width, d = s.height, f = o.width, u = o.height, m = { top: o.top, left: o.left }, w = window.innerWidth, y = window.innerHeight, p = 0, x = 0, g = y, v = w, C = (I, q) => {
     if (q) {
-      if ($ + l > v)
+      if (I + l > v)
         return Math.max(x + 10, v - l - 10);
-      if ($ < x)
+      if (I < x)
         return x + 10;
     } else {
-      if ($ + d > g)
+      if (I + d > g)
         return g - d - 10;
-      if ($ < p)
+      if (I < p)
         return p + 10;
     }
-    return $;
+    return I;
   };
   let E, k, L = ["top", "bottom", "left", "right"].includes(c) ? c : "bottom";
   switch (c) {
@@ -1289,31 +1290,31 @@ function Be(i, e, t, n = {}) {
       E = m.top + u + r, E + d > g && (E = m.top - d - r, L = "top"), k = m.left + (f - l) / 2, k = C(k, !0);
       break;
   }
-  const O = 8, M = O / 2, H = ($, q, le) => Math.min(Math.max($, q), Math.max(q, le)), ne = m.left + f / 2, oe = m.top + u / 2;
+  const O = 8, T = O / 2, H = (I, q, le) => Math.min(Math.max(I, q), Math.max(q, le)), ne = m.left + f / 2, oe = m.top + u / 2;
   let D;
   switch (L) {
     case "top":
       D = {
-        top: d - M,
-        left: H(ne - k - M, 0, l - O)
+        top: d - T,
+        left: H(ne - k - T, 0, l - O)
       };
       break;
     case "left":
       D = {
-        top: H(oe - E - M, 0, d - O),
-        left: l - M
+        top: H(oe - E - T, 0, d - O),
+        left: l - T
       };
       break;
     case "right":
       D = {
-        top: H(oe - E - M, 0, d - O),
-        left: -M
+        top: H(oe - E - T, 0, d - O),
+        left: -T
       };
       break;
     default:
       D = {
-        top: -M,
-        left: H(ne - k - M, 0, l - O)
+        top: -T,
+        left: H(ne - k - T, 0, l - O)
       };
       break;
   }
@@ -1359,7 +1360,7 @@ function re(i, e = {}) {
     i.removeEventListener("keydown", a);
   };
 }
-const _e = () => (b.options?.ui?.layers?.tooltip || S("TOOLTIP"), `
+const _e = () => (b.options?.ui?.layers?.tooltip || M("TOOLTIP"), `
     <div id="uno-tooltip-content"
          x-show="$store.uno.tooltip.visible"
          role="tooltip"
@@ -1445,7 +1446,7 @@ const ee = "uno-tooltip-content", Ae = (i) => {
     placement: "top",
     top: -9999,
     left: -9999,
-    zIndex: S("TOOLTIP"),
+    zIndex: M("TOOLTIP"),
     triggerEl: null,
     triggerMode: "hover",
     clickOutside: !0,
@@ -1471,7 +1472,7 @@ const ee = "uno-tooltip-content", Ae = (i) => {
         a ? this.content = F(a.innerHTML) : (h.warn(`Tooltip target element not found: ${s.target}`), this.content = F(s.content || ""));
       } else
         this.content = F(s.content || "");
-      this.placement = s.placement, this.triggerMode = s.trigger, this.clickOutside = s.clickOutside, this.offset = s.offset, this.arrow = s.arrow !== !1, this.zIndex = b.options?.ui?.layers?.tooltip || S("TOOLTIP"), this.hxUrl = s.hxUrl, this.hxHeaders = s.hxHeaders, this.hxTrigger = s.hxTrigger || "load", this.visible = !0, this.ensureContainer(), r(), n(), this.triggerEl && (Ae(this.triggerEl), this.triggerMode === "click" && (this.triggerEl.setAttribute("aria-haspopup", "true"), this.triggerEl.setAttribute("aria-expanded", "true"), this.bindPopupKeyboard())), i.nextTick(() => {
+      this.placement = s.placement, this.triggerMode = s.trigger, this.clickOutside = s.clickOutside, this.offset = s.offset, this.arrow = s.arrow !== !1, this.zIndex = b.options?.ui?.layers?.tooltip || M("TOOLTIP"), this.hxUrl = s.hxUrl, this.hxHeaders = s.hxHeaders, this.hxTrigger = s.hxTrigger || "load", this.visible = !0, this.ensureContainer(), r(), n(), this.triggerEl && (Ae(this.triggerEl), this.triggerMode === "click" && (this.triggerEl.setAttribute("aria-haspopup", "true"), this.triggerEl.setAttribute("aria-expanded", "true"), this.bindPopupKeyboard())), i.nextTick(() => {
         this.updatePosition(), this.focusPopupIfNeeded();
       });
     },
@@ -1567,7 +1568,7 @@ const ee = "uno-tooltip-content", Ae = (i) => {
     ensureContainer() {
       const o = "uno-tooltip-manager";
       if (document.getElementById(o)) return;
-      const s = b.options?.ui?.layers?.tooltip || S("TOOLTIP"), a = _e();
+      const s = b.options?.ui?.layers?.tooltip || M("TOOLTIP"), a = _e();
       V.ensureContainer(o, a, {
         "x-data": "{}",
         style: `position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: ${s};`
@@ -1720,7 +1721,7 @@ const Pe = (i, e = {}) => {
   </template>
 `, Re = () => `
     <div :class="Uno.getStyle('notify', 'progressWrap')"
-         style="z-index: ${S("MAX")}"
+         style="z-index: ${M("MAX")}"
          x-show="$store.uno.notify.progressVisible"
          x-transition:enter="transition-opacity duration-200"
          x-transition:enter-start="opacity-0"
@@ -1805,11 +1806,11 @@ const Pe = (i, e = {}) => {
   },
   getContainerStyle() {
     return {
-      zIndex: b.options?.ui?.layers?.notify || S("NOTIFY")
+      zIndex: b.options?.ui?.layers?.notify || M("NOTIFY")
     };
   },
   getContainerClass(e) {
-    const t = b.getStyle("notify", "container"), n = Ie(e), r = Le(e);
+    const t = b.getStyle("notify", "container"), n = $e(e), r = Le(e);
     return [t, n, r.flexDir, r.alignItems].join(" ");
   },
   ensureContainer() {
@@ -1977,7 +1978,7 @@ const qe = (i, e = {}) => {
     <template x-for="(item, index) in $store.uno.box.items" :key="item.id">
       <div :id="'uno-box-outer-container' + item.id"
            :class="[Uno.getStyle('box', 'itemWrapper'), $store.uno.box.getPositionClasses(item.position), 'col-start-1 row-start-1']"
-           :style="'z-index:' + (${b.options?.ui?.layers?.box || S("BOX")} + index * 10)"
+           :style="'z-index:' + (${b.options?.ui?.layers?.box || M("BOX")} + index * 10)"
            x-show="item.isOpen"
            x-transition:enter="ease-out duration-300"
            x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
@@ -2041,7 +2042,7 @@ const qe = (i, e = {}) => {
 
           <!-- Footer with Buttons -->
           <div :class="Uno.getStyle('box', 'footer')"
-               x-show="item.showOkButton || item.showCancelButton || (item.extraButtons && item.extraButtons.length > 0)">
+               x-show="item.showOkButton || item.showCancelButton || (item.extraButtons && item.extraButtons.length > 0) || item.footerStatusId">
             <!-- Extra buttons: position='before' (visually LEFT of OK; sm:order-last counters flex-row-reverse) -->
             <template x-for="(btn, xbi) in (item.extraButtons || []).filter(b => (b.position || 'before') === 'before')" :key="'xb-'+xbi">
               <button type="button"
@@ -2049,6 +2050,11 @@ const qe = (i, e = {}) => {
                       x-text="btn.text"
                       @click="$store.uno.box.handleExtraButton(item, btn)"></button>
             </template>
+            <!-- Optional externally managed live status region; hidden while empty to avoid reserving a row. -->
+            <div :id="item.footerStatusId || null"
+                 x-show="item.footerStatusId"
+                 :class="[Uno.getStyle('box', 'footerStatus'), 'empty:hidden']"
+                 role="status" aria-live="polite"></div>
             <button type="button"
                     :id="'uno-box-ok' + item.id"
                     :class="[Uno.getStyle('box', 'okBtn'), item.okButtonClass]"
@@ -2228,6 +2234,8 @@ const qe = (i, e = {}) => {
       okButtonClass: o.okButtonClass,
       cancelButtonClass: o.cancelButtonClass,
       extraButtons: Array.isArray(o.extraButtons) ? o.extraButtons : [],
+      // Optional id for an externally managed, live footer status region; consumers update its text.
+      footerStatusId: o.footerStatusId || "",
       onOk: o.onOk,
       onCancel: o.onCancel,
       onBeforeClose: o.onBeforeClose,
@@ -2369,9 +2377,7 @@ const qe = (i, e = {}) => {
     }
     const n = document.getElementById("uno-box-manager");
     Array.from(document.body.children).forEach((r) => {
-      r === n || r.matches(
-        "#uno-notify-container, #uno-tooltip-manager, [data-uno-live]"
-      ) || r.hasAttribute("inert") || (r.setAttribute("inert", ""), t.add(r));
+      r === n || r.matches("#uno-notify-container, #uno-tooltip-manager, [data-uno-live]") || r.hasAttribute("inert") || (r.setAttribute("inert", ""), t.add(r));
     });
   },
   /**
@@ -2388,7 +2394,7 @@ const qe = (i, e = {}) => {
    * @returns {string} CSS classes
    */
   getPositionClasses(e) {
-    return $e(e);
+    return Ie(e);
   },
   /**
    * Handle HTMX content load completion
@@ -2454,7 +2460,7 @@ const qe = (i, e = {}) => {
     const r = {
       "x-data": "{}",
       class: "relative",
-      style: `z-index: ${b.options?.ui?.layers?.box || S("BOX")};`,
+      style: `z-index: ${b.options?.ui?.layers?.box || M("BOX")};`,
       "x-show": "$store.uno.box.items.length > 0",
       "x-cloak": ""
       // Hide until Alpine is ready
@@ -3104,7 +3110,7 @@ const lt = (i) => {
 };
 b.dom = V;
 typeof window < "u" && (window.Uno = b);
-b.use(Se).use(Pe).use(qe).use(Ye).use(nt).use(rt).use(lt);
+b.use(Me).use(Pe).use(qe).use(Ye).use(nt).use(rt).use(lt);
 if (typeof window < "u") {
   const i = () => {
     window.Alpine && !b.initialized && b.init(window.Alpine);

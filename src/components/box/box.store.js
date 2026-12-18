@@ -217,6 +217,8 @@ export const createBoxStore = (Alpine) => ({
       okButtonClass: config.okButtonClass,
       cancelButtonClass: config.cancelButtonClass,
       extraButtons: Array.isArray(config.extraButtons) ? config.extraButtons : [],
+      // Optional id for an externally managed, live footer status region; consumers update its text.
+      footerStatusId: config.footerStatusId || '',
       onOk: config.onOk,
       onCancel: config.onCancel,
       onBeforeClose: config.onBeforeClose,
@@ -465,9 +467,7 @@ export const createBoxStore = (Alpine) => ({
       // preserve their original state.
       if (
         el === manager ||
-        el.matches(
-          '#uno-notify-container, #uno-tooltip-manager, [data-uno-live]',
-        ) ||
+        el.matches('#uno-notify-container, #uno-tooltip-manager, [data-uno-live]') ||
         el.hasAttribute('inert')
       )
         return

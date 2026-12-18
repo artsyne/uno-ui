@@ -691,6 +691,18 @@ describe('Box Component', () => {
     })
   })
 
+  describe('footerStatusId Configuration', () => {
+    it('should default footerStatusId to empty string', () => {
+      const item = boxStore.open('dialog')
+      expect(item.footerStatusId).toBe('')
+    })
+
+    it('should accept footerStatusId', () => {
+      const item = boxStore.open({ footerStatusId: 'editor-save-status' })
+      expect(item.footerStatusId).toBe('editor-save-status')
+    })
+  })
+
   describe('handleExtraButton()', () => {
     it('should do nothing if btn is null', async () => {
       const item = boxStore.open('dialog')

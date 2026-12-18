@@ -87,6 +87,8 @@ declare module '@artsyne/uno-ui' {
     loadingWrap?: string
     spinner?: string
     footer?: string
+    /** Styles for the optional externally managed footer status region */
+    footerStatus?: string
     promptWrapper?: string
     promptText?: string
     promptInput?: string
@@ -454,6 +456,8 @@ declare module '@artsyne/uno-ui' {
     hxTrigger?: string
     /** Extra custom buttons rendered alongside OK/Cancel */
     extraButtons?: BoxExtraButton[]
+    /** Optional id for an externally managed live status region in the footer */
+    footerStatusId?: string
     /** OK button callback (return false to prevent close) */
     onOk?: () => void | false
     /** Cancel button callback */
@@ -1158,5 +1162,6 @@ declare const notify: Plugin
 declare const tooltip: Plugin
 declare const tab: Plugin
 declare const valid: Plugin
+declare const date: Plugin
 
-export { Uno as default, DomManager, box, notify, tooltip, tab, valid }
+export { Uno as default, DomManager, box, notify, tooltip, tab, valid, date }

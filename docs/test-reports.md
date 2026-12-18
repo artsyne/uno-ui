@@ -29,7 +29,7 @@ The axe suites opt into jsdom with a file-level `// @vitest-environment jsdom` c
 
 ```text
 tests/
-├── components/   # box, notify, tooltip, tab, valid: behavior, templates, ARIA, axe
+├── components/   # box, notify, tooltip, tab, valid, date: behavior, templates, ARIA, axe
 ├── core/         # uno, i18n, layer, plugin-registry
 ├── utils/        # dom, position, validation, a11y, log, object
 ├── types/        # types.test.ts (not collected by test:run)

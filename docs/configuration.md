@@ -212,6 +212,7 @@ Per-rule options such as `emptyQuit`, `debounce` and `trigger` are documented in
 | `loadingWrap` | `flex justify-center items-center h-full` |
 | `spinner` | `animate-spin h-8 w-8 text-blue-500` |
 | `footer` | `bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-slate-200 dark:border-slate-700 dark:bg-slate-800` |
+| `footerStatus` | `order-first w-full text-start text-xs leading-5 text-gray-500 dark:text-gray-400 sm:order-last sm:me-auto sm:w-auto sm:self-center` |
 | `promptWrapper` | `space-y-3` |
 | `promptText` | `text-slate-700 dark:text-slate-200` |
 | `promptInput` | `w-full px-3 py-2 border rounded focus:ring-2 focus:ring-blue-500 outline-none` |

@@ -119,6 +119,20 @@ describe('Box Template', () => {
     expect(afterButtonClass).not.toContain('sm:order-last')
   })
 
+  it('should render an optional footer status live region', () => {
+    const template = getBoxTemplate()
+    expect(template).toContain('item.footerStatusId')
+    expect(template).toContain('role="status" aria-live="polite"')
+    expect(template).toContain("Uno.getStyle('box', 'footerStatus')")
+    expect(template).toContain("'empty:hidden'")
+    expect(template).toContain('item.footerStatusId || null')
+  })
+
+  it('should include footerStatusId in the footer visibility condition', () => {
+    const template = getBoxTemplate()
+    expect(template).toContain('|| item.footerStatusId')
+  })
+
   it('should reference btn.buttonClass in class binding', () => {
     const template = getBoxTemplate()
     expect(template).toContain('btn.buttonClass')
@@ -157,9 +171,7 @@ describe('Box Template', () => {
   it('遮罩与全屏 wrapper 仅在存在打开的模态弹窗时拦截背景', () => {
     const template = getBoxTemplate()
     expect(template).toContain('x-show="$store.uno.box.hasModalOpen()"')
-    expect(template).toContain(
-      `$store.uno.box.hasModalOpen() ? '' : 'pointer-events-none'`
-    )
+    expect(template).toContain(`$store.uno.box.hasModalOpen() ? '' : 'pointer-events-none'`)
   })
 
   it('非模态实例不启用焦点 trap', () => {
