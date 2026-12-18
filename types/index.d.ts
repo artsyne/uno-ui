@@ -1162,6 +1162,5 @@ declare const notify: Plugin
 declare const tooltip: Plugin
 declare const tab: Plugin
 declare const valid: Plugin
-declare const date: Plugin
 
-export { Uno as default, DomManager, box, notify, tooltip, tab, valid, date }
+export { Uno as default, DomManager, box, notify, tooltip, tab, valid }

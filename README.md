@@ -27,7 +27,7 @@ integration.
 
 ## Features
 
-- **Six components**: Box (dialogs), Notify (toasts), Tooltip, Tab, Valid (form validation) and Date (native calendar/date-time inputs).
+- **Five components**: Box (dialogs), Notify (toasts), Tooltip, Tab and Valid (form validation).
 - **Store-First**: control components through `Alpine.store('uno')`; directives provide the
   declarative HTML surface.
 - **Small runtime**: the only runtime dependency is Alpine.js; HTMX is an optional peer.
@@ -138,17 +138,6 @@ local development and unreleased changes.
 | **Tooltip** | Hover, click and focus popups with flipping, viewport clamping and HTMX content. | [Tooltip API](docs/tooltip-api.md) |
 | **Tab** | Tab groups, hash deep links, HTMX panels, APG keyboard behaviour. | [Tab API](docs/tab-api.md) |
 | **Valid** | Array rules, async validators, character counters, error summaries and `422` mapping. | [Valid API](docs/valid-api.md) |
-| **Date** | Native date and date-time inputs with UTC timestamps and optional IANA time zones. | [Date API](docs/date-api.md) |
-
-### Date input
-
-Use `<input x-uno-date>` for a local calendar date or
-`<input x-uno-date.time data-utc="1797426000000">` for local date and time.
-The browser supplies the native picker and keyboard controls. Read
-`input.dataset.utc` after the native `input` event, or submit the native
-value for a plain date. Set `data-time-zone="Asia/Tokyo"` to edit wall time
-in an IANA time zone; the default is the browser time zone. See
-[Date API](docs/date-api.md) for attributes, precision, validation and accessibility.
 
 ## Built with Uno UI
 
@@ -257,7 +246,7 @@ uno-ui/
 ├── docs/                 # documentation
 ├── examples/             # runnable component demos
 ├── src/
-│   ├── components/       # box / notify / tooltip / tab / valid / date
+│   ├── components/       # box / notify / tooltip / tab / valid
 │   ├── core/             # uno / i18n / layer / plugin-registry
 │   ├── locales/          # 11 locale modules
 │   ├── utils/            # dom / position / validation / a11y / log / object

@@ -7,9 +7,8 @@ accessible.
 
 ## What the tests cover
 
-The repository runs component-level axe scans on hydrated Alpine DOM for the five container
-components (Box, Notify, Tooltip, Tab, Valid). Date is a native input directive and is covered by
-behaviour tests rather than an axe component fixture.
+The repository runs component-level axe scans on hydrated Alpine DOM for the five components
+(Box, Notify, Tooltip, Tab, Valid).
 The shared helper disables rules that need a real page or layout engine:
 
 | Disabled rule | Reason |
@@ -85,14 +84,6 @@ Standalone panels are your markup: the store does not render or manage `x-show` 
 | Scroll/focus | `validateForm()` focuses then scrolls the summary or the first failing field unless `scrollOnError: false`; scrolling honors `prefers-reduced-motion`. |
 | Server errors | A `422` JSON body passed to `showErrors()` updates the same error state and `aria-invalid`. |
 
-## Date
-
-| Behaviour | Implementation |
-| :--- | :--- |
-| Native control | `x-uno-date` sets `type="date"`; `x-uno-date.time` sets `type="datetime-local"`. Browser-native picker and keyboard behaviour are kept. |
-| Accessible name | Reuses an author `aria-label`, `aria-labelledby` or associated `<label>`; only fills a missing name with localized `date.label` / `date.time`. |
-| Validity | Invalid wall times (including daylight-saving gaps) use native constraint validation via `setCustomValidity` with `date.invalid`. No custom error element is rendered. |
-| Time zone | `data-time-zone` optionally selects a valid IANA zone; the visible control edits wall time in that zone and exposes the instant in `data-utc`. |
 
 ## Manual acceptance
 
@@ -101,7 +92,7 @@ check at least:
 
 1. Keyboard-only: open/close every component, reach every action, confirm visible focus.
 2. Screen reader: one desktop (NVDA/JAWS) and one mobile (VoiceOver/TalkBack) pass over the
-   six component demos, including Date with its native picker and invalid-date feedback.
+   five component demos.
 3. Zoom: 200% browser zoom and a 320 CSS px viewport for dialogs, toasts and popovers.
 4. Reduced motion: decide whether your application needs a motion preference override; Uno's CSS
    transitions do not currently read `prefers-reduced-motion`, though the Valid error-summary
@@ -121,4 +112,3 @@ behaviour. Security-sensitive reports should follow [SECURITY.md](https://github
 - [Tooltip API](tooltip-api.md#accessibility)
 - [Tab API](tab-api.md#accessibility)
 - [Valid API](valid-api.md#accessibility)
-- [Date API](date-api.md#accessibility)

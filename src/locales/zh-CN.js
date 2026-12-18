@@ -1,5 +1,4 @@
 export default {
-  date: { label: '日期', time: '日期和时间', invalid: '日期无效' },
   box: {
     ok: '确认',
     cancel: '取消',

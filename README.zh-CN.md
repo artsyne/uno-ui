@@ -25,7 +25,7 @@ Uno 是一个基于 **Alpine.js** 与 **Tailwind CSS 4** 的轻量 UI 组件库�
 
 ## 特性
 
-- **6 个组件**：Box（对话框）、Notify（通知）、Tooltip（提示）、Tab（标签页）、Valid（表单校验）、Date（原生日期/时间输入）。
+- **5 个组件**：Box（对话框）、Notify（通知）、Tooltip（提示）、Tab（标签页）、Valid（表单校验）。
 - **Store-First**：通过 `Alpine.store('uno')` 编程式控制，指令负责声明式绑定。
 - **轻量运行时**：唯一运行时依赖是 Alpine.js；HTMX 是可选 peer dependency。
 - **懒初始化**：对话框、通知、Tooltip 的 DOM 容器在首次使用时才注入。
@@ -130,15 +130,6 @@ jsDelivr 与 unpkg 均可访问已发布的 tarball。仓库内的 `dist/` 仍�
 | **Tooltip** | Hover / Click / Focus 提示，自动翻转、视口夹取、HTMX 内容。 | [Tooltip API](docs/tooltip-api.md) |
 | **Tab** | 标签组、hash 深链、HTMX 面板、APG 键盘模式。 | [Tab API](docs/tab-api.md) |
 | **Valid** | 数组规则、异步校验、字符计数器、错误摘要、422 映射。 | [Valid API](docs/valid-api.md) |
-| **Date** | 原生日期/日期时间输入，支持 UTC 时间戳与可选 IANA 时区。 | [Date API](docs/date-api.md) |
-
-### 日期输入
-
-`<input x-uno-date>` 用于本地日历日期，`<input x-uno-date.time data-utc="1797426000000">`
-用于本地日期时间。浏览器提供原生选择器和键盘交互；在原生 `input` 事件后读取
-`input.dataset.utc`，纯日期也可直接提交原生表单值。设置
-`data-time-zone="Asia/Tokyo"` 可按指定 IANA 时区编辑墙上时间，默认使用浏览器时区。
-属性、精度、校验与无障碍说明见 [Date API](docs/date-api.md)。
 
 ## 采用 Uno UI 构建
 
@@ -241,7 +232,7 @@ uno-ui/
 ├── docs/                 # 文档
 ├── examples/             # 可运行的组件示例
 ├── src/
-│   ├── components/       # box / notify / tooltip / tab / valid / date
+│   ├── components/       # box / notify / tooltip / tab / valid
 │   ├── core/             # uno / i18n / layer / plugin-registry
 │   ├── locales/          # 11 个语言包
 │   ├── utils/            # dom / position / validation / a11y / log / object

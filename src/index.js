@@ -15,7 +15,6 @@ import notify from './components/notify'
 import box from './components/box'
 import valid from './components/valid'
 import tab from './components/tab'
-import date from './components/date'
 
 // Attach DomManager to Uno instance
 Uno.dom = DomManager
@@ -27,7 +26,7 @@ if (typeof window !== 'undefined') {
 
 // 2. Register Built-in Plugins
 // Order matters: i18n should be first
-Uno.use(installAlpine).use(tooltip).use(notify).use(box).use(valid).use(tab).use(date)
+Uno.use(installAlpine).use(tooltip).use(notify).use(box).use(valid).use(tab)
 
 // 3. Auto-Registration with Alpine
 // Uno automatically registers with Alpine when available.
@@ -73,4 +72,3 @@ export { default as valid } from './components/valid'
 export { default as tab } from './components/tab'
 
 export default Uno
-export { default as date } from './components/date'

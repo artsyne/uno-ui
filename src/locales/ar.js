@@ -1,5 +1,4 @@
 export default {
-  date: { label: 'التاريخ', time: 'التاريخ والوقت', invalid: 'تاريخ غير صالح' },
   box: {
     ok: 'موافق',
     cancel: 'إلغاء',

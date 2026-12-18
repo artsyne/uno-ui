@@ -9,9 +9,6 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- **Date**: `x-uno-date` and `x-uno-date.time` bind native calendar and date-time inputs,
-  optionally project a `data-utc` millisecond timestamp through an IANA `data-time-zone`, expose the
-  updated instant on input, and validate daylight-saving gaps with localized native validity.
 - **Box**: optional `footerStatusId` renders an externally managed, polite live status region in
   the footer. The region is hidden while empty, so it does not reserve a row; `footerStatus` is its
   UI style token.

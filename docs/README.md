@@ -17,13 +17,12 @@ The repository landing page is available in English ([README.md](https://github.
 
 ### Using components
 
-- [Components overview](components.md) — the six components and shared setup.
+- [Components overview](components.md) — the five components and shared setup.
 - [Box API](box-api.md) — dialogs, alerts, confirms, prompts, fill mode.
 - [Notify API](notify-api.md) — toasts, positions, progress bar.
 - [Tooltip API](tooltip-api.md) — hover, click and focus popups.
 - [Tab API](tab-api.md) — tab groups, hash sync, HTMX panels.
 - [Valid API](valid-api.md) — rules, async validators, counters, error summaries.
-- [Date API](date-api.md) — native calendar/date-time inputs, UTC timestamps and IANA time zones.
 
 ### Integrating
 
