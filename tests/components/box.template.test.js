@@ -164,7 +164,7 @@ describe('Box Template', () => {
   it('Esc 只由顶层打开实例消费，且打开的 tooltip 浮层先消费', () => {
     const template = getBoxTemplate()
     expect(template).toContain(
-      '@keydown.escape.window="$store.uno.box.isTopmost(item) && item.closeOnEsc && !$store.uno.tooltip?.visible && item.close()"'
+      '@keydown.escape.window="!($event.isComposing || $event.keyCode === 229) && $store.uno.box.isTopmost(item) && item.closeOnEsc && !$store.uno.tooltip?.visible && item.close()"'
     )
   })
 

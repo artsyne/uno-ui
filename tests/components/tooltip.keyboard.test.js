@@ -200,4 +200,16 @@ describe('Tooltip keyboard support (A3, click trigger popup)', () => {
     expect(event.defaultPrevented).toBe(true)
     expect(onClick).toHaveBeenCalledTimes(1)
   })
+
+  it('IME composition Escape does not close the popup', () => {
+    openClickPopup('<ul role="menu"><li><a href="#" id="menu-edit">Edit</a></li></ul>')
+    const event = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true
+    })
+    Object.defineProperty(event, 'keyCode', { value: 229 })
+    window.dispatchEvent(event)
+    expect(store.visible).toBe(true)
+  })
 })

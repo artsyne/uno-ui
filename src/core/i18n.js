@@ -30,7 +30,7 @@ const initialMessages = {
   ko: ko,
   pt: pt,
   ru: ru,
-  ar: ar,
+  ar: ar
 }
 
 const supported = Object.keys(initialMessages)
@@ -50,13 +50,20 @@ function normalizeLocale(lang) {
   // Non-Chinese tags fall back to the base language (ja-JP → ja, pt-BR → pt); unregistered codes still fall back to en.
   // The main site and Uno share the same internal codes (no region suffixes except for the special zh handling).
   const base = lower.split('-')[0]
-  const matched = supported.find((code) => code.toLowerCase() === lower || code.toLowerCase() === base)
+  const matched = supported.find(
+    (code) => code.toLowerCase() === lower || code.toLowerCase() === base
+  )
   return matched || raw
 }
 
 function detect() {
   if (typeof localStorage !== 'undefined') {
-    const saved = normalizeLocale(localStorage.getItem('uno.lang'))
+    let saved
+    try {
+      saved = normalizeLocale(localStorage.getItem('uno.lang'))
+    } catch {
+      saved = ''
+    }
     if (saved && supported.includes(saved)) return saved
   }
   if (typeof navigator !== 'undefined') {
@@ -117,7 +124,11 @@ export function installAlpine(Alpine) {
         return
       }
       this.locale = target
-      if (typeof localStorage !== 'undefined') localStorage.setItem('uno.lang', target)
+      try {
+        if (typeof localStorage !== 'undefined') localStorage.setItem('uno.lang', target)
+      } catch {
+        // Storage can be blocked (e.g. Safari "Block all cookies"); keep the in-memory locale only.
+      }
     },
 
     // Alias for backward compatibility

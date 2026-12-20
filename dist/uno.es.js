@@ -1,5 +1,5 @@
 import Y from "alpinejs";
-let B = !1, N = null;
+let B = !1, W = null;
 const h = {
   /**
    * Set debug mode
@@ -13,7 +13,7 @@ const h = {
    * @param {Function} reporter - (error, ...args) => void
    */
   setReporter(i) {
-    N = i;
+    W = i;
   },
   /**
    * Log info message
@@ -41,9 +41,9 @@ const h = {
    * @param {...any} args - Arguments to log
    */
   error(...i) {
-    if (N)
+    if (W)
       try {
-        N(...i);
+        W(...i);
       } catch (e) {
         B && typeof console < "u" && typeof console.error == "function" && console.error("[Uno Error] Reporter failed:", e);
       }
@@ -211,7 +211,7 @@ const V = {
   } catch {
     return null;
   }
-}, X = (i) => {
+}, K = (i) => {
   const t = i?.detail?.xhr;
   return t ? {
     status: t.status,
@@ -254,7 +254,7 @@ const T = {
   NOTIFY: 1600,
   TOOLTIP: 1700,
   MAX: 9999
-}, I = (i) => {
+}, $ = (i) => {
   if (!i) return T.BASE;
   const e = i.toUpperCase();
   return T[e] !== void 0 ? T[e] : T.BASE;
@@ -377,41 +377,41 @@ class me {
         let u = 0;
         const g = (p) => {
           if (u++, a) {
-            const x = f();
-            x && typeof x.startProgress == "function" && x.startProgress();
+            const y = f();
+            y && typeof y.startProgress == "function" && y.startProgress();
           }
         }, w = (p) => {
           if (u = Math.max(0, u - 1), a && u === 0) {
-            const x = f();
-            x && typeof x.stopProgress == "function" && x.stopProgress();
+            const y = f();
+            y && typeof y.stopProgress == "function" && y.stopProgress();
           }
           if (o) {
-            const x = X(p);
-            if (!(x?.status >= 400)) {
+            const y = K(p);
+            if (!(y?.status >= 400)) {
               const v = f();
               if (v && typeof v.success == "function") {
                 let C = c;
-                const E = x?.header("X-Notify-Message");
-                E && (C = E), x?.header("X-Notify-Suppress") || v.success(C);
+                const E = y?.header("X-Notify-Message");
+                E && (C = E), y?.header("X-Notify-Suppress") || v.success(C);
               }
             }
           }
-        }, y = (p) => {
+        }, x = (p) => {
           if (u = Math.max(0, u - 1), a && u === 0) {
-            const x = f();
-            x && typeof x.stopProgress == "function" && x.stopProgress();
+            const y = f();
+            y && typeof y.stopProgress == "function" && y.stopProgress();
           }
           if (s) {
-            const x = f();
-            if (x && typeof x.error == "function") {
-              const m = X(p);
+            const y = f();
+            if (y && typeof y.error == "function") {
+              const m = K(p);
               let v = l;
               const C = m?.header("X-Notify-Error");
-              C && (v = C), x.error(v);
+              C && (v = C), y.error(v);
             }
           }
         };
-        j(document, "uno:htmx:bind-notify") && (document.addEventListener("htmx:beforeRequest", g), document.addEventListener("htmx:afterRequest", w), document.addEventListener("htmx:responseError", y), document.addEventListener("htmx:sendError", y), document.addEventListener("htmx:timeout", y), h.debug("bindNotifyToHtmx: HTMX events bound to notify"));
+        j(document, "uno:htmx:bind-notify") && (document.addEventListener("htmx:beforeRequest", g), document.addEventListener("htmx:afterRequest", w), document.addEventListener("htmx:responseError", x), document.addEventListener("htmx:sendError", x), document.addEventListener("htmx:timeout", x), h.debug("bindNotifyToHtmx: HTMX events bound to notify"));
       }
     };
     const n = {
@@ -428,7 +428,7 @@ class me {
         layers: { box: T.BOX, tooltip: T.TOOLTIP, notify: T.NOTIFY },
         box: {
           overlay: "fixed inset-0 bg-gray-500/75 transition-opacity",
-          dialogWrapper: "fixed inset-0 z-10 w-screen overflow-y-auto",
+          dialogWrapper: "fixed inset-0 z-10 w-screen overflow-y-auto overscroll-contain",
           itemWrapper: "flex min-h-full p-4 text-center sm:p-0 pointer-events-none",
           container: "relative transform overflow-hidden {base} bg-white dark:bg-gray-900 text-start shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] pointer-events-auto outline-none",
           // fill mode: default height when height/heightClass is not specified; dvh excludes the mobile address bar,
@@ -819,7 +819,7 @@ const b = new me(), ge = {
     summary_title: "請修正以下問題"
   },
   charCount: "剩餘: {count}"
-}, xe = {
+}, ye = {
   box: {
     ok: "Aceptar",
     cancel: "Cancelar",
@@ -854,7 +854,7 @@ const b = new me(), ge = {
     summary_title: "Corrige los siguientes problemas"
   },
   charCount: "Restantes: {count}"
-}, ye = {
+}, xe = {
   box: {
     ok: "確認",
     cancel: "キャンセル",
@@ -1104,8 +1104,8 @@ const Z = {
   en: ge,
   "zh-CN": he,
   "zh-TW": pe,
-  es: xe,
-  ja: ye,
+  es: ye,
+  ja: xe,
   de: be,
   fr: ve,
   ko: we,
@@ -1119,11 +1119,18 @@ function z(i) {
   if (t === "zh" || t.startsWith("zh-"))
     return t.includes("hant") ? "zh-TW" : t.includes("hans") ? "zh-CN" : /(?:^|-)(?:tw|hk|mo)(?:-|$)/.test(t) ? "zh-TW" : "zh-CN";
   const n = t.split("-")[0];
-  return G.find((o) => o.toLowerCase() === t || o.toLowerCase() === n) || e;
+  return G.find(
+    (o) => o.toLowerCase() === t || o.toLowerCase() === n
+  ) || e;
 }
 function Se() {
   if (typeof localStorage < "u") {
-    const i = z(localStorage.getItem("uno.lang"));
+    let i;
+    try {
+      i = z(localStorage.getItem("uno.lang"));
+    } catch {
+      i = "";
+    }
     if (i && G.includes(i)) return i;
   }
   if (typeof navigator < "u") {
@@ -1149,7 +1156,7 @@ function J(i, e) {
   for (const t in e)
     e[t] && typeof e[t] == "object" ? (i[t] || Object.assign(i, { [t]: {} }), J(i[t], e[t])) : Object.assign(i, { [t]: e[t] });
 }
-function Ie(i) {
+function $e(i) {
   const e = i.store("i18n"), t = {
     locale: Se(),
     messages: Z,
@@ -1167,7 +1174,11 @@ function Ie(i) {
         h.warn(`[Uno] Language ${n} not found. Please load it first using loadLocale().`);
         return;
       }
-      this.locale = r, typeof localStorage < "u" && localStorage.setItem("uno.lang", r);
+      this.locale = r;
+      try {
+        typeof localStorage < "u" && localStorage.setItem("uno.lang", r);
+      } catch {
+      }
     },
     // Alias for backward compatibility
     setLang(n) {
@@ -1216,7 +1227,7 @@ function F(i, e, t) {
     [e]: t
   }) : i.store("uno", { [e]: t }), i.store(e) || i.store(e, i.store("uno")?.[e]);
 }
-const $e = (i) => {
+const Ie = (i) => {
   const e = i || "center", t = {
     center: "items-center justify-center",
     "top-center": "items-start justify-center",
@@ -1250,24 +1261,24 @@ const $e = (i) => {
   return e.includes("bottom") && (t = "flex-col-reverse", r = "space-y-reverse space-y-2"), e.includes("left") ? n = "items-start" : e.includes("center") ? e === "center" ? n = "items-center justify-center" : n = "items-center" : n = "items-end", { flexDir: t, alignItems: n, spaceY: r };
 };
 function Be(i, e, t, n = {}) {
-  const r = typeof n?.offset == "number" && Number.isFinite(n.offset) && n.offset >= 0 ? n.offset : 8, o = i.getBoundingClientRect(), s = e.getBoundingClientRect(), c = (typeof getComputedStyle == "function" && getComputedStyle(i).direction === "rtl" ? "rtl" : "ltr") === "rtl" ? t === "left" ? "right" : t === "right" ? "left" : t : t, l = s.width, d = s.height, f = o.width, u = o.height, g = { top: o.top, left: o.left }, w = window.innerWidth, y = window.innerHeight, p = 0, x = 0, m = y, v = w, C = ($, q) => {
+  const r = typeof n?.offset == "number" && Number.isFinite(n.offset) && n.offset >= 0 ? n.offset : 8, o = i.getBoundingClientRect(), s = e.getBoundingClientRect(), c = (typeof getComputedStyle == "function" && getComputedStyle(i).direction === "rtl" ? "rtl" : "ltr") === "rtl" ? t === "left" ? "right" : t === "right" ? "left" : t : t, l = s.width, d = s.height, f = o.width, u = o.height, g = { top: o.top, left: o.left }, w = window.innerWidth, x = window.innerHeight, p = 0, y = 0, m = x, v = w, C = (I, q) => {
     if (q) {
-      if ($ + l > v)
-        return Math.max(x + 10, v - l - 10);
-      if ($ < x)
-        return x + 10;
+      if (I + l > v)
+        return Math.max(y + 10, v - l - 10);
+      if (I < y)
+        return y + 10;
     } else {
-      if ($ + d > m)
+      if (I + d > m)
         return m - d - 10;
-      if ($ < p)
+      if (I < p)
         return p + 10;
     }
-    return $;
+    return I;
   };
   let E, k, L = ["top", "bottom", "left", "right"].includes(c) ? c : "bottom";
   switch (c) {
     case "left":
-      k = g.left - l - r, k < x && (k = g.left + f + r, L = "right"), E = C(g.top + u / 2 - d / 2, !1);
+      k = g.left - l - r, k < y && (k = g.left + f + r, L = "right"), E = C(g.top + u / 2 - d / 2, !1);
       break;
     case "top":
       E = g.top - d - r, E < p && (E = g.top + u + r, L = "bottom"), k = g.left + (f - l) / 2, k = C(k, !0);
@@ -1279,31 +1290,31 @@ function Be(i, e, t, n = {}) {
       E = g.top + u + r, E + d > m && (E = g.top - d - r, L = "top"), k = g.left + (f - l) / 2, k = C(k, !0);
       break;
   }
-  const O = 8, M = O / 2, H = ($, q, le) => Math.min(Math.max($, q), Math.max(q, le)), ne = g.left + f / 2, oe = g.top + u / 2;
+  const A = 8, M = A / 2, H = (I, q, le) => Math.min(Math.max(I, q), Math.max(q, le)), ne = g.left + f / 2, oe = g.top + u / 2;
   let D;
   switch (L) {
     case "top":
       D = {
         top: d - M,
-        left: H(ne - k - M, 0, l - O)
+        left: H(ne - k - M, 0, l - A)
       };
       break;
     case "left":
       D = {
-        top: H(oe - E - M, 0, d - O),
+        top: H(oe - E - M, 0, d - A),
         left: l - M
       };
       break;
     case "right":
       D = {
-        top: H(oe - E - M, 0, d - O),
+        top: H(oe - E - M, 0, d - A),
         left: -M
       };
       break;
     default:
       D = {
         top: -M,
-        left: H(ne - k - M, 0, l - O)
+        left: H(ne - k - M, 0, l - A)
       };
       break;
   }
@@ -1336,10 +1347,10 @@ function re(i, e = {}) {
     if (!d.length) return;
     const f = d[0], u = d[d.length - 1], g = document.activeElement, w = d.some(
       (p) => g.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING
-    ), y = d.some(
+    ), x = d.some(
       (p) => g.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_PRECEDING
     );
-    l.shiftKey ? (g === f || !y) && (l.preventDefault(), u.focus()) : (g === u || !w) && (l.preventDefault(), f.focus());
+    l.shiftKey ? (g === f || !x) && (l.preventDefault(), u.focus()) : (g === u || !w) && (l.preventDefault(), f.focus());
   }, c = () => {
     if (i.contains(document.activeElement)) return;
     const l = s();
@@ -1349,7 +1360,7 @@ function re(i, e = {}) {
     i.removeEventListener("keydown", a);
   };
 }
-const _e = () => (b.options?.ui?.layers?.tooltip || I("TOOLTIP"), `
+const _e = () => (b.options?.ui?.layers?.tooltip || $("TOOLTIP"), `
     <div id="uno-tooltip-content"
          x-show="$store.uno.tooltip.visible"
          role="tooltip"
@@ -1393,17 +1404,17 @@ const _e = () => (b.options?.ui?.layers?.tooltip || I("TOOLTIP"), `
          </div>
     </div>
   `);
-let U = 0, A = null, P = null;
-const ee = "uno-tooltip-content", Ue = (i) => {
+let O = 0, U = null, P = null;
+const ee = "uno-tooltip-content", Oe = (i) => {
   const e = (i.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
   e.includes(ee) || e.push(ee), i.setAttribute("aria-describedby", e.join(" "));
-}, Ae = (i) => {
+}, Ue = (i) => {
   const e = (i.getAttribute("aria-describedby") || "").split(/\s+/).filter((t) => t && t !== ee);
   e.length ? i.setAttribute("aria-describedby", e.join(" ")) : i.removeAttribute("aria-describedby");
-}, Oe = (i) => {
+}, Ae = (i) => {
   const e = () => {
-    U || typeof requestAnimationFrame == "function" && (U = requestAnimationFrame(() => {
-      U = 0;
+    O || typeof requestAnimationFrame == "function" && (O = requestAnimationFrame(() => {
+      O = 0;
       const o = i.store("uno")?.tooltip;
       o && o.updatePosition();
     }));
@@ -1414,9 +1425,9 @@ const ee = "uno-tooltip-content", Ue = (i) => {
     const o = document.getElementById("uno-tooltip-content");
     o && (P = new ResizeObserver(() => e()), P.observe(o));
   }, r = () => {
-    if (A || typeof window > "u" || typeof document > "u") return;
+    if (U || typeof window > "u" || typeof document > "u") return;
     const o = () => e(), s = () => e(), a = (l) => {
-      if (l.key !== "Escape") return;
+      if (l.key !== "Escape" || l.isComposing || l.keyCode === 229) return;
       const d = i.store("uno")?.tooltip;
       d?.visible && d.hide();
     }, c = (l) => {
@@ -1425,8 +1436,8 @@ const ee = "uno-tooltip-content", Ue = (i) => {
       const f = l.target, u = document.getElementById("uno-tooltip-content"), g = d.triggerEl && d.triggerEl.contains(f), w = u && u.contains(f);
       !g && !w && d.hide();
     };
-    window.addEventListener("scroll", o, !0), window.addEventListener("resize", s), window.addEventListener("keydown", a), window.addEventListener("click", c), A = () => {
-      window.removeEventListener("scroll", o, !0), window.removeEventListener("resize", s), window.removeEventListener("keydown", a), window.removeEventListener("click", c), A = null;
+    window.addEventListener("scroll", o, !0), window.addEventListener("resize", s), window.addEventListener("keydown", a), window.addEventListener("click", c), U = () => {
+      window.removeEventListener("scroll", o, !0), window.removeEventListener("resize", s), window.removeEventListener("keydown", a), window.removeEventListener("click", c), U = null;
     };
   };
   return {
@@ -1435,7 +1446,7 @@ const ee = "uno-tooltip-content", Ue = (i) => {
     placement: "top",
     top: -9999,
     left: -9999,
-    zIndex: I("TOOLTIP"),
+    zIndex: $("TOOLTIP"),
     triggerEl: null,
     triggerMode: "hover",
     clickOutside: !0,
@@ -1461,14 +1472,14 @@ const ee = "uno-tooltip-content", Ue = (i) => {
         a ? this.content = R(a.innerHTML) : (h.warn(`Tooltip target element not found: ${s.target}`), this.content = R(s.content || ""));
       } else
         this.content = R(s.content || "");
-      this.placement = s.placement, this.triggerMode = s.trigger, this.clickOutside = s.clickOutside, this.offset = s.offset, this.arrow = s.arrow !== !1, this.zIndex = b.options?.ui?.layers?.tooltip || I("TOOLTIP"), this.hxUrl = s.hxUrl, this.hxHeaders = s.hxHeaders, this.hxTrigger = s.hxTrigger || "load", this.visible = !0, this.ensureContainer(), r(), n(), this.triggerEl && (Ue(this.triggerEl), this.triggerMode === "click" && (this.triggerEl.setAttribute("aria-haspopup", "true"), this.triggerEl.setAttribute("aria-expanded", "true"), this.bindPopupKeyboard())), i.nextTick(() => {
+      this.placement = s.placement, this.triggerMode = s.trigger, this.clickOutside = s.clickOutside, this.offset = s.offset, this.arrow = s.arrow !== !1, this.zIndex = b.options?.ui?.layers?.tooltip || $("TOOLTIP"), this.hxUrl = s.hxUrl, this.hxHeaders = s.hxHeaders, this.hxTrigger = s.hxTrigger || "load", this.visible = !0, this.ensureContainer(), r(), n(), this.triggerEl && (Oe(this.triggerEl), this.triggerMode === "click" && (this.triggerEl.setAttribute("aria-haspopup", "true"), this.triggerEl.setAttribute("aria-expanded", "true"), this.bindPopupKeyboard())), i.nextTick(() => {
         this.updatePosition(), this.focusPopupIfNeeded();
       });
     },
     hide() {
       this.cancelHide();
       const o = this.triggerEl, s = this.triggerMode === "click", a = document.getElementById("uno-tooltip-content"), c = document.activeElement, l = !!a && !!c && a.contains(c);
-      this.visible = !1, this.triggerEl = null, a && this.onPopupKeydown && (a.removeEventListener("keydown", this.onPopupKeydown), this.onPopupKeydown = null), o && this.onTriggerKeydown && (o.removeEventListener("keydown", this.onTriggerKeydown), this.onTriggerKeydown = null), o && o.setAttribute && (Ae(o), s && o.setAttribute("aria-expanded", "false")), A && (A(), A = null), t(), U && (cancelAnimationFrame(U), U = 0), s && o && typeof o.focus == "function" && (l || c === document.body) && o.focus();
+      this.visible = !1, this.triggerEl = null, a && this.onPopupKeydown && (a.removeEventListener("keydown", this.onPopupKeydown), this.onPopupKeydown = null), o && this.onTriggerKeydown && (o.removeEventListener("keydown", this.onTriggerKeydown), this.onTriggerKeydown = null), o && o.setAttribute && (Ue(o), s && o.setAttribute("aria-expanded", "false")), U && (U(), U = null), t(), O && (cancelAnimationFrame(O), O = 0), s && o && typeof o.focus == "function" && (l || c === document.body) && o.focus();
     },
     /**
      * A3 click-popup keyboard bindings (APG menu-button): Tab closes the popup and leaves (focus is first restored to the trigger,
@@ -1557,7 +1568,7 @@ const ee = "uno-tooltip-content", Ue = (i) => {
     ensureContainer() {
       const o = "uno-tooltip-manager";
       if (document.getElementById(o)) return;
-      const s = b.options?.ui?.layers?.tooltip || I("TOOLTIP"), a = _e();
+      const s = b.options?.ui?.layers?.tooltip || $("TOOLTIP"), a = _e();
       V.ensureContainer(o, a, {
         "x-data": "{}",
         style: `position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: ${s};`
@@ -1590,19 +1601,19 @@ const ee = "uno-tooltip-content", Ue = (i) => {
     }, w = () => {
       const m = i.store("uno")?.tooltip;
       m && m.triggerMode === "hover" && m.triggerEl === t && m.scheduleHide();
-    }, y = (m) => {
+    }, x = (m) => {
       const v = l(u);
       b.getConfig("tooltip", v).trigger === "click" && (m.preventDefault(), f(u));
     }, p = () => {
       if (n && u === null) return;
       const m = l(u), v = b.getConfig("tooltip", m);
       (v.trigger === "focus" || v.trigger === "hover") && d(u);
-    }, x = () => {
+    }, y = () => {
       const m = i.store("uno")?.tooltip;
       !m || m.triggerEl !== t || (m.triggerMode === "focus" ? m.hide() : m.triggerMode === "hover" && !t.matches(":hover") && m.scheduleHide());
     };
-    t.addEventListener("mouseenter", g), t.addEventListener("mouseleave", w), t.addEventListener("click", y), t.addEventListener("focus", p), t.addEventListener("blur", x), a(() => {
-      t.removeEventListener("mouseenter", g), t.removeEventListener("mouseleave", w), t.removeEventListener("click", y), t.removeEventListener("focus", p), t.removeEventListener("blur", x);
+    t.addEventListener("mouseenter", g), t.addEventListener("mouseleave", w), t.addEventListener("click", x), t.addEventListener("focus", p), t.addEventListener("blur", y), a(() => {
+      t.removeEventListener("mouseenter", g), t.removeEventListener("mouseleave", w), t.removeEventListener("click", x), t.removeEventListener("focus", p), t.removeEventListener("blur", y);
       const m = i.store("uno")?.tooltip;
       m && m.triggerEl === t && m.hide();
     });
@@ -1623,7 +1634,7 @@ const Pe = (i, e = {}) => {
     ...e.plugins?.tooltip,
     ...e.tooltip
   });
-  const n = Oe(i);
+  const n = Ae(i);
   F(i, "tooltip", n), De(i);
 }, Re = () => `
   <template x-for="(items, position) in $store.uno.notify.groups" :key="position">
@@ -1710,7 +1721,7 @@ const Pe = (i, e = {}) => {
   </template>
 `, ze = () => `
     <div :class="Uno.getStyle('notify', 'progressWrap')"
-         style="z-index: ${I("MAX")}"
+         style="z-index: ${$("MAX")}"
          x-show="$store.uno.notify.progressVisible"
          x-transition:enter="transition-opacity duration-200"
          x-transition:enter-start="opacity-0"
@@ -1795,7 +1806,7 @@ const Pe = (i, e = {}) => {
   },
   getContainerStyle() {
     return {
-      zIndex: b.options?.ui?.layers?.notify || I("NOTIFY")
+      zIndex: b.options?.ui?.layers?.notify || $("NOTIFY")
     };
   },
   getContainerClass(e) {
@@ -1967,7 +1978,7 @@ const qe = (i, e = {}) => {
     <template x-for="(item, index) in $store.uno.box.items" :key="item.id">
       <div :id="'uno-box-outer-container' + item.id"
            :class="[Uno.getStyle('box', 'itemWrapper'), $store.uno.box.getPositionClasses(item.position), 'col-start-1 row-start-1']"
-           :style="'z-index:' + (${b.options?.ui?.layers?.box || I("BOX")} + index * 10)"
+           :style="'z-index:' + (${b.options?.ui?.layers?.box || $("BOX")} + index * 10)"
            x-show="item.isOpen"
            x-transition:enter="ease-out duration-300"
            x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
@@ -1980,7 +1991,7 @@ const qe = (i, e = {}) => {
            :aria-labelledby="item.labelledBy || (item.title ? 'uno-box-title-' + item.id : null)"
            :aria-label="item.labelledBy || item.title ? null : $store.i18n.t('box.dialog')"
            :aria-describedby="'uno-box-content-' + item.id"
-           @keydown.escape.window="$store.uno.box.isTopmost(item) && item.closeOnEsc && !$store.uno.tooltip?.visible && item.close()">
+           @keydown.escape.window="!($event.isComposing || $event.keyCode === 229) && $store.uno.box.isTopmost(item) && item.closeOnEsc && !$store.uno.tooltip?.visible && item.close()">
 
         <div :id="'uno-box-container' + item.id"
              :class="[Uno.getStyle('box', 'container'), item.widthClass, item.heightClass || (item.fill && !item.height ? Uno.getStyle('box', 'containerFill') : ''), item.containerClass, 'focus:outline-none']"
@@ -2077,6 +2088,8 @@ const qe = (i, e = {}) => {
   stack: [],
   // Track background nodes this component made inert; on close only restore these nodes, preserving the app's original inert state.
   _backgroundInert: /* @__PURE__ */ new Set(),
+  // Inline style state captured while a modal locks document scrolling; null when unlocked.
+  _scrollLock: null,
   // ============================================================
   // Public API - Convenience Methods
   // ============================================================
@@ -2152,11 +2165,11 @@ const qe = (i, e = {}) => {
         _isTrustedPrompt: !0,
         // Internal flag for prompt content
         onOk: () => {
-          const y = typeof o == "function" ? o() : void 0;
-          if (y === !1) return !1;
-          if (y instanceof Promise)
-            return y.then((x) => {
-              if (x === !1) return !1;
+          const x = typeof o == "function" ? o() : void 0;
+          if (x === !1) return !1;
+          if (x instanceof Promise)
+            return x.then((y) => {
+              if (y === !1) return !1;
               const m = document.getElementById(c);
               r(m ? m.value : null);
             });
@@ -2259,16 +2272,16 @@ const qe = (i, e = {}) => {
         const u = i.store("uno")?.box;
         u && u.syncUnderlayInert(), this.restoreFocus();
         const g = typeof document < "u" ? document.getElementById("uno-box-outer-container" + this.id) : null, w = () => {
-          const x = i.store("uno")?.box;
-          x && x.remove(this.id), this.onClose && this.onClose();
+          const y = i.store("uno")?.box;
+          y && y.remove(this.id), this.onClose && this.onClose();
         };
         if (!g) {
           w();
           return;
         }
-        let y = !1;
-        const p = (x) => {
-          x && x.target !== g || y || (y = !0, g.removeEventListener("transitionend", p), w());
+        let x = !1;
+        const p = (y) => {
+          y && y.target !== g || x || (x = !0, g.removeEventListener("transitionend", p), w());
         };
         g.addEventListener("transitionend", p), setTimeout(p, 350);
       }
@@ -2348,7 +2361,7 @@ const qe = (i, e = {}) => {
       if (!o) return;
       const s = t && r < e.length - 1;
       o.toggleAttribute("inert", s), s ? o.setAttribute("aria-hidden", "true") : o.removeAttribute("aria-hidden");
-    }), this.syncBackgroundInert(t);
+    }), this.syncBackgroundInert(t), this.syncBodyScrollLock(t);
   },
   /**
    * With a modal topmost, use native inert to isolate body children other than the dialog
@@ -2370,6 +2383,37 @@ const qe = (i, e = {}) => {
     });
   },
   /**
+   * Modal dialogs lock the document behind the overlay. `overflow: hidden` alone is not
+   * reliable on iOS Safari, so the body is temporarily fixed at its scroll offset and the
+   * original scroll position is restored when the last modal closes. Nested dialogs keep
+   * one lock; non-modal dialogs never lock scrolling.
+   * @param {boolean} topModal - whether the current topmost dialog is modal
+   */
+  syncBodyScrollLock(e) {
+    if (typeof document > "u" || !document.body) return;
+    const t = document.body, n = document.documentElement;
+    if (!e) {
+      const l = this._scrollLock;
+      if (!l) return;
+      this._scrollLock = null, t.style.position = l.position, t.style.top = l.top, t.style.left = l.left, t.style.right = l.right, t.style.width = l.width, t.style.overflow = l.overflow, t.style.paddingRight = l.paddingRight, n.style.overflow = l.rootOverflow, (l.scrollX || l.scrollY) && typeof window < "u" && typeof window.scrollTo == "function" && window.scrollTo(l.scrollX, l.scrollY);
+      return;
+    }
+    if (this._scrollLock) return;
+    const r = typeof window < "u" && (window.scrollX || window.pageXOffset) || 0, o = typeof window < "u" && (window.scrollY || window.pageYOffset) || 0, s = typeof document.defaultView < "u" ? document.defaultView : null, a = s && n && typeof s.innerWidth == "number" ? Math.max(0, s.innerWidth - n.clientWidth) : 0, c = parseFloat(s?.getComputedStyle?.(t).paddingRight || "0") || 0;
+    this._scrollLock = {
+      scrollX: r,
+      scrollY: o,
+      position: t.style.position,
+      top: t.style.top,
+      left: t.style.left,
+      right: t.style.right,
+      width: t.style.width,
+      overflow: t.style.overflow,
+      paddingRight: t.style.paddingRight,
+      rootOverflow: n.style.overflow
+    }, t.style.position = "fixed", t.style.top = `-${o}px`, t.style.left = "0", t.style.right = "0", t.style.width = "100%", t.style.overflow = "hidden", n.style.overflow = "hidden", a > 0 && (t.style.paddingRight = `${c + a}px`);
+  },
+  /**
    * Close all open boxes
    */
   closeAll() {
@@ -2383,7 +2427,7 @@ const qe = (i, e = {}) => {
    * @returns {string} CSS classes
    */
   getPositionClasses(e) {
-    return $e(e);
+    return Ie(e);
   },
   /**
    * Handle HTMX content load completion
@@ -2449,7 +2493,7 @@ const qe = (i, e = {}) => {
     const r = {
       "x-data": "{}",
       class: "relative",
-      style: `z-index: ${b.options?.ui?.layers?.box || I("BOX")};`,
+      style: `z-index: ${b.options?.ui?.layers?.box || $("BOX")};`,
       "x-show": "$store.uno.box.items.length > 0",
       "x-cloak": ""
       // Hide until Alpine is ready
@@ -2486,7 +2530,7 @@ const qe = (i, e = {}) => {
     e.addEventListener("click", s), r(() => e.removeEventListener("click", s));
   });
 };
-const Ne = (i, e = {}) => {
+const We = (i, e = {}) => {
   const t = {
     defaultWidth: 400,
     defaultPosition: "center",
@@ -2521,8 +2565,8 @@ const Ne = (i, e = {}) => {
   strongpwd: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,80}$/
   // Password must be 8-80 chars, contain letters, numbers, and at least 1 special char (@$!%*#?&)
 };
-let We = 0, Ke = 0;
-const W = () => typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", Xe = (i, e) => {
+let Ne = 0, Xe = 0;
+const N = () => typeof window < "u" && typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", Ke = (i, e) => {
   const t = i.labels && i.labels[0] || i.closest && i.closest("label");
   if (t && t.textContent.trim()) return t.textContent.trim();
   const n = i.getAttribute && i.getAttribute("aria-label");
@@ -2697,8 +2741,8 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
       const s = b.getConfig("valid") || {};
       if (o.length >= 2) {
         const a = this.renderErrorSummary(e, o);
-        a && s.scrollOnError !== !1 && (a.focus({ preventScroll: !0 }), a.scrollIntoView({ behavior: W(), block: "center" }));
-      } else s.scrollOnError !== !1 && (r.focus({ preventScroll: !0 }), r.scrollIntoView({ behavior: W(), block: "center" }));
+        a && s.scrollOnError !== !1 && (a.focus({ preventScroll: !0 }), a.scrollIntoView({ behavior: N(), block: "center" }));
+      } else s.scrollOnError !== !1 && (r.focus({ preventScroll: !0 }), r.scrollIntoView({ behavior: N(), block: "center" }));
     }
     return n;
   },
@@ -2721,18 +2765,18 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
     if (typeof document > "u" || !e) return null;
     const n = document.createElement("div");
     n.className = "ui-error-summary", n.dataset.validSummary = "true", n.setAttribute("role", "alert"), n.setAttribute("tabindex", "-1");
-    const r = `valid-error-summary-title-${++We}`;
+    const r = `valid-error-summary-title-${++Ne}`;
     n.setAttribute("aria-labelledby", r);
     const o = document.createElement("p");
     o.className = "ui-error-summary-title", o.id = r, o.textContent = this.getI18nMsg("valid.summary_title") || "Please fix the following problems", n.appendChild(o);
     const s = document.createElement("ul");
     return s.className = "ui-error-summary-list", t.forEach(({ input: a, fieldName: c }) => {
-      a.id || (a.id = `valid-field-${++Ke}`);
-      const l = a.id, d = this.errors[c] || "", f = Xe(a, c), u = document.createElement("a");
+      a.id || (a.id = `valid-field-${++Xe}`);
+      const l = a.id, d = this.errors[c] || "", f = Ke(a, c), u = document.createElement("a");
       u.className = "ui-error-summary-link", u.setAttribute("href", `#${l}`), u.textContent = f && f !== d ? `${f}: ${d}` : d, u.addEventListener("click", (w) => {
         w.preventDefault();
-        const y = document.getElementById(l) || a;
-        y && (y.focus({ preventScroll: !0 }), y.scrollIntoView({ behavior: W(), block: "center" }));
+        const x = document.getElementById(l) || a;
+        x && (x.focus({ preventScroll: !0 }), x.scrollIntoView({ behavior: N(), block: "center" }));
       });
       const g = document.createElement("li");
       g.appendChild(u), s.appendChild(g);
@@ -2817,7 +2861,7 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
   t && (t.insertBefore(i, e), t.removeChild(e));
 }, et = (i) => `${i}-error`, ae = (i, e) => {
   i.id || (i.id = et(e)), i.hasAttribute("role") || i.setAttribute("role", "alert");
-}, K = (i, e) => {
+}, X = (i, e) => {
   if (!e.id) return;
   const t = (i.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
   t.includes(e.id) || t.push(e.id), i.setAttribute("aria-describedby", t.join(" "));
@@ -2831,19 +2875,19 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
     }
     const s = Uno.getConfig("valid"), a = Uno.options.ui?.valid || {};
     if (s.autoError !== !1) {
-      const u = `$store.uno.valid.errors['${o}']`, g = `[x-text="${u.replace(/"/g, '\\"')}"]`, w = e.form || e.closest("form"), y = w ? w.querySelector(g) : document.querySelector(g);
-      if (y)
-        ae(y, o), K(e, y);
+      const u = `$store.uno.valid.errors['${o}']`, g = `[x-text="${u.replace(/"/g, '\\"')}"]`, w = e.form || e.closest("form"), x = w ? w.querySelector(g) : document.querySelector(g);
+      if (x)
+        ae(x, o), X(e, x);
       else {
         let p;
         if (typeof s.createErrorElement == "function")
           p = s.createErrorElement(o, u);
         else {
           p = document.createElement("div"), p.setAttribute("x-text", u), p.setAttribute("x-show", u);
-          const x = s.errorClass || a.helperText || "text-xs text-red-500 mt-1";
-          p.className = x;
+          const y = s.errorClass || a.helperText || "text-xs text-red-500 mt-1";
+          p.className = y;
         }
-        p && (ae(p, o), e.after(p), i.initTree(p), K(e, p));
+        p && (ae(p, o), e.after(p), i.initTree(p), X(e, p));
       }
     }
     const c = t ? n(t) : () => {
@@ -2854,16 +2898,16 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
       l(u);
       const g = i.store("uno").valid;
       if (g && g.normalizeRules) {
-        const y = g.normalizeRules(u).find(
+        const x = g.normalizeRules(u).find(
           (p) => p.type === "length" || p.maxLength !== void 0 || p.max !== void 0
         );
-        if (y) {
-          const p = y.max !== void 0 ? y.max : y.maxLength;
-          if (y.stopOnMax === !0 && p !== void 0 && e.setAttribute("maxlength", p), y.showCounter === !0 && p !== void 0) {
-            const x = `${o}-counter`;
-            let m = document.getElementById(x);
+        if (x) {
+          const p = x.max !== void 0 ? x.max : x.maxLength;
+          if (x.stopOnMax === !0 && p !== void 0 && e.setAttribute("maxlength", p), x.showCounter === !0 && p !== void 0) {
+            const y = `${o}-counter`;
+            let m = document.getElementById(y);
             const v = Je(e);
-            m || (m = document.createElement("span"), m.id = x, m.className = "absolute bottom-1 end-2 text-xs text-gray-600 dark:text-gray-400 pointer-events-none transition-colors duration-200"), m.parentElement !== v && e.after(m), K(e, m);
+            m || (m = document.createElement("span"), m.id = y, m.className = "absolute bottom-1 end-2 text-xs text-gray-600 dark:text-gray-400 pointer-events-none transition-colors duration-200"), m.parentElement !== v && e.after(m), X(e, m);
             const C = () => {
               const E = e.value.length;
               m.textContent = `${E}/${p}`;
@@ -2896,7 +2940,7 @@ const W = () => typeof window < "u" && typeof window.matchMedia == "function" &&
       }
     }
   }), document.body.addEventListener("htmx:afterRequest", (e) => {
-    const t = X(e);
+    const t = K(e);
     if (t && t.status === 422)
       try {
         const n = JSON.parse(t.text);
@@ -3032,10 +3076,10 @@ const nt = (i, e = {}) => {
       }
       if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(f.key) || !a || !a.name) return;
       f.preventDefault();
-      const u = i.store("uno").tab, g = e.closest("[dir]") || document.documentElement, y = typeof getComputedStyle == "function" && getComputedStyle(g).direction === "rtl" ? f.key === "ArrowRight" ? "ArrowLeft" : f.key === "ArrowLeft" ? "ArrowRight" : f.key : f.key, p = u.rotate(a.group, a.name, y);
+      const u = i.store("uno").tab, g = e.closest("[dir]") || document.documentElement, x = typeof getComputedStyle == "function" && getComputedStyle(g).direction === "rtl" ? f.key === "ArrowRight" ? "ArrowLeft" : f.key === "ArrowLeft" ? "ArrowRight" : f.key : f.key, p = u.rotate(a.group, a.name, x);
       if (!p) return;
-      const x = document.getElementById("tab-" + p);
-      x && (x.focus(), x.click());
+      const y = document.getElementById("tab-" + p);
+      y && (y.focus(), y.click());
     };
     e.addEventListener("click", l), e.addEventListener("keydown", d), o(() => {
       e.removeEventListener("click", l), e.removeEventListener("keydown", d);
@@ -3055,7 +3099,7 @@ const rt = (i, e = {}) => {
 };
 b.dom = V;
 typeof window < "u" && (window.Uno = b);
-b.use(Ie).use(Pe).use(qe).use(Ne).use(nt).use(rt);
+b.use($e).use(Pe).use(qe).use(We).use(nt).use(rt);
 if (typeof window < "u") {
   const i = () => {
     window.Alpine && !b.initialized && b.init(window.Alpine);
@@ -3071,7 +3115,7 @@ if (typeof window < "u") {
 export {
   V as DomManager,
   b as Uno,
-  Ne as box,
+  We as box,
   b as default,
   qe as notify,
   rt as tab,

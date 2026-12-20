@@ -66,7 +66,7 @@ export const createTooltipStore = (Alpine) => {
     const onScroll = () => scheduleUpdatePosition()
     const onResize = () => scheduleUpdatePosition()
     const onKeydown = (e) => {
-      if (e.key !== 'Escape') return
+      if (e.key !== 'Escape' || e.isComposing || e.keyCode === 229) return
       const store = Alpine.store('uno')?.tooltip
       if (!store?.visible) return
       store.hide()

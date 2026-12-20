@@ -38,7 +38,7 @@ export const getBoxTemplate = () => {
            :aria-labelledby="item.labelledBy || (item.title ? 'uno-box-title-' + item.id : null)"
            :aria-label="item.labelledBy || item.title ? null : $store.i18n.t('box.dialog')"
            :aria-describedby="'uno-box-content-' + item.id"
-           @keydown.escape.window="$store.uno.box.isTopmost(item) && item.closeOnEsc && !$store.uno.tooltip?.visible && item.close()">
+           @keydown.escape.window="!($event.isComposing || $event.keyCode === 229) && $store.uno.box.isTopmost(item) && item.closeOnEsc && !$store.uno.tooltip?.visible && item.close()">
 
         <div :id="'uno-box-container' + item.id"
              :class="[Uno.getStyle('box', 'container'), item.widthClass, item.heightClass || (item.fill && !item.height ? Uno.getStyle('box', 'containerFill') : ''), item.containerClass, 'focus:outline-none']"

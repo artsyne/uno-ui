@@ -151,6 +151,21 @@ describe('i18n Store', () => {
     }
     vi.unstubAllGlobals()
   })
+
+  it('keeps detecting and storing the locale when localStorage throws', () => {
+    global.localStorage.getItem.mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError')
+    })
+    global.localStorage.setItem.mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError')
+    })
+    vi.stubGlobal('navigator', { language: 'ja-JP', languages: ['ja-JP'] })
+    expect(() => installAlpine(Alpine)).not.toThrow()
+    expect(store.locale).toBe('ja')
+    expect(() => store.setLocale('zh-CN')).not.toThrow()
+    expect(store.locale).toBe('zh-CN')
+    vi.unstubAllGlobals()
+  })
 })
 
 describe('locale files', () => {

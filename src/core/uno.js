@@ -299,7 +299,7 @@ export class UnoInstance {
         layers: { box: Z_INDEX.BOX, tooltip: Z_INDEX.TOOLTIP, notify: Z_INDEX.NOTIFY },
         box: {
           overlay: 'fixed inset-0 bg-gray-500/75 transition-opacity',
-          dialogWrapper: 'fixed inset-0 z-10 w-screen overflow-y-auto',
+          dialogWrapper: 'fixed inset-0 z-10 w-screen overflow-y-auto overscroll-contain',
           itemWrapper: 'flex min-h-full p-4 text-center sm:p-0 pointer-events-none',
           container:
             'relative transform overflow-hidden {base} bg-white dark:bg-gray-900 text-start shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg flex flex-col max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] pointer-events-auto outline-none',

@@ -15,6 +15,9 @@ export const createBoxStore = (Alpine) => ({
   // Track background nodes this component made inert; on close only restore these nodes, preserving the app's original inert state.
   _backgroundInert: new Set(),
 
+  // Inline style state captured while a modal locks document scrolling; null when unlocked.
+  _scrollLock: null,
+
   // ============================================================
   // Public API - Convenience Methods
   // ============================================================
@@ -439,6 +442,7 @@ export const createBoxStore = (Alpine) => ({
       else el.removeAttribute('aria-hidden')
     })
     this.syncBackgroundInert(topModal)
+    this.syncBodyScrollLock(topModal)
   },
 
   /**
@@ -474,6 +478,75 @@ export const createBoxStore = (Alpine) => ({
       el.setAttribute('inert', '')
       tracked.add(el)
     })
+  },
+
+  /**
+   * Modal dialogs lock the document behind the overlay. `overflow: hidden` alone is not
+   * reliable on iOS Safari, so the body is temporarily fixed at its scroll offset and the
+   * original scroll position is restored when the last modal closes. Nested dialogs keep
+   * one lock; non-modal dialogs never lock scrolling.
+   * @param {boolean} topModal - whether the current topmost dialog is modal
+   */
+  syncBodyScrollLock(topModal) {
+    if (typeof document === 'undefined' || !document.body) return
+    const body = document.body
+    const root = document.documentElement
+
+    if (!topModal) {
+      const lock = this._scrollLock
+      if (!lock) return
+      this._scrollLock = null
+      body.style.position = lock.position
+      body.style.top = lock.top
+      body.style.left = lock.left
+      body.style.right = lock.right
+      body.style.width = lock.width
+      body.style.overflow = lock.overflow
+      body.style.paddingRight = lock.paddingRight
+      root.style.overflow = lock.rootOverflow
+      if (
+        (lock.scrollX || lock.scrollY) &&
+        typeof window !== 'undefined' &&
+        typeof window.scrollTo === 'function'
+      ) {
+        window.scrollTo(lock.scrollX, lock.scrollY)
+      }
+      return
+    }
+
+    if (this._scrollLock) return
+    const scrollX = typeof window !== 'undefined' ? window.scrollX || window.pageXOffset || 0 : 0
+    const scrollY = typeof window !== 'undefined' ? window.scrollY || window.pageYOffset || 0 : 0
+    const view = typeof document.defaultView !== 'undefined' ? document.defaultView : null
+    const scrollbarWidth =
+      view && root && typeof view.innerWidth === 'number'
+        ? Math.max(0, view.innerWidth - root.clientWidth)
+        : 0
+    const computedPadding = parseFloat(view?.getComputedStyle?.(body).paddingRight || '0') || 0
+
+    this._scrollLock = {
+      scrollX,
+      scrollY,
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+      paddingRight: body.style.paddingRight,
+      rootOverflow: root.style.overflow
+    }
+
+    body.style.position = 'fixed'
+    body.style.top = `-${scrollY}px`
+    body.style.left = '0'
+    body.style.right = '0'
+    body.style.width = '100%'
+    body.style.overflow = 'hidden'
+    root.style.overflow = 'hidden'
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${computedPadding + scrollbarWidth}px`
+    }
   },
 
   /**
